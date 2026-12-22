@@ -1,4 +1,4 @@
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const API_BASE_URL = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '/api' : 'http://localhost:5000/api');
 export const JWT_TOKEN_STORAGE_KEY = 'oryvanta_jwt_token_v1';
 
 export function getAuthToken() {

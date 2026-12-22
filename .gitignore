@@ -24,3 +24,8 @@ pnpm-debug.log*
 !.vscode/extensions.json
 .DS_Store
 Thumbs.db
+
+# Vercel local project metadata
+.vercel/
+.vercel
+.env*
