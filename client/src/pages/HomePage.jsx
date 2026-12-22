@@ -5,12 +5,7 @@ import FlashSalesSection from '../components/home/FlashSalesSection';
 import ProductSection from '../components/home/ProductSection';
 import FeaturedSellers from '../components/home/FeaturedSellers';
 import ValuePropsBanner from '../components/home/ValuePropsBanner';
-import {
-  BEST_SELLING_PRODUCTS,
-  FLASH_SALE_PRODUCTS,
-  NEW_ARRIVALS,
-  RECOMMENDED_PRODUCTS,
-} from '../data/mockMarketplaceData';
+import { useCatalog } from '../context/CatalogContext';
 
 export default function HomePage({
   region,
@@ -18,18 +13,26 @@ export default function HomePage({
   onToggleWishlist,
   onAddToCart,
 }) {
+  const { products, loading, error, refresh } = useCatalog();
+  const FLASH_SALE_PRODUCTS = products.filter(p => p.sections.includes('flash'));
+  const BEST_SELLING_PRODUCTS = [...products].sort((a, b) => (b.soldCount || 0) - (a.soldCount || 0)).slice(0, 8);
+  const RECOMMENDED_PRODUCTS = products.filter(p => p.sections.includes('recommended')).slice(0, 8);
+  const NEW_ARRIVALS = [...products].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)).slice(0, 8);
   return (
     <main className="bg-white">
       <HeroSection />
       <CategoryStrip />
 
-      <FlashSalesSection
+      {loading && <p className="mx-auto max-w-7xl p-4">Loading catalogue…</p>}
+      {error && <div className="mx-auto max-w-7xl p-4">{error} <button onClick={refresh} className="text-blue-700 underline">Retry</button></div>}
+      {!loading && !error && products.length === 0 && <p className="mx-auto max-w-7xl p-4">No products have been published yet.</p>}
+      {FLASH_SALE_PRODUCTS.length > 0 && <FlashSalesSection
         products={FLASH_SALE_PRODUCTS}
         region={region}
         wishlistIds={wishlistIds}
         onToggleWishlist={onToggleWishlist}
         onAddToCart={onAddToCart}
-      />
+      />}
 
       <ProductSection
         eyebrow="Most Popular"
@@ -90,7 +93,7 @@ export default function HomePage({
         onAddToCart={onAddToCart}
       />
 
-      <FeaturedSellers />
+      <FeaturedSellers products={products} />
       <ValuePropsBanner />
     </main>
   );

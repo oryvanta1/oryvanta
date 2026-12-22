@@ -1,3 +1,4 @@
+import { useCatalog } from '../../context/CatalogContext';
 import React, { useState } from 'react';
 import { Link, NavLink, useNavigate, useParams } from 'react-router-dom';
 import {
@@ -16,7 +17,7 @@ import {
   User,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { ALL_PRODUCTS } from '../../data/mockMarketplaceData';
+import {} from '../../data/mockMarketplaceData';
 import { SUPPORTED_REGIONS, formatPrice } from '../../utils/currency';
 import ProductCard from '../../components/common/ProductCard';
 
@@ -77,6 +78,7 @@ export default function AccountDashboardPage({
   if (!user) return null;
 
   const unreadCount = user.notifications.filter((n) => !n.read).length;
+  const { products: ALL_PRODUCTS } = useCatalog();
   const wishlistProducts = ALL_PRODUCTS.filter((p) => wishlistIds.includes(p.id));
 
   const handleSaveProfile = (e) => {

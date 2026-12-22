@@ -1,3 +1,4 @@
+import { useCatalog, normalizeProduct } from '../context/CatalogContext';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
@@ -20,8 +21,7 @@ import {
 import ProductGallery from '../components/product/ProductGallery';
 import ProductReviews from '../components/product/ProductReviews';
 import ProductCard from '../components/common/ProductCard';
-import { ALL_PRODUCTS } from '../data/mockMarketplaceData';
-import { getProductDetails } from '../data/productDetailsHelper';
+import { apiRequest } from '../services/api';
 import { formatPrice } from '../utils/currency';
 
 export default function ProductDetailsPage({
@@ -30,11 +30,22 @@ export default function ProductDetailsPage({
   onToggleWishlist,
   onAddToCart,
 }) {
+  const { products: ALL_PRODUCTS, loading: catalogLoading, error: catalogError, refresh: refreshCatalog } = useCatalog();
   const { id } = useParams();
   const navigate = useNavigate();
 
-  const baseProduct = useMemo(() => ALL_PRODUCTS.find((p) => p.id === id), [id]);
-  const product = useMemo(() => getProductDetails(baseProduct), [baseProduct]);
+  const [detail, setDetail] = useState(null);
+  const [detailLoading, setDetailLoading] = useState(true);
+  useEffect(() => {
+    let active = true;
+    setDetailLoading(true);
+    setDetail(null);
+    apiRequest('/products/' + encodeURIComponent(id)).then(({ product }) => {
+      if (active) setDetail(normalizeProduct(product));
+    }).catch(() => {}).finally(() => { if (active) setDetailLoading(false); });
+    return () => { active = false; };
+  }, [id]);
+  const product = detail;
 
   const [selectedVariations, setSelectedVariations] = useState({});
   const [quantity, setQuantity] = useState(1);
@@ -65,7 +76,9 @@ export default function ProductDetailsPage({
       (p) => p.id !== product.id && !sameCategory.some((sc) => sc.id === p.id)
     );
     return [...sameCategory, ...extras].slice(0, 4);
-  }, [product]);
+  }, [product, ALL_PRODUCTS]);
+
+  if (detailLoading) return <main className="mx-auto max-w-7xl p-8">Loading product…</main>;
 
   if (!product) {
     return (

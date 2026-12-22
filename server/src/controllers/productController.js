@@ -1,3 +1,4 @@
+import '../models/SellerProfile.js';
 import Category from '../models/Category.js';
 import Product from '../models/Product.js';
 
@@ -52,7 +53,8 @@ export async function getProducts(req, res, next) {
       filter.$expr = { $gt: ['$previousPriceNGN', '$priceNGN'] };
     }
     if (q) {
-      const regex = new RegExp(String(q).trim(), 'i');
+      const escaped = String(q).trim().slice(0, 100).replace(/[.*+?^\${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(escaped, 'i');
       filter.$or = [{ name: regex }, { brand: regex }, { category: regex }, { sellerName: regex }];
     }
 
@@ -80,7 +82,7 @@ export async function getProductById(req, res, next) {
   try {
     const { id } = req.params;
     const isObjectId = /^[0-9a-fA-F]{24}$/.test(id);
-    const query = isObjectId ? { _id: id } : { externalId: id };
+    const query = { ...(isObjectId ? { _id: id } : { externalId: id }), approvalStatus: 'approved' };
 
     const product = await Product.findOne(query).populate(
       'sellerProfile',

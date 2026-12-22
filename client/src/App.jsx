@@ -38,7 +38,7 @@ function loadStoredJson(key, fallback) {
 export default function App() {
   const [region, setRegion] = useState(SUPPORTED_REGIONS[0]);
   const [searchQuery, setSearchQuery] = useState('');
-  const [wishlistIds, setWishlistIds] = useState(() => loadStoredJson(WISHLIST_STORAGE_KEY, ['fs-1']));
+  const [wishlistIds, setWishlistIds] = useState(() => loadStoredJson(WISHLIST_STORAGE_KEY, []));
   const [cartItems, setCartItems] = useState(() => loadStoredJson(CART_STORAGE_KEY, []));
   const [promoCode, setPromoCode] = useState('');
   const [shippingSpeed, setShippingSpeed] = useState('standard');

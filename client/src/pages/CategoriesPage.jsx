@@ -1,9 +1,11 @@
+import { useCatalog } from '../context/CatalogContext';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Layers } from 'lucide-react';
 import CategoryIcon from '../components/common/CategoryIcon';
-import { ALL_PRODUCTS, CATEGORIES } from '../data/mockMarketplaceData';
+import { CATEGORIES } from '../data/mockMarketplaceData';
 
+  const { products: ALL_PRODUCTS } = useCatalog();
 export default function CategoriesPage() {
   return (
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">

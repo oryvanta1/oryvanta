@@ -1,3 +1,4 @@
+import { useCatalog } from '../context/CatalogContext';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
@@ -10,7 +11,7 @@ import {
 } from 'lucide-react';
 import ProductCard from '../components/common/ProductCard';
 import ProductFilters, { PRICE_RANGES } from '../components/catalog/ProductFilters';
-import { ALL_PRODUCTS, CATEGORIES } from '../data/mockMarketplaceData';
+import { CATEGORIES } from '../data/mockMarketplaceData';
 
 const DEFAULT_FILTERS = {
   category: 'all',
@@ -28,6 +29,7 @@ export default function CatalogPage({
   onAddToCart,
   onSearchChange,
 }) {
+  const { products: ALL_PRODUCTS, loading: catalogLoading, error: catalogError, refresh: refreshCatalog } = useCatalog();
   const { slug } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
   const queryParam = searchParams.get('q') || '';
@@ -147,7 +149,7 @@ export default function CatalogPage({
     }
 
     return sorted;
-  }, [filters, filterParam, queryParam, sortBy]);
+  }, [ALL_PRODUCTS, filters, filterParam, queryParam, sortBy]);
 
   const pageTitle = slug
     ? activeCategory?.name || 'Category Catalogue'
@@ -159,6 +161,8 @@ export default function CatalogPage({
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      {catalogLoading && <p className="p-4">Loading catalogue…</p>}
+      {catalogError && <p className="p-4">{catalogError} <button onClick={refreshCatalog} className="underline">Retry</button></p>}
       {/* Breadcrumbs */}
       <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1.5 text-xs text-slate-500">
         <Link to="/" className="hover:text-blue-700">

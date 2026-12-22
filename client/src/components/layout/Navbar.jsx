@@ -1,3 +1,4 @@
+import { useCatalog } from '../../context/CatalogContext';
 import React, { useMemo, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
@@ -24,7 +25,6 @@ import BrandLogo from '../common/BrandLogo';
 import CategoryIcon from '../common/CategoryIcon';
 import { useAuth } from '../../context/AuthContext';
 import {
-  ALL_PRODUCTS,
   CATEGORIES,
   SEARCH_SUGGESTIONS,
 } from '../../data/mockMarketplaceData';
@@ -38,6 +38,7 @@ export default function Navbar({
   searchQuery,
   onSearchChange,
 }) {
+  const { products: ALL_PRODUCTS } = useCatalog();
   const { user, isAuthenticated, logout } = useAuth();
   const [searchFocused, setSearchFocused] = useState(false);
   const [regionMenuOpen, setRegionMenuOpen] = useState(false);
@@ -50,7 +51,7 @@ export default function Navbar({
     const q = searchQuery.trim().toLowerCase();
     if (!q) {
       return {
-        keywords: SEARCH_SUGGESTIONS.slice(0, 5),
+        keywords: ALL_PRODUCTS.slice(0, 5).map(p => p.name),
         categories: [],
         products: [],
       };
@@ -70,7 +71,7 @@ export default function Navbar({
         product.seller.toLowerCase().includes(q)
     ).slice(0, 4);
 
-    const matchingKeywords = SEARCH_SUGGESTIONS.filter((item) =>
+    const matchingKeywords = ALL_PRODUCTS.map(p => p.name).filter((item) =>
       item.toLowerCase().includes(q)
     ).slice(0, 3);
 
@@ -79,7 +80,7 @@ export default function Navbar({
       categories: matchingCategories,
       products: matchingProducts,
     };
-  }, [searchQuery]);
+  }, [searchQuery, ALL_PRODUCTS]);
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();

@@ -1,8 +1,9 @@
+import { useCatalog } from '../context/CatalogContext';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Heart, ShoppingCart, Trash2 } from 'lucide-react';
 import ProductCard from '../components/common/ProductCard';
-import { ALL_PRODUCTS } from '../data/mockMarketplaceData';
+import {} from '../data/mockMarketplaceData';
 
 export default function WishlistPage({
   region,
@@ -11,6 +12,7 @@ export default function WishlistPage({
   onClearWishlist,
   onAddToCart,
 }) {
+  const { products: ALL_PRODUCTS } = useCatalog();
   const savedProducts = ALL_PRODUCTS.filter((p) => wishlistIds.includes(p.id));
 
   const handleMoveAllToCart = () => {

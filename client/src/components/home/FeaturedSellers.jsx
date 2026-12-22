@@ -1,9 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BadgeCheck, MapPin, Star } from 'lucide-react';
-import { FEATURED_SELLERS } from '../../data/mockMarketplaceData';
 
-export default function FeaturedSellers() {
+
+export default function FeaturedSellers({ products = [] }) {
+  const FEATURED_SELLERS = [...new Map(products.filter(p => p.sellerId).map(p => [p.sellerId, p.sellerProfile])).values()].slice(0, 5).map(s => ({
+    ...s, specialty: 'Marketplace seller', badge: 'Marketplace seller', reviews: s.reviewsCount || 0,
+    productsCount: products.filter(p => p.sellerId === s.id).length
+  }));
+  if (!FEATURED_SELLERS.length) return null;
   return (
     <section className="bg-slate-50/90 py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

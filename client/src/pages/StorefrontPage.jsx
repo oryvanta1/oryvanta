@@ -2,8 +2,8 @@ import React, { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { BadgeCheck, ChevronRight, MapPin, Package, Search, Star } from 'lucide-react';
 import ProductCard from '../components/common/ProductCard';
-import { ALL_PRODUCTS } from '../data/mockMarketplaceData';
-import { getSellerById } from '../data/productDetailsHelper';
+import { useCatalog } from '../context/CatalogContext';
+
 
 export default function StorefrontPage({
   region,
@@ -12,13 +12,14 @@ export default function StorefrontPage({
   onAddToCart,
 }) {
   const { sellerId } = useParams();
-  const seller = useMemo(() => getSellerById(sellerId), [sellerId]);
+  const { products: ALL_PRODUCTS, loading } = useCatalog();
+  const seller = ALL_PRODUCTS.find(p => p.sellerId === sellerId)?.sellerProfile;
   const [storeQuery, setStoreQuery] = useState('');
 
   const sellerProducts = useMemo(() => {
     const q = storeQuery.trim().toLowerCase();
     return ALL_PRODUCTS.filter((p) => {
-      if (p.sellerId !== seller.id) return false;
+      if (p.sellerId !== sellerId) return false;
       if (!q) return true;
       return (
         p.name.toLowerCase().includes(q) ||
@@ -26,7 +27,9 @@ export default function StorefrontPage({
         p.brand.toLowerCase().includes(q)
       );
     });
-  }, [seller.id, storeQuery]);
+  }, [ALL_PRODUCTS, sellerId, storeQuery]);
+  if (loading) return <main className="p-8">Loading store…</main>;
+  if (!seller) return <main className="p-8">Store not found. <Link to="/categories">Browse categories</Link></main>;
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
@@ -55,7 +58,7 @@ export default function StorefrontPage({
                   {seller.badge}
                 </span>
               </div>
-              <p className="mt-1 text-sm text-slate-200">{seller.specialty}</p>
+              <p className="mt-1 text-sm text-slate-200">Marketplace seller</p>
               <div className="mt-3 flex flex-wrap items-center gap-4 text-xs text-slate-300">
                 <span className="inline-flex items-center gap-1">
                   <MapPin className="h-3.5 w-3.5 text-blue-300" />
@@ -63,11 +66,11 @@ export default function StorefrontPage({
                 </span>
                 <span className="inline-flex items-center gap-1 font-semibold text-white">
                   <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-                  {seller.rating} ({seller.reviews} reviews)
+                  {seller.rating} ({seller.reviewsCount || 0} reviews)
                 </span>
                 <span className="inline-flex items-center gap-1">
                   <Package className="h-3.5 w-3.5 text-blue-300" />
-                  {seller.productsCount} catalog items
+                  {sellerProducts.length} catalog items
                 </span>
               </div>
             </div>

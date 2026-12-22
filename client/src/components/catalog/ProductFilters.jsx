@@ -1,6 +1,7 @@
+import { useCatalog } from '../../context/CatalogContext';
 import React from 'react';
 import { RotateCcw, Star } from 'lucide-react';
-import { ALL_PRODUCTS, CATEGORIES } from '../../data/mockMarketplaceData';
+import { CATEGORIES } from '../../data/mockMarketplaceData';
 import { formatPrice } from '../../utils/currency';
 
 const PRICE_RANGES = [
@@ -27,6 +28,7 @@ export default function ProductFilters({
     return `${formatPrice(bracket.min, region)} – ${formatPrice(bracket.max, region)}`;
   };
 
+  const { products: ALL_PRODUCTS } = useCatalog();
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between border-b border-slate-200 pb-3">
