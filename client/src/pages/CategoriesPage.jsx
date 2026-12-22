@@ -5,8 +5,9 @@ import { ArrowRight, Layers } from 'lucide-react';
 import CategoryIcon from '../components/common/CategoryIcon';
 import { CATEGORIES } from '../data/mockMarketplaceData';
 
-  const { products: ALL_PRODUCTS } = useCatalog();
 export default function CategoriesPage() {
+  const { products: ALL_PRODUCTS } = useCatalog();
+
   return (
     <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Header Banner */}

@@ -5,8 +5,9 @@ import { ArrowRight } from 'lucide-react';
 import CategoryIcon from '../common/CategoryIcon';
 import { CATEGORIES } from '../../data/mockMarketplaceData';
 
-  const { products: ALL_PRODUCTS } = useCatalog();
 export default function CategoryStrip() {
+  const { products: ALL_PRODUCTS } = useCatalog();
+
   return (
     <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="mb-6 flex items-end justify-between gap-4">
