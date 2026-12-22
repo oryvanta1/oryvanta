@@ -1,1 +1,27 @@
-aW1wb3J0IGFwcCBmcm9tICcuLi9zcmMvYXBwLmpzJzsKaW1wb3J0IHsgY29ubmVjdERCIH0gZnJvbSAnLi4vc3JjL2NvbmZpZy9kYi5qcyc7CgpsZXQgY29ubmVjdGlvblByb21pc2U7CmV4cG9ydCBkZWZhdWx0IGFzeW5jIGZ1bmN0aW9uIGhhbmRsZXIocmVxLCByZXMpIHsKICB0cnkgewogICAgY29uc3QgdXJsID0gbmV3IFVSTChyZXEudXJsLCAnaHR0cDovL2xvY2FsaG9zdCcpOwogICAgY29uc3Qgcm91dGUgPSB1cmwuc2VhcmNoUGFyYW1zLmdldCgncm91dGUnKSB8fCByZXEucXVlcnk/LnJvdXRlOwogICAgaWYgKHJvdXRlKSB7CiAgICAgIGlmICh0eXBlb2Ygcm91dGUgIT09ICdzdHJpbmcnIHx8ICEvXlthLXpBLVowLTkvXy1dKyQvLnRlc3Qocm91dGUpKSB7CiAgICAgICAgcmV0dXJuIHJlcy5zdGF0dXMoNDAwKS5qc29uKHsgbWVzc2FnZTogJ0ludmFsaWQgQVBJIHJvdXRlLicgfSk7CiAgICAgIH0KICAgICAgdXJsLnNlYXJjaFBhcmFtcy5kZWxldGUoJ3JvdXRlJyk7CiAgICAgIHJlcS51cmwgPSAnL2FwaS8nICsgcm91dGUgKyAodXJsLnNlYXJjaCA/IHVybC5zZWFyY2ggOiAnJyk7CiAgICB9CiAgICBpZiAoIWNvbm5lY3Rpb25Qcm9taXNlKSB7CiAgICAgIGNvbm5lY3Rpb25Qcm9taXNlID0gY29ubmVjdERCKCkuY2F0Y2goZXJyb3IgPT4gewogICAgICAgIGNvbm5lY3Rpb25Qcm9taXNlID0gdW5kZWZpbmVkOwogICAgICAgIHRocm93IGVycm9yOwogICAgICB9KTsKICAgIH0KICAgIGF3YWl0IGNvbm5lY3Rpb25Qcm9taXNlOwogICAgcmV0dXJuIGFwcChyZXEsIHJlcyk7CiAgfSBjYXRjaCB7CiAgICByZXR1cm4gcmVzLnN0YXR1cyg1MDMpLmpzb24oeyBtZXNzYWdlOiAnRGF0YWJhc2UgdW5hdmFpbGFibGUuIFBsZWFzZSB0cnkgYWdhaW4gbGF0ZXIuJyB9KTsKICB9Cn0K
+import app from '../src/app.js';
+import { connectDB } from '../src/config/db.js';
+
+let connectionPromise;
+export default async function handler(req, res) {
+  try {
+    const url = new URL(req.url, 'http://localhost');
+    const route = url.searchParams.get('route') || req.query?.route;
+    if (route) {
+      if (typeof route !== 'string' || !/^[a-zA-Z0-9/_-]+$/.test(route)) {
+        return res.status(400).json({ message: 'Invalid API route.' });
+      }
+      url.searchParams.delete('route');
+      req.url = '/api/' + route + (url.search ? url.search : '');
+    }
+    if (!connectionPromise) {
+      connectionPromise = connectDB().catch(error => {
+        connectionPromise = undefined;
+        throw error;
+      });
+    }
+    await connectionPromise;
+    return app(req, res);
+  } catch {
+    return res.status(503).json({ message: 'Database unavailable. Please try again later.' });
+  }
+}

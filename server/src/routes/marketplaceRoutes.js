@@ -1,1 +1,140 @@
-aW1wb3J0IGV4cHJlc3MgZnJvbSAnZXhwcmVzcyc7CmltcG9ydCBtb25nb29zZSBmcm9tICdtb25nb29zZSc7CmltcG9ydCBjcnlwdG8gZnJvbSAnY3J5cHRvJzsKaW1wb3J0IFVzZXIgZnJvbSAnLi4vbW9kZWxzL1VzZXIuanMnOwppbXBvcnQgU2VsbGVyUHJvZmlsZSBmcm9tICcuLi9tb2RlbHMvU2VsbGVyUHJvZmlsZS5qcyc7CmltcG9ydCBQcm9kdWN0IGZyb20gJy4uL21vZGVscy9Qcm9kdWN0LmpzJzsKaW1wb3J0IHsgcHJvdGVjdCwgYXV0aG9yaXplLCBzaWduQXV0aFRva2VuIH0gZnJvbSAnLi4vbWlkZGxld2FyZS9hdXRoTWlkZGxld2FyZS5qcyc7CmltcG9ydCB7IGF1dGhMaW1pdGVyIH0gZnJvbSAnLi4vbWlkZGxld2FyZS9yYXRlTGltaXRlcnMuanMnOwppbXBvcnQgeyB0cnlWZXJpZmljYXRpb25FbWFpbCB9IGZyb20gJy4uL3NlcnZpY2VzL2FjY291bnRFbWFpbC5qcyc7Cgpjb25zdCByb3V0ZXIgPSBleHByZXNzLlJvdXRlcigpOwpjb25zdCB0ZXh0ID0gKHYsIG1heCA9IDIwMCkgPT4gdHlwZW9mIHYgPT09ICdzdHJpbmcnID8gdi50cmltKCkuc2xpY2UoMCwgbWF4KSA6ICcnOwpjb25zdCBmYWlsID0gKHJlcywgc3RhdHVzLCBtZXNzYWdlKSA9PiByZXMuc3RhdHVzKHN0YXR1cykuanNvbih7IG1lc3NhZ2UgfSk7Cgpyb3V0ZXIucG9zdCgnL3JlZ2lzdGVyJywgYXV0aExpbWl0ZXIsIGFzeW5jIChyZXEsIHJlcywgbmV4dCkgPT4gewogIGNvbnN0IHsgZnVsbE5hbWUsIGVtYWlsLCBwYXNzd29yZCwgc3RvcmVOYW1lLCBsb2NhdGlvbiwgYWNjb3VudFR5cGUgfSA9IHJlcS5ib2R5OwogIGNvbnN0IG5hbWUgPSB0ZXh0KGZ1bGxOYW1lLCAxMDApLCBub3JtYWxpemVkRW1haWwgPSB0ZXh0KGVtYWlsLCAyNTQpLnRvTG93ZXJDYXNlKCk7CiAgY29uc3Qgc3RvcmUgPSB0ZXh0KHN0b3JlTmFtZSwgMTAwKSwgbG9jID0gdGV4dChsb2NhdGlvbiwgMTUwKTsKICBpZiAobmFtZS5sZW5ndGggPCAyIHx8ICEvXlteXHNAXStAW15cc0BdK1wuW15cc0BdKyQvLnRlc3Qobm9ybWFsaXplZEVtYWlsKSB8fAogICAgICB0eXBlb2YgcGFzc3dvcmQgIT09ICdzdHJpbmcnIHx8IHBhc3N3b3JkLmxlbmd0aCA8IDggfHwgQnVmZmVyLmJ5dGVMZW5ndGgocGFzc3dvcmQpID4gNzIgfHwKICAgICAgc3RvcmUubGVuZ3RoIDwgMiB8fCAhbG9jIHx8ICFbJ2luZGl2aWR1YWwnLCAnYnVzaW5lc3MnXS5pbmNsdWRlcyhhY2NvdW50VHlwZSkpIHsKICAgIHJldHVybiBmYWlsKHJlcywgNDAwLCAnUHJvdmlkZSB2YWxpZCBhY2NvdW50IGFuZCBzdG9yZSBkZXRhaWxzLiBQYXNzd29yZCBtdXN0IGJlIGF0IGxlYXN0IDggY2hhcmFjdGVycyBhbmQgYXQgbW9zdCA3MiBieXRlcy4nKTsKICB9CiAgY29uc3QgdmVyaWZpY2F0aW9uQ29kZSA9IFN0cmluZyhjcnlwdG8ucmFuZG9tSW50KDEwMDAwMCwgMTAwMDAwMCkpOwogIGNvbnN0IHZlcmlmaWNhdGlvbkhhc2ggPSBjcnlwdG8uY3JlYXRlSGFzaCgnc2hhMjU2JykudXBkYXRlKHZlcmlmaWNhdGlvbkNvZGUpLmRpZ2VzdCgnaGV4Jyk7CiAgY29uc3Qgc2Vzc2lvbiA9IGF3YWl0IG1vbmdvb3NlLnN0YXJ0U2Vzc2lvbigpOwogIHRyeSB7CiAgICBsZXQgdXNlciwgcHJvZmlsZTsKICAgIGF3YWl0IHNlc3Npb24ud2l0aFRyYW5zYWN0aW9uKGFzeW5jICgpID0+IHsKICAgICAgW3VzZXJdID0gYXdhaXQgVXNlci5jcmVhdGUoW3sgZnVsbE5hbWU6IG5hbWUsIGVtYWlsOiBub3JtYWxpemVkRW1haWwsIHBhc3N3b3JkSGFzaDogcGFzc3dvcmQsIHJvbGU6ICdzZWxsZXInLCBlbWFpbFZlcmlmaWNhdGlvbkNvZGVIYXNoOiB2ZXJpZmljYXRpb25IYXNoLCBlbWFpbFZlcmlmaWNhdGlvbkV4cGlyZXM6IG5ldyBEYXRlKERhdGUubm93KCkgKyAxODAwMDAwKSB9XSwgeyBzZXNzaW9uIH0pOwogICAgICBjb25zdCBzbHVnID0gc3RvcmUudG9Mb3dlckNhc2UoKS5yZXBsYWNlKC9bXmEtejAtOV0rL2csICctJykucmVwbGFjZSgvXi18LSQvZywgJycpIHx8ICdzdG9yZSc7CiAgICAgIFtwcm9maWxlXSA9IGF3YWl0IFNlbGxlclByb2ZpbGUuY3JlYXRlKFt7IHVzZXI6IHVzZXIuX2lkLCBzdG9yZU5hbWU6IHN0b3JlLCBzbHVnOiBzbHVnICsgJy0nICsgY3J5cHRvLnJhbmRvbUJ5dGVzKDQpLnRvU3RyaW5nKCdoZXgnKSwKICAgICAgICBsb2NhdGlvbjogbG9jLCBhY2NvdW50VHlwZSwgc3RhdHVzOiAncGVuZGluZycsIGJhZGdlOiAnU2VsbGVyJywgaW5pdGlhbHM6IHN0b3JlLnNwbGl0KCcgJykubWFwKHcgPT4gd1swXSkuam9pbignJykuc2xpY2UoMCwgMykudG9VcHBlckNhc2UoKSB9XSwgeyBzZXNzaW9uIH0pOwogICAgfSk7CiAgICBjb25zdCBlbWFpbERlbGl2ZXJ5ID0gcHJvY2Vzcy5lbnYuTk9ERV9FTlYgPT09ICdkZXZlbG9wbWVudCcgPyAnZGV2ZWxvcG1lbnQnIDogYXdhaXQgdHJ5VmVyaWZpY2F0aW9uRW1haWwobm9ybWFsaXplZEVtYWlsLCB2ZXJpZmljYXRpb25Db2RlKTsKICAgIHJlcy5zdGF0dXMoMjAxKS5qc29uKHsgZW1haWxEZWxpdmVyeSwgdG9rZW46IHNpZ25BdXRoVG9rZW4odXNlci5faWQsICdzZWxsZXInKSwgdXNlcjogewogICAgICBpZDogdXNlci5faWQsIGZ1bGxOYW1lOiB1c2VyLmZ1bGxOYW1lLCBlbWFpbDogdXNlci5lbWFpbCwgcm9sZTogJ3NlbGxlcicsIGlzRW1haWxWZXJpZmllZDogZmFsc2UsCiAgICAgIGFkZHJlc3NlczogW10sIG5vdGlmaWNhdGlvbnM6IFtdCiAgICB9LCBzZWxsZXI6IHByb2ZpbGUgfSk7CiAgfSBjYXRjaCAoZXJyKSB7CiAgICBpZiAoZXJyLmNvZGUgPT09IDExMDAwKSByZXR1cm4gZmFpbChyZXMsIDQwOSwgJ0FuIGFjY291bnQgb3Igc3RvcmUgYWxyZWFkeSBleGlzdHMuJyk7CiAgICBuZXh0KGVycik7CiAgfSBmaW5hbGx5IHsgYXdhaXQgc2Vzc2lvbi5lbmRTZXNzaW9uKCk7IH0KfSk7Cgpyb3V0ZXIuZ2V0KCcvbWUnLCBwcm90ZWN0LCBhdXRob3JpemUoJ3NlbGxlcicpLCBhc3luYyAocmVxLCByZXMsIG5leHQpID0+IHsKICB0cnkgewogICAgY29uc3Qgc2VsbGVyID0gYXdhaXQgU2VsbGVyUHJvZmlsZS5maW5kT25lKHsgdXNlcjogcmVxLnVzZXIuX2lkIH0pOwogICAgaWYgKCFzZWxsZXIpIHJldHVybiBmYWlsKHJlcywgNDA0LCAnU2VsbGVyIHByb2ZpbGUgbm90IGZvdW5kLicpOwogICAgY29uc3QgcHJvZHVjdHMgPSBhd2FpdCBQcm9kdWN0LmZpbmQoeyBzZWxsZXJQcm9maWxlOiBzZWxsZXIuX2lkIH0pLnNvcnQoeyBjcmVhdGVkQXQ6IC0xIH0pOwogICAgcmVzLmpzb24oeyBzZWxsZXIsIHByb2R1Y3RzIH0pOwogIH0gY2F0Y2ggKGVycikgeyBuZXh0KGVycik7IH0KfSk7Cgpyb3V0ZXIucG9zdCgnL3VwbG9hZC1zaWduYXR1cmUnLCBwcm90ZWN0LCBhdXRob3JpemUoJ3NlbGxlcicpLCBhc3luYyAocmVxLCByZXMsIG5leHQpID0+IHsKICB0cnkgewogICAgaWYgKCFhd2FpdCBTZWxsZXJQcm9maWxlLmV4aXN0cyh7IHVzZXI6IHJlcS51c2VyLl9pZCwgc3RhdHVzOiAnYXBwcm92ZWQnIH0pKSByZXR1cm4gZmFpbChyZXMsIDQwMywgJ1NlbGxlciBhcHByb3ZhbCBpcyByZXF1aXJlZC4nKTsKICAgIGNvbnN0IHsgQ0xPVURJTkFSWV9DTE9VRF9OQU1FOiBjbG91ZCwgQ0xPVURJTkFSWV9BUElfS0VZOiBrZXksIENMT1VESU5BUllfQVBJX1NFQ1JFVDogc2VjcmV0IH0gPSBwcm9jZXNzLmVudjsKICAgIGlmICghY2xvdWQgfHwgIWtleSB8fCAhc2VjcmV0KSByZXR1cm4gZmFpbChyZXMsIDUwMywgJ0ltYWdlIHVwbG9hZHMgYXJlIG5vdCBjb25maWd1cmVkLiBVc2UgYW4gSFRUUFMgaW1hZ2UgVVJMLicpOwogICAgY29uc3QgdGltZXN0YW1wID0gTWF0aC5mbG9vcihEYXRlLm5vdygpIC8gMTAwMCk7CiAgICBjb25zdCBmb2xkZXIgPSAnb3J5dmFudGEvJyArIHJlcS51c2VyLl9pZDsKICAgIGNvbnN0IHNpZ25hdHVyZSA9IGNyeXB0by5jcmVhdGVIYXNoKCdzaGExJykudXBkYXRlKCdmb2xkZXI9JyArIGZvbGRlciArICcmdGltZXN0YW1wPScgKyB0aW1lc3RhbXAgKyBzZWNyZXQpLmRpZ2VzdCgnaGV4Jyk7CiAgICByZXMuanNvbih7IGNsb3VkLCBrZXksIHRpbWVzdGFtcCwgZm9sZGVyLCBzaWduYXR1cmUgfSk7CiAgfSBjYXRjaCAoZXJyKSB7IG5leHQoZXJyKTsgfQp9KTsKCnJvdXRlci5wb3N0KCcvcHJvZHVjdHMnLCBwcm90ZWN0LCBhdXRob3JpemUoJ3NlbGxlcicpLCBhc3luYyAocmVxLCByZXMsIG5leHQpID0+IHsKICB0cnkgewogICAgY29uc3Qgc2VsbGVyID0gYXdhaXQgU2VsbGVyUHJvZmlsZS5maW5kT25lKHsgdXNlcjogcmVxLnVzZXIuX2lkLCBzdGF0dXM6ICdhcHByb3ZlZCcgfSk7CiAgICBpZiAoIXNlbGxlcikgcmV0dXJuIGZhaWwocmVzLCA0MDMsICdTZWxsZXIgYXBwcm92YWwgaXMgcmVxdWlyZWQuJyk7CiAgICBjb25zdCB7IG5hbWUsIGJyYW5kLCBjYXRlZ29yeSwgY2F0ZWdvcnlTbHVnLCBkZXNjcmlwdGlvbiwgaW1hZ2VzLCBwcmljZU5HTiwgc3RvY2ssIHZhcmlhdGlvbnMgfSA9IHJlcS5ib2R5OwogICAgY29uc3QgcHJpY2UgPSBOdW1iZXIocHJpY2VOR04pLCBxdHkgPSBOdW1iZXIoc3RvY2spOwogICAgaWYgKCF0ZXh0KG5hbWUpIHx8ICF0ZXh0KGJyYW5kKSB8fCAhdGV4dChjYXRlZ29yeSkgfHwgIS9eW2EtejAtOS1dezEsODB9JC8udGVzdChjYXRlZ29yeVNsdWcgfHwgJycpIHx8CiAgICAgICAgIXRleHQoZGVzY3JpcHRpb24sIDUwMDApIHx8ICFOdW1iZXIuaXNGaW5pdGUocHJpY2UpIHx8IHByaWNlIDw9IDAgfHwgIU51bWJlci5pc1NhZmVJbnRlZ2VyKHF0eSkgfHwgcXR5IDwgMCB8fAogICAgICAgICFBcnJheS5pc0FycmF5KGltYWdlcykgfHwgaW1hZ2VzLmxlbmd0aCA8IDEgfHwgaW1hZ2VzLmxlbmd0aCA+IDggfHwKICAgICAgICAhaW1hZ2VzLmV2ZXJ5KHUgPT4gdHlwZW9mIHUgPT09ICdzdHJpbmcnICYmIC9eaHR0cHM6XC9cL1teXHNdKyQvaS50ZXN0KHUpICYmIHUubGVuZ3RoIDwgMjA0OCkpIHsKICAgICAgcmV0dXJuIGZhaWwocmVzLCA0MDAsICdQcm92aWRlIHZhbGlkIHByb2R1Y3QgZGV0YWlscywgc3RvY2ssIHByaWNlIGFuZCBIVFRQUyBpbWFnZSBVUkxzLicpOwogICAgfQogICAgY29uc3QgZ3JvdXBzID0gQXJyYXkuaXNBcnJheSh2YXJpYXRpb25zKSA/IHZhcmlhdGlvbnMgOiBbXTsKICAgIGlmIChncm91cHMubGVuZ3RoID4gMTAgfHwgZ3JvdXBzLnNvbWUoZyA9PiAhZyB8fCAhdGV4dChnLm5hbWUsIDgwKSB8fCAhQXJyYXkuaXNBcnJheShnLm9wdGlvbnMpIHx8CiAgICAgICFnLm9wdGlvbnMubGVuZ3RoIHx8IGcub3B0aW9ucy5sZW5ndGggPiAzMCB8fCBnLm9wdGlvbnMuc29tZShvID0+ICF0ZXh0KG8sIDgwKSkpKSByZXR1cm4gZmFpbChyZXMsIDQwMCwgJ0ludmFsaWQgdmFyaWF0aW9ucy4nKTsKICAgIGNvbnN0IHByb2R1Y3QgPSBhd2FpdCBQcm9kdWN0LmNyZWF0ZSh7CiAgICAgIHNlbGxlclByb2ZpbGU6IHNlbGxlci5faWQsIHNlbGxlck5hbWU6IHNlbGxlci5zdG9yZU5hbWUsIHNlbGxlclZlcmlmaWVkOiB0cnVlLAogICAgICBuYW1lOiB0ZXh0KG5hbWUpLCBicmFuZDogdGV4dChicmFuZCksIGNhdGVnb3J5OiB0ZXh0KGNhdGVnb3J5KSwgY2F0ZWdvcnlTbHVnLAogICAgICBkZXNjcmlwdGlvbjogdGV4dChkZXNjcmlwdGlvbiwgNTAwMCksIGltYWdlcywgcHJpY2VOR046IHByaWNlLCBzdG9jazogcXR5LCB0b3RhbFN0b2NrOiBxdHksCiAgICAgIHZhcmlhdGlvbnM6IGdyb3Vwcy5tYXAoZyA9PiAoeyBuYW1lOiB0ZXh0KGcubmFtZSwgODApLCBvcHRpb25zOiBnLm9wdGlvbnMubWFwKG8gPT4gdGV4dChvLCA4MCkpIH0pKSwKICAgICAgc2hpcHNGcm9tOiBzZWxsZXIubG9jYXRpb24sIGFwcHJvdmFsU3RhdHVzOiAncGVuZGluZycsIHJhdGluZzogMAogICAgfSk7CiAgICByZXMuc3RhdHVzKDIwMSkuanNvbih7IHByb2R1Y3QgfSk7CiAgfSBjYXRjaCAoZXJyKSB7IG5leHQoZXJyKTsgfQp9KTsKCnJvdXRlci5wYXRjaCgnL3Byb2R1Y3RzLzppZCcsIHByb3RlY3QsIGF1dGhvcml6ZSgnc2VsbGVyJyksIGFzeW5jIChyZXEsIHJlcywgbmV4dCkgPT4gewogIHRyeSB7CiAgICBjb25zdCBzZWxsZXIgPSBhd2FpdCBTZWxsZXJQcm9maWxlLmZpbmRPbmUoeyB1c2VyOiByZXEudXNlci5faWQsIHN0YXR1czogJ2FwcHJvdmVkJyB9KTsKICAgIGlmICghc2VsbGVyIHx8ICFtb25nb29zZS5pc1ZhbGlkT2JqZWN0SWQocmVxLnBhcmFtcy5pZCkpIHJldHVybiBmYWlsKHJlcywgNDAzLCAnU2VsbGVyIGFwcHJvdmFsIGFuZCBhIHZhbGlkIHByb2R1Y3QgYXJlIHJlcXVpcmVkLicpOwogICAgY29uc3QgeyBuYW1lLCBicmFuZCwgZGVzY3JpcHRpb24sIHByaWNlTkdOLCBzdG9jaywgaW1hZ2VzIH0gPSByZXEuYm9keTsKICAgIGNvbnN0IHByaWNlID0gTnVtYmVyKHByaWNlTkdOKSwgcXR5ID0gTnVtYmVyKHN0b2NrKTsKICAgIGlmICghdGV4dChuYW1lKSB8fCAhdGV4dChicmFuZCkgfHwgIXRleHQoZGVzY3JpcHRpb24sIDUwMDApIHx8ICFOdW1iZXIuaXNGaW5pdGUocHJpY2UpIHx8IHByaWNlIDw9IDAgfHwKICAgICAgICAhTnVtYmVyLmlzU2FmZUludGVnZXIocXR5KSB8fCBxdHkgPCAwIHx8ICFBcnJheS5pc0FycmF5KGltYWdlcykgfHwgIWltYWdlcy5sZW5ndGggfHwgaW1hZ2VzLmxlbmd0aCA+IDggfHwKICAgICAgICAhaW1hZ2VzLmV2ZXJ5KHUgPT4gdHlwZW9mIHUgPT09ICdzdHJpbmcnICYmIC9eaHR0cHM6XC9cL1teXHNdKyQvaS50ZXN0KHUpICYmIHUubGVuZ3RoIDwgMjA0OCkpCiAgICAgIHJldHVybiBmYWlsKHJlcywgNDAwLCAnSW52YWxpZCBwcm9kdWN0IGRldGFpbHMuJyk7CiAgICBjb25zdCBwcm9kdWN0ID0gYXdhaXQgUHJvZHVjdC5maW5kT25lQW5kVXBkYXRlKHsgX2lkOiByZXEucGFyYW1zLmlkLCBzZWxsZXJQcm9maWxlOiBzZWxsZXIuX2lkIH0sIHsKICAgICAgbmFtZTogdGV4dChuYW1lKSwgYnJhbmQ6IHRleHQoYnJhbmQpLCBkZXNjcmlwdGlvbjogdGV4dChkZXNjcmlwdGlvbiwgNTAwMCksCiAgICAgIHByaWNlTkdOOiBwcmljZSwgc3RvY2s6IHF0eSwgaW1hZ2VzLCBhcHByb3ZhbFN0YXR1czogJ3BlbmRpbmcnCiAgICB9LCB7IG5ldzogdHJ1ZSwgcnVuVmFsaWRhdG9yczogdHJ1ZSB9KTsKICAgIGlmICghcHJvZHVjdCkgcmV0dXJuIGZhaWwocmVzLCA0MDQsICdQcm9kdWN0IG5vdCBmb3VuZC4nKTsKICAgIHJlcy5qc29uKHsgcHJvZHVjdCB9KTsKICB9IGNhdGNoIChlcnIpIHsgbmV4dChlcnIpOyB9Cn0pOwoKcm91dGVyLmdldCgnL2FkbWluL3F1ZXVlJywgcHJvdGVjdCwgYXV0aG9yaXplKCdhZG1pbicpLCBhc3luYyAoX3JlcSwgcmVzLCBuZXh0KSA9PiB7CiAgdHJ5IHsKICAgIGNvbnN0IFtzZWxsZXJzLCBwcm9kdWN0c10gPSBhd2FpdCBQcm9taXNlLmFsbChbCiAgICAgIFNlbGxlclByb2ZpbGUuZmluZCh7IHN0YXR1czogJ3BlbmRpbmcnIH0pLnBvcHVsYXRlKCd1c2VyJywgJ2Z1bGxOYW1lIGVtYWlsJykuc29ydCh7IGNyZWF0ZWRBdDogLTEgfSksCiAgICAgIFByb2R1Y3QuZmluZCh7IGFwcHJvdmFsU3RhdHVzOiAncGVuZGluZycgfSkuc29ydCh7IGNyZWF0ZWRBdDogLTEgfSkKICAgIF0pOwogICAgcmVzLmpzb24oeyBzZWxsZXJzLCBwcm9kdWN0cyB9KTsKICB9IGNhdGNoIChlcnIpIHsgbmV4dChlcnIpOyB9Cn0pOwpyb3V0ZXIucGF0Y2goJy9hZG1pbi9zZWxsZXJzLzppZCcsIHByb3RlY3QsIGF1dGhvcml6ZSgnYWRtaW4nKSwgYXN5bmMgKHJlcSwgcmVzLCBuZXh0KSA9PiB7CiAgdHJ5IHsKICAgIGlmICghbW9uZ29vc2UuaXNWYWxpZE9iamVjdElkKHJlcS5wYXJhbXMuaWQpIHx8ICFbJ2FwcHJvdmVkJywgJ3JlamVjdGVkJ10uaW5jbHVkZXMocmVxLmJvZHkuc3RhdHVzKSkgcmV0dXJuIGZhaWwocmVzLCA0MDAsICdJbnZhbGlkIGRlY2lzaW9uLicpOwogICAgY29uc3Qgc2VsbGVyID0gYXdhaXQgU2VsbGVyUHJvZmlsZS5maW5kT25lQW5kVXBkYXRlKHsgX2lkOiByZXEucGFyYW1zLmlkLCBzdGF0dXM6ICdwZW5kaW5nJyB9LCB7IHN0YXR1czogcmVxLmJvZHkuc3RhdHVzIH0sIHsgbmV3OiB0cnVlIH0pOwogICAgaWYgKCFzZWxsZXIpIHJldHVybiBmYWlsKHJlcywgNDA0LCAnUGVuZGluZyBzZWxsZXIgbm90IGZvdW5kLicpOwogICAgcmVzLmpzb24oeyBzZWxsZXIgfSk7CiAgfSBjYXRjaCAoZXJyKSB7IG5leHQoZXJyKTsgfQp9KTsKcm91dGVyLnBhdGNoKCcvYWRtaW4vcHJvZHVjdHMvOmlkJywgcHJvdGVjdCwgYXV0aG9yaXplKCdhZG1pbicpLCBhc3luYyAocmVxLCByZXMsIG5leHQpID0+IHsKICB0cnkgewogICAgaWYgKCFtb25nb29zZS5pc1ZhbGlkT2JqZWN0SWQocmVxLnBhcmFtcy5pZCkgfHwgIVsnYXBwcm92ZWQnLCAncmVqZWN0ZWQnXS5pbmNsdWRlcyhyZXEuYm9keS5zdGF0dXMpKSByZXR1cm4gZmFpbChyZXMsIDQwMCwgJ0ludmFsaWQgZGVjaXNpb24uJyk7CiAgICBjb25zdCBwcm9kdWN0ID0gYXdhaXQgUHJvZHVjdC5maW5kT25lKHsgX2lkOiByZXEucGFyYW1zLmlkLCBhcHByb3ZhbFN0YXR1czogJ3BlbmRpbmcnIH0pOwogICAgaWYgKCFwcm9kdWN0KSByZXR1cm4gZmFpbChyZXMsIDQwNCwgJ1BlbmRpbmcgcHJvZHVjdCBub3QgZm91bmQuJyk7CiAgICBpZiAocmVxLmJvZHkuc3RhdHVzID09PSAnYXBwcm92ZWQnICYmICFhd2FpdCBTZWxsZXJQcm9maWxlLmV4aXN0cyh7IF9pZDogcHJvZHVjdC5zZWxsZXJQcm9maWxlLCBzdGF0dXM6ICdhcHByb3ZlZCcgfSkpIHJldHVybiBmYWlsKHJlcywgNDAzLCAnU2VsbGVyIG11c3QgYmUgYXBwcm92ZWQuJyk7CiAgICBwcm9kdWN0LmFwcHJvdmFsU3RhdHVzID0gcmVxLmJvZHkuc3RhdHVzOwogICAgYXdhaXQgcHJvZHVjdC5zYXZlKCk7CiAgICByZXMuanNvbih7IHByb2R1Y3QgfSk7CiAgfSBjYXRjaCAoZXJyKSB7IG5leHQoZXJyKTsgfQp9KTsKZXhwb3J0IGRlZmF1bHQgcm91dGVyOwo=
+import express from 'express';
+import mongoose from 'mongoose';
+import crypto from 'crypto';
+import User from '../models/User.js';
+import SellerProfile from '../models/SellerProfile.js';
+import Product from '../models/Product.js';
+import { protect, authorize, signAuthToken } from '../middleware/authMiddleware.js';
+import { authLimiter } from '../middleware/rateLimiters.js';
+import { tryVerificationEmail } from '../services/accountEmail.js';
+
+const router = express.Router();
+const text = (v, max = 200) => typeof v === 'string' ? v.trim().slice(0, max) : '';
+const fail = (res, status, message) => res.status(status).json({ message });
+
+router.post('/register', authLimiter, async (req, res, next) => {
+  const { fullName, email, password, storeName, location, accountType } = req.body;
+  const name = text(fullName, 100), normalizedEmail = text(email, 254).toLowerCase();
+  const store = text(storeName, 100), loc = text(location, 150);
+  if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail) ||
+      typeof password !== 'string' || password.length < 8 || Buffer.byteLength(password) > 72 ||
+      store.length < 2 || !loc || !['individual', 'business'].includes(accountType)) {
+    return fail(res, 400, 'Provide valid account and store details. Password must be at least 8 characters and at most 72 bytes.');
+  }
+  const verificationCode = String(crypto.randomInt(100000, 1000000));
+  const verificationHash = crypto.createHash('sha256').update(verificationCode).digest('hex');
+  const session = await mongoose.startSession();
+  try {
+    let user, profile;
+    await session.withTransaction(async () => {
+      [user] = await User.create([{ fullName: name, email: normalizedEmail, passwordHash: password, role: 'seller', emailVerificationCodeHash: verificationHash, emailVerificationExpires: new Date(Date.now() + 1800000) }], { session });
+      const slug = store.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'store';
+      [profile] = await SellerProfile.create([{ user: user._id, storeName: store, slug: slug + '-' + crypto.randomBytes(4).toString('hex'),
+        location: loc, accountType, status: 'pending', badge: 'Seller', initials: store.split(' ').map(w => w[0]).join('').slice(0, 3).toUpperCase() }], { session });
+    });
+    const emailDelivery = process.env.NODE_ENV === 'development' ? 'development' : await tryVerificationEmail(normalizedEmail, verificationCode);
+    res.status(201).json({ emailDelivery, token: signAuthToken(user._id, 'seller'), user: {
+      id: user._id, fullName: user.fullName, email: user.email, role: 'seller', isEmailVerified: false,
+      addresses: [], notifications: []
+    }, seller: profile });
+  } catch (err) {
+    if (err.code === 11000) return fail(res, 409, 'An account or store already exists.');
+    next(err);
+  } finally { await session.endSession(); }
+});
+
+router.get('/me', protect, authorize('seller'), async (req, res, next) => {
+  try {
+    const seller = await SellerProfile.findOne({ user: req.user._id });
+    if (!seller) return fail(res, 404, 'Seller profile not found.');
+    const products = await Product.find({ sellerProfile: seller._id }).sort({ createdAt: -1 });
+    res.json({ seller, products });
+  } catch (err) { next(err); }
+});
+
+router.post('/upload-signature', protect, authorize('seller'), async (req, res, next) => {
+  try {
+    if (!await SellerProfile.exists({ user: req.user._id, status: 'approved' })) return fail(res, 403, 'Seller approval is required.');
+    const { CLOUDINARY_CLOUD_NAME: cloud, CLOUDINARY_API_KEY: key, CLOUDINARY_API_SECRET: secret } = process.env;
+    if (!cloud || !key || !secret) return fail(res, 503, 'Image uploads are not configured. Use an HTTPS image URL.');
+    const timestamp = Math.floor(Date.now() / 1000);
+    const folder = 'oryvanta/' + req.user._id;
+    const signature = crypto.createHash('sha1').update('folder=' + folder + '&timestamp=' + timestamp + secret).digest('hex');
+    res.json({ cloud, key, timestamp, folder, signature });
+  } catch (err) { next(err); }
+});
+
+router.post('/products', protect, authorize('seller'), async (req, res, next) => {
+  try {
+    const seller = await SellerProfile.findOne({ user: req.user._id, status: 'approved' });
+    if (!seller) return fail(res, 403, 'Seller approval is required.');
+    const { name, brand, category, categorySlug, description, images, priceNGN, stock, variations } = req.body;
+    const price = Number(priceNGN), qty = Number(stock);
+    if (!text(name) || !text(brand) || !text(category) || !/^[a-z0-9-]{1,80}$/.test(categorySlug || '') ||
+        !text(description, 5000) || !Number.isFinite(price) || price <= 0 || !Number.isSafeInteger(qty) || qty < 0 ||
+        !Array.isArray(images) || images.length < 1 || images.length > 8 ||
+        !images.every(u => typeof u === 'string' && /^https:\/\/[^\s]+$/i.test(u) && u.length < 2048)) {
+      return fail(res, 400, 'Provide valid product details, stock, price and HTTPS image URLs.');
+    }
+    const groups = Array.isArray(variations) ? variations : [];
+    if (groups.length > 10 || groups.some(g => !g || !text(g.name, 80) || !Array.isArray(g.options) ||
+      !g.options.length || g.options.length > 30 || g.options.some(o => !text(o, 80)))) return fail(res, 400, 'Invalid variations.');
+    const product = await Product.create({
+      sellerProfile: seller._id, sellerName: seller.storeName, sellerVerified: true,
+      name: text(name), brand: text(brand), category: text(category), categorySlug,
+      description: text(description, 5000), images, priceNGN: price, stock: qty, totalStock: qty,
+      variations: groups.map(g => ({ name: text(g.name, 80), options: g.options.map(o => text(o, 80)) })),
+      shipsFrom: seller.location, approvalStatus: 'pending', rating: 0
+    });
+    res.status(201).json({ product });
+  } catch (err) { next(err); }
+});
+
+router.patch('/products/:id', protect, authorize('seller'), async (req, res, next) => {
+  try {
+    const seller = await SellerProfile.findOne({ user: req.user._id, status: 'approved' });
+    if (!seller || !mongoose.isValidObjectId(req.params.id)) return fail(res, 403, 'Seller approval and a valid product are required.');
+    const { name, brand, description, priceNGN, stock, images } = req.body;
+    const price = Number(priceNGN), qty = Number(stock);
+    if (!text(name) || !text(brand) || !text(description, 5000) || !Number.isFinite(price) || price <= 0 ||
+        !Number.isSafeInteger(qty) || qty < 0 || !Array.isArray(images) || !images.length || images.length > 8 ||
+        !images.every(u => typeof u === 'string' && /^https:\/\/[^\s]+$/i.test(u) && u.length < 2048))
+      return fail(res, 400, 'Invalid product details.');
+    const product = await Product.findOneAndUpdate({ _id: req.params.id, sellerProfile: seller._id }, {
+      name: text(name), brand: text(brand), description: text(description, 5000),
+      priceNGN: price, stock: qty, images, approvalStatus: 'pending'
+    }, { new: true, runValidators: true });
+    if (!product) return fail(res, 404, 'Product not found.');
+    res.json({ product });
+  } catch (err) { next(err); }
+});
+
+router.get('/admin/queue', protect, authorize('admin'), async (_req, res, next) => {
+  try {
+    const [sellers, products] = await Promise.all([
+      SellerProfile.find({ status: 'pending' }).populate('user', 'fullName email').sort({ createdAt: -1 }),
+      Product.find({ approvalStatus: 'pending' }).sort({ createdAt: -1 })
+    ]);
+    res.json({ sellers, products });
+  } catch (err) { next(err); }
+});
+router.patch('/admin/sellers/:id', protect, authorize('admin'), async (req, res, next) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id) || !['approved', 'rejected'].includes(req.body.status)) return fail(res, 400, 'Invalid decision.');
+    const seller = await SellerProfile.findOneAndUpdate({ _id: req.params.id, status: 'pending' }, { status: req.body.status }, { new: true });
+    if (!seller) return fail(res, 404, 'Pending seller not found.');
+    res.json({ seller });
+  } catch (err) { next(err); }
+});
+router.patch('/admin/products/:id', protect, authorize('admin'), async (req, res, next) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id) || !['approved', 'rejected'].includes(req.body.status)) return fail(res, 400, 'Invalid decision.');
+    const product = await Product.findOne({ _id: req.params.id, approvalStatus: 'pending' });
+    if (!product) return fail(res, 404, 'Pending product not found.');
+    if (req.body.status === 'approved' && !await SellerProfile.exists({ _id: product.sellerProfile, status: 'approved' })) return fail(res, 403, 'Seller must be approved.');
+    product.approvalStatus = req.body.status;
+    await product.save();
+    res.json({ product });
+  } catch (err) { next(err); }
+});
+export default router;

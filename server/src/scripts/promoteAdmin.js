@@ -1,1 +1,43 @@
-aW1wb3J0ICdkb3RlbnYvY29uZmlnJzsKaW1wb3J0IHsgY3JlYXRlSW50ZXJmYWNlIH0gZnJvbSAnbm9kZTpyZWFkbGluZS9wcm9taXNlcyc7CmltcG9ydCB7IHN0ZGluLCBzdGRvdXQgfSBmcm9tICdub2RlOnByb2Nlc3MnOwppbXBvcnQgbW9uZ29vc2UgZnJvbSAnbW9uZ29vc2UnOwppbXBvcnQgVXNlciBmcm9tICcuLi9tb2RlbHMvVXNlci5qcyc7CmltcG9ydCB7IGNvbm5lY3REQiB9IGZyb20gJy4uL2NvbmZpZy9kYi5qcyc7CgppZiAoIXN0ZGluLmlzVFRZKSB0aHJvdyBuZXcgRXJyb3IoJ1J1biB0aGlzIGNvbW1hbmQgaW4gYW4gaW50ZXJhY3RpdmUgdGVybWluYWwuJyk7CmNvbnN0IHJsID0gY3JlYXRlSW50ZXJmYWNlKHsgaW5wdXQ6IHN0ZGluLCBvdXRwdXQ6IHN0ZG91dCB9KTsKdHJ5IHsKICBjb25zdCBlbWFpbCA9IChhd2FpdCBybC5xdWVzdGlvbignRXhpc3RpbmcgY3VzdG9tZXIgZW1haWwgdG8gcHJvbW90ZTogJykpLnRyaW0oKS50b0xvd2VyQ2FzZSgpOwogIGlmICghZW1haWwgfHwgYXdhaXQgcmwucXVlc3Rpb24oJ1R5cGUgUFJPTU9URSB0byBncmFudCBhZG1pbmlzdHJhdG9yIGFjY2VzczogJykgIT09ICdQUk9NT1RFJykgewogICAgY29uc29sZS5sb2coJ0NhbmNlbGxlZC4nKTsKICB9IGVsc2UgewogICAgYXdhaXQgY29ubmVjdERCKCk7CiAgICBjb25zdCBhY2NvdW50ID0gYXdhaXQgVXNlci5maW5kT25lKHsgZW1haWwgfSkuc2VsZWN0KCdyb2xlIGlzU3VzcGVuZGVkIGlzRW1haWxWZXJpZmllZCcpLmxlYW4oKTsKICAgIGlmICghYWNjb3VudCkgewogICAgICBjb25zb2xlLmxvZygnTm8gT1JZVkFOVEEgYWNjb3VudCBleGlzdHMgd2l0aCB0aGF0IGVtYWlsLiBSZWdpc3RlciBhIGN1c3RvbWVyIGFjY291bnQgb24gdGhlIHN0b3JlZnJvbnQgZmlyc3QuJyk7CiAgICAgIHByb2Nlc3MuZXhpdENvZGUgPSAxOwogICAgfSBlbHNlIGlmIChhY2NvdW50LmlzU3VzcGVuZGVkKSB7CiAgICAgIGNvbnNvbGUubG9nKCdUaGlzIGFjY291bnQgaXMgc3VzcGVuZGVkLiBBZG1pbmlzdHJhdG9yIGFjY2VzcyB3YXMgbm90IGdyYW50ZWQuJyk7CiAgICAgIHByb2Nlc3MuZXhpdENvZGUgPSAxOwogICAgfSBlbHNlIGlmICghYWNjb3VudC5pc0VtYWlsVmVyaWZpZWQpIHsKICAgICAgY29uc29sZS5sb2coJ1ZlcmlmeSB0aGlzIGVtYWlsIG9uIE9SWVZBTlRBIGJlZm9yZSBncmFudGluZyBhZG1pbmlzdHJhdG9yIGFjY2Vzcy4nKTsKICAgICAgcHJvY2Vzcy5leGl0Q29kZSA9IDE7CiAgICB9IGVsc2UgaWYgKGFjY291bnQucm9sZSA9PT0gJ2FkbWluJykgewogICAgICBjb25zb2xlLmxvZygnVGhpcyBhY2NvdW50IGlzIGFscmVhZHkgYW4gYWRtaW5pc3RyYXRvci4gU2lnbiBvdXQgYW5kIHNpZ24gaW4gYWdhaW4uJyk7CiAgICB9IGVsc2UgaWYgKGFjY291bnQucm9sZSAhPT0gJ2N1c3RvbWVyJykgewogICAgICBjb25zb2xlLmxvZygnVGhpcyBhY2NvdW50IGhhcyByb2xlICcgKyBhY2NvdW50LnJvbGUgKyAnLiBVc2UgYSBzZXBhcmF0ZSBjdXN0b21lciBhY2NvdW50IGZvciBhZG1pbmlzdHJhdG9yIGFjY2Vzcy4nKTsKICAgICAgcHJvY2Vzcy5leGl0Q29kZSA9IDE7CiAgICB9IGVsc2UgewogICAgICBjb25zdCB1c2VyID0gYXdhaXQgVXNlci5maW5kT25lQW5kVXBkYXRlKAogICAgICAgIHsgX2lkOiBhY2NvdW50Ll9pZCwgcm9sZTogJ2N1c3RvbWVyJywgaXNTdXNwZW5kZWQ6IGZhbHNlLCBpc0VtYWlsVmVyaWZpZWQ6IHRydWUgfSwKICAgICAgICB7IHJvbGU6ICdhZG1pbicgfSwgeyBuZXc6IHRydWUgfQogICAgICApOwogICAgICBpZiAoIXVzZXIpIHRocm93IG5ldyBFcnJvcignQWNjb3VudCBjaGFuZ2VkIGR1cmluZyBzZXR1cC4gUGxlYXNlIHJldHJ5LicpOwogICAgICBjb25zb2xlLmxvZygnQWRtaW5pc3RyYXRvciByb2xlIGdyYW50ZWQuIFNpZ24gb3V0IGFuZCBzaWduIGluIGFnYWluLicpOwogICAgfQogIH0KfSBmaW5hbGx5IHsKICBybC5jbG9zZSgpOwogIGF3YWl0IG1vbmdvb3NlLmRpc2Nvbm5lY3QoKTsKfQo=
+import 'dotenv/config';
+import { createInterface } from 'node:readline/promises';
+import { stdin, stdout } from 'node:process';
+import mongoose from 'mongoose';
+import User from '../models/User.js';
+import { connectDB } from '../config/db.js';
+
+if (!stdin.isTTY) throw new Error('Run this command in an interactive terminal.');
+const rl = createInterface({ input: stdin, output: stdout });
+try {
+  const email = (await rl.question('Existing customer email to promote: ')).trim().toLowerCase();
+  if (!email || await rl.question('Type PROMOTE to grant administrator access: ') !== 'PROMOTE') {
+    console.log('Cancelled.');
+  } else {
+    await connectDB();
+    const account = await User.findOne({ email }).select('role isSuspended isEmailVerified').lean();
+    if (!account) {
+      console.log('No ORYVANTA account exists with that email. Register a customer account on the storefront first.');
+      process.exitCode = 1;
+    } else if (account.isSuspended) {
+      console.log('This account is suspended. Administrator access was not granted.');
+      process.exitCode = 1;
+    } else if (!account.isEmailVerified) {
+      console.log('Verify this email on ORYVANTA before granting administrator access.');
+      process.exitCode = 1;
+    } else if (account.role === 'admin') {
+      console.log('This account is already an administrator. Sign out and sign in again.');
+    } else if (account.role !== 'customer') {
+      console.log('This account has role ' + account.role + '. Use a separate customer account for administrator access.');
+      process.exitCode = 1;
+    } else {
+      const user = await User.findOneAndUpdate(
+        { _id: account._id, role: 'customer', isSuspended: false, isEmailVerified: true },
+        { role: 'admin' }, { new: true }
+      );
+      if (!user) throw new Error('Account changed during setup. Please retry.');
+      console.log('Administrator role granted. Sign out and sign in again.');
+    }
+  }
+} finally {
+  rl.close();
+  await mongoose.disconnect();
+}

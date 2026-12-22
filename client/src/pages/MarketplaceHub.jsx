@@ -1,1 +1,121 @@
-aW1wb3J0IFJlYWN0LCB7IHVzZUVmZmVjdCwgdXNlU3RhdGUgfSBmcm9tICdyZWFjdCc7CmltcG9ydCB7IExpbmssIHVzZU5hdmlnYXRlIH0gZnJvbSAncmVhY3Qtcm91dGVyLWRvbSc7CmltcG9ydCB7IHVzZUF1dGggfSBmcm9tICcuLi9jb250ZXh0L0F1dGhDb250ZXh0JzsKaW1wb3J0IHsgYXBpUmVxdWVzdCB9IGZyb20gJy4uL3NlcnZpY2VzL2FwaSc7CmltcG9ydCB7IENBVEVHT1JJRVMgfSBmcm9tICcuLi9kYXRhL21vY2tNYXJrZXRwbGFjZURhdGEnOwoKY29uc3QgZmllbGQgPSAndy1mdWxsIHJvdW5kZWQteGwgYm9yZGVyIGJvcmRlci1zbGF0ZS0zMDAgYmctd2hpdGUgcHgtMyBweS0yIHRleHQtc20nOwpjb25zdCBidXR0b24gPSAncm91bmRlZC14bCBiZy1ibHVlLTcwMCBweC00IHB5LTIgdGV4dC1zbSBmb250LWJvbGQgdGV4dC13aGl0ZSBkaXNhYmxlZDpvcGFjaXR5LTUwJzsKZnVuY3Rpb24gSW5wdXQoeyBsYWJlbCwgLi4ucHJvcHMgfSkgewogIHJldHVybiA8bGFiZWwgY2xhc3NOYW1lPSJibG9jayBzcGFjZS15LTEgdGV4dC1zbSBmb250LXNlbWlib2xkIHRleHQtc2xhdGUtNzAwIj48c3Bhbj57bGFiZWx9PC9zcGFuPjxpbnB1dCBjbGFzc05hbWU9e2ZpZWxkfSB7Li4ucHJvcHN9IC8+PC9sYWJlbD47Cn0KZnVuY3Rpb24gU2hlbGwoeyB0aXRsZSwgY2hpbGRyZW4gfSkgewogIHJldHVybiA8bWFpbiBjbGFzc05hbWU9Im14LWF1dG8gbWF4LXctNHhsIHNwYWNlLXktNSBweC00IHB5LTgiPjxoMSBjbGFzc05hbWU9InRleHQtM3hsIGZvbnQtZXh0cmFib2xkIHRleHQtWyMwQjFBMzNdIj57dGl0bGV9PC9oMT57Y2hpbGRyZW59PC9tYWluPjsKfQpleHBvcnQgZnVuY3Rpb24gU2VsbGVyUmVnaXN0ZXIoKSB7CiAgY29uc3QgeyByZWdpc3RlclNlbGxlciwgaXNBdXRoZW50aWNhdGVkIH0gPSB1c2VBdXRoKCk7CiAgY29uc3QgbmF2aWdhdGUgPSB1c2VOYXZpZ2F0ZSgpOwogIGNvbnN0IFtmb3JtLCBzZXRGb3JtXSA9IHVzZVN0YXRlKHsgZnVsbE5hbWU6ICcnLCBlbWFpbDogJycsIHBhc3N3b3JkOiAnJywgc3RvcmVOYW1lOiAnJywgbG9jYXRpb246ICcnLCBhY2NvdW50VHlwZTogJ2luZGl2aWR1YWwnIH0pOwogIGNvbnN0IFtlcnJvciwgc2V0RXJyb3JdID0gdXNlU3RhdGUoJycpOwogIGNvbnN0IFtidXN5LCBzZXRCdXN5XSA9IHVzZVN0YXRlKGZhbHNlKTsKICBjb25zdCB1cGRhdGUgPSBlID0+IHNldEZvcm0oeyAuLi5mb3JtLCBbZS50YXJnZXQubmFtZV06IGUudGFyZ2V0LnZhbHVlIH0pOwogIGNvbnN0IHN1Ym1pdCA9IGFzeW5jIGUgPT4gewogICAgZS5wcmV2ZW50RGVmYXVsdCgpOyBzZXRCdXN5KHRydWUpOyBzZXRFcnJvcignJyk7CiAgICBjb25zdCByZXN1bHQgPSBhd2FpdCByZWdpc3RlclNlbGxlcihmb3JtKTsKICAgIHNldEJ1c3koZmFsc2UpOwogICAgaWYgKCFyZXN1bHQub2spIHNldEVycm9yKHJlc3VsdC5lcnJvcik7IGVsc2UgbmF2aWdhdGUoJy9zZWxsZXIvZGFzaGJvYXJkJyk7CiAgfTsKICByZXR1cm4gPFNoZWxsIHRpdGxlPSJBcHBseSB0byBzZWxsIG9uIE9SWVZBTlRBIj4KICAgIHtpc0F1dGhlbnRpY2F0ZWQgJiYgPHA+VXNlIGEgc2VwYXJhdGUgc2VsbGVyIGFjY291bnQuIDxMaW5rIGNsYXNzTmFtZT0idGV4dC1ibHVlLTcwMCB1bmRlcmxpbmUiIHRvPSIvc2VsbGVyL2Rhc2hib2FyZCI+T3BlbiBzZWxsZXIgZGFzaGJvYXJkPC9MaW5rPjwvcD59CiAgICA8Zm9ybSBvblN1Ym1pdD17c3VibWl0fSBjbGFzc05hbWU9InNwYWNlLXktNCByb3VuZGVkLTJ4bCBib3JkZXIgYmctc2xhdGUtNTAgcC01Ij4KICAgICAge1snZnVsbE5hbWUnLCdlbWFpbCcsJ3Bhc3N3b3JkJywnc3RvcmVOYW1lJywnbG9jYXRpb24nXS5tYXAoKGssaSkgPT4gPElucHV0IGtleT17a30gbGFiZWw9e1snRnVsbCBuYW1lJywnRW1haWwnLCdQYXNzd29yZCcsJ1N0b3JlIG5hbWUnLCdTdG9yZSBsb2NhdGlvbiddW2ldfSBuYW1lPXtrfSB0eXBlPXtrID09PSAncGFzc3dvcmQnID8gJ3Bhc3N3b3JkJyA6IGsgPT09ICdlbWFpbCcgPyAnZW1haWwnIDogJ3RleHQnfSBtaW5MZW5ndGg9e2sgPT09ICdwYXNzd29yZCcgPyA4IDogdW5kZWZpbmVkfSB2YWx1ZT17Zm9ybVtrXX0gb25DaGFuZ2U9e3VwZGF0ZX0gcmVxdWlyZWQgLz4pfQogICAgICA8bGFiZWwgY2xhc3NOYW1lPSJibG9jayB0ZXh0LXNtIGZvbnQtc2VtaWJvbGQiPkFjY291bnQgdHlwZTxzZWxlY3QgY2xhc3NOYW1lPXtmaWVsZH0gbmFtZT0iYWNjb3VudFR5cGUiIHZhbHVlPXtmb3JtLmFjY291bnRUeXBlfSBvbkNoYW5nZT17dXBkYXRlfT48b3B0aW9uIHZhbHVlPSJpbmRpdmlkdWFsIj5JbmRpdmlkdWFsPC9vcHRpb24+PG9wdGlvbiB2YWx1ZT0iYnVzaW5lc3MiPkJ1c2luZXNzPC9vcHRpb24+PC9zZWxlY3Q+PC9sYWJlbD4KICAgICAge2Vycm9yICYmIDxwIHJvbGU9ImFsZXJ0IiBjbGFzc05hbWU9InRleHQtcmVkLTcwMCI+e2Vycm9yfTwvcD59CiAgICAgIDxidXR0b24gY2xhc3NOYW1lPXtidXR0b259IGRpc2FibGVkPXtidXN5fT5TdWJtaXQgc2VsbGVyIGFwcGxpY2F0aW9uPC9idXR0b24+CiAgICAgIDxwIGNsYXNzTmFtZT0idGV4dC1zbSI+QWxyZWFkeSByZWdpc3RlcmVkPyA8TGluayBjbGFzc05hbWU9InRleHQtYmx1ZS03MDAgdW5kZXJsaW5lIiB0bz0iL2FjY291bnQvbG9naW4iPlNpZ24gaW48L0xpbms+PC9wPgogICAgPC9mb3JtPgogIDwvU2hlbGw+Owp9CmV4cG9ydCBmdW5jdGlvbiBTZWxsZXJEYXNoYm9hcmQoKSB7CiAgY29uc3QgeyB1c2VyLCBpc0F1dGhlbnRpY2F0ZWQgfSA9IHVzZUF1dGgoKTsKICBjb25zdCBbZGF0YSwgc2V0RGF0YV0gPSB1c2VTdGF0ZShudWxsKSwgW2Vycm9yLCBzZXRFcnJvcl0gPSB1c2VTdGF0ZSgnJyksIFtidXN5LCBzZXRCdXN5XSA9IHVzZVN0YXRlKGZhbHNlKTsKICBjb25zdCBbZm9ybSwgc2V0Rm9ybV0gPSB1c2VTdGF0ZSh7IG5hbWU6ICcnLCBicmFuZDogJycsIGRlc2NyaXB0aW9uOiAnJywgcHJpY2VOR046ICcnLCBzdG9jazogJycsIGNhdGVnb3J5U2x1ZzogQ0FURUdPUklFU1swXS5zbHVnLCBpbWFnZTogJycsIHZhcmlhdGlvbnM6ICcnIH0pOwogIGNvbnN0IFtpbWFnZXMsIHNldEltYWdlc10gPSB1c2VTdGF0ZShbXSk7CiAgY29uc3QgW2VkaXRpbmdJZCwgc2V0RWRpdGluZ0lkXSA9IHVzZVN0YXRlKG51bGwpOwogIGNvbnN0IGxvYWQgPSAoKSA9PiBhcGlSZXF1ZXN0KCcvbWFya2V0cGxhY2UvbWUnKS50aGVuKHNldERhdGEpLmNhdGNoKGUgPT4gc2V0RXJyb3IoZS5tZXNzYWdlKSk7CiAgdXNlRWZmZWN0KCgpID0+IHsgaWYgKHVzZXI/LnJvbGUgPT09ICdzZWxsZXInKSBsb2FkKCk7IH0sIFt1c2VyPy5pZCwgdXNlcj8ucm9sZV0pOwogIGNvbnN0IHVwZGF0ZSA9IGUgPT4gc2V0Rm9ybSh7IC4uLmZvcm0sIFtlLnRhcmdldC5uYW1lXTogZS50YXJnZXQudmFsdWUgfSk7CiAgY29uc3QgdXBsb2FkID0gYXN5bmMgZSA9PiB7CiAgICBjb25zdCBmaWxlcyA9IFsuLi5lLnRhcmdldC5maWxlc10uc2xpY2UoMCwgOCAtIGltYWdlcy5sZW5ndGgpOyBzZXRCdXN5KHRydWUpOyBzZXRFcnJvcignJyk7CiAgICB0cnkgewogICAgICBmb3IgKGNvbnN0IGZpbGUgb2YgZmlsZXMpIHsKICAgICAgICBpZiAoIVsnaW1hZ2UvanBlZycsJ2ltYWdlL3BuZycsJ2ltYWdlL3dlYnAnXS5pbmNsdWRlcyhmaWxlLnR5cGUpIHx8IGZpbGUuc2l6ZSA+IDEwMDAwMDAwKSB0aHJvdyBuZXcgRXJyb3IoJ1VzZSBKUEVHLCBQTkcgb3IgV2ViUCBpbWFnZXMgdW5kZXIgMTAgTUIuJyk7CiAgICAgICAgY29uc3QgcyA9IGF3YWl0IGFwaVJlcXVlc3QoJy9tYXJrZXRwbGFjZS91cGxvYWQtc2lnbmF0dXJlJywgeyBtZXRob2Q6ICdQT1NUJyB9KTsKICAgICAgICBjb25zdCBib2R5ID0gbmV3IEZvcm1EYXRhKCk7CiAgICAgICAgZm9yIChjb25zdCBbayx2XSBvZiBPYmplY3QuZW50cmllcyh7IGZpbGUsIGFwaV9rZXk6IHMua2V5LCB0aW1lc3RhbXA6IHMudGltZXN0YW1wLCBmb2xkZXI6IHMuZm9sZGVyLCBzaWduYXR1cmU6IHMuc2lnbmF0dXJlIH0pKSBib2R5LmFwcGVuZChrLCB2KTsKICAgICAgICBjb25zdCByZXNwb25zZSA9IGF3YWl0IGZldGNoKCdodHRwczovL2FwaS5jbG91ZGluYXJ5LmNvbS92MV8xLycgKyBlbmNvZGVVUklDb21wb25lbnQocy5jbG91ZCkgKyAnL2ltYWdlL3VwbG9hZCcsIHsgbWV0aG9kOiAnUE9TVCcsIGJvZHkgfSk7CiAgICAgICAgY29uc3QgcmVzdWx0ID0gYXdhaXQgcmVzcG9uc2UuanNvbigpOwogICAgICAgIGlmICghcmVzcG9uc2Uub2sgfHwgIXJlc3VsdC5zZWN1cmVfdXJsKSB0aHJvdyBuZXcgRXJyb3IoJ0ltYWdlIHVwbG9hZCBmYWlsZWQuJyk7CiAgICAgICAgc2V0SW1hZ2VzKHByZXYgPT4gWy4uLnByZXYsIHJlc3VsdC5zZWN1cmVfdXJsXSk7CiAgICAgIH0KICAgIH0gY2F0Y2ggKGUpIHsgc2V0RXJyb3IoZS5tZXNzYWdlKTsgfSBmaW5hbGx5IHsgc2V0QnVzeShmYWxzZSk7IH0KICB9OwogIGNvbnN0IHN1Ym1pdCA9IGFzeW5jIGUgPT4gewogICAgZS5wcmV2ZW50RGVmYXVsdCgpOyBzZXRCdXN5KHRydWUpOyBzZXRFcnJvcignJyk7CiAgICB0cnkgewogICAgICBjb25zdCBjYXRlZ29yeSA9IENBVEVHT1JJRVMuZmluZChjID0+IGMuc2x1ZyA9PT0gZm9ybS5jYXRlZ29yeVNsdWcpOwogICAgICBjb25zdCB2YXJpYXRpb25zID0gZm9ybS52YXJpYXRpb25zLnRyaW0oKSA/IEpTT04ucGFyc2UoZm9ybS52YXJpYXRpb25zKSA6IFtdOwogICAgICBhd2FpdCBhcGlSZXF1ZXN0KCcvbWFya2V0cGxhY2UvcHJvZHVjdHMnICsgKGVkaXRpbmdJZCA/ICcvJyArIGVkaXRpbmdJZCA6ICcnKSwgeyBtZXRob2Q6IGVkaXRpbmdJZCA/ICdQQVRDSCcgOiAnUE9TVCcsIGJvZHk6IEpTT04uc3RyaW5naWZ5KHsKICAgICAgICAuLi5mb3JtLCBjYXRlZ29yeTogY2F0ZWdvcnkubmFtZSwgaW1hZ2VzOiBbLi4uaW1hZ2VzLCAuLi5mb3JtLmltYWdlLnNwbGl0KCcsJykubWFwKHMgPT4gcy50cmltKCkpLmZpbHRlcihCb29sZWFuKV0sCiAgICAgICAgcHJpY2VOR046IE51bWJlcihmb3JtLnByaWNlTkdOKSwgc3RvY2s6IE51bWJlcihmb3JtLnN0b2NrKSwgdmFyaWF0aW9ucwogICAgICB9KSB9KTsKICAgICAgc2V0Rm9ybSh7IC4uLmZvcm0sIG5hbWU6ICcnLCBkZXNjcmlwdGlvbjogJycsIHByaWNlTkdOOiAnJywgc3RvY2s6ICcnLCBpbWFnZTogJycsIHZhcmlhdGlvbnM6ICcnIH0pOyBzZXRJbWFnZXMoW10pOyBzZXRFZGl0aW5nSWQobnVsbCk7IGF3YWl0IGxvYWQoKTsKICAgIH0gY2F0Y2ggKGUpIHsgc2V0RXJyb3IoZS5tZXNzYWdlKTsgfSBmaW5hbGx5IHsgc2V0QnVzeShmYWxzZSk7IH0KICB9OwogIGlmICghaXNBdXRoZW50aWNhdGVkIHx8IHVzZXI/LnJvbGUgIT09ICdzZWxsZXInKSByZXR1cm4gPFNoZWxsIHRpdGxlPSJTZWxsZXIgZGFzaGJvYXJkIj48cD48TGluayB0bz0iL2FjY291bnQvbG9naW4iIGNsYXNzTmFtZT0idGV4dC1ibHVlLTcwMCB1bmRlcmxpbmUiPlNpZ24gaW4gd2l0aCB5b3VyIHNlbGxlciBhY2NvdW50PC9MaW5rPiBvciA8TGluayB0bz0iL3NlbGxlci9yZWdpc3RlciIgY2xhc3NOYW1lPSJ0ZXh0LWJsdWUtNzAwIHVuZGVybGluZSI+YXBwbHkgdG8gc2VsbDwvTGluaz4uPC9wPjwvU2hlbGw+OwogIHJldHVybiA8U2hlbGwgdGl0bGU9e2RhdGE/LnNlbGxlcj8uc3RvcmVOYW1lIHx8ICdTZWxsZXIgZGFzaGJvYXJkJ30+CiAgICB7ZXJyb3IgJiYgPHAgcm9sZT0iYWxlcnQiIGNsYXNzTmFtZT0idGV4dC1yZWQtNzAwIj57ZXJyb3J9PC9wPn0KICAgIHshZGF0YSAmJiA8cD5Mb2FkaW5nIHNlbGxlciBwcm9maWxl4oCmPC9wPn0KICAgIHshdXNlcj8uaXNFbWFpbFZlcmlmaWVkICYmIDxwPjxMaW5rIGNsYXNzTmFtZT0idGV4dC1ibHVlLTcwMCB1bmRlcmxpbmUiIHRvPSIvYWNjb3VudC92ZXJpZnktZW1haWwiPlZlcmlmeSB5b3VyIGVtYWlsIGFkZHJlc3M8L0xpbms+PC9wPn0KICAgIHtkYXRhICYmIDxwIGNsYXNzTmFtZT0icm91bmRlZC14bCBiZy1ibHVlLTUwIHAtNCI+QXBwbGljYXRpb24gc3RhdHVzIOKAlCA8c3Ryb25nPntkYXRhLnNlbGxlci5zdGF0dXN9PC9zdHJvbmc+PC9wPn0KICAgIHtkYXRhPy5zZWxsZXIuc3RhdHVzID09PSAnYXBwcm92ZWQnICYmIDxmb3JtIG9uU3VibWl0PXtzdWJtaXR9IGNsYXNzTmFtZT0ic3BhY2UteS00IHJvdW5kZWQtMnhsIGJvcmRlciBwLTUiPgogICAgICA8aDIgY2xhc3NOYW1lPSJ0ZXh0LXhsIGZvbnQtYm9sZCI+e2VkaXRpbmdJZCA/ICdFZGl0IHByb2R1Y3QnIDogJ1N1Ym1pdCBhIHByb2R1Y3QnfTwvaDI+CiAgICAgIHtbJ25hbWUnLCdicmFuZCcsJ3ByaWNlTkdOJywnc3RvY2snXS5tYXAoKGssaSkgPT4gPElucHV0IGtleT17a30gbGFiZWw9e1snUHJvZHVjdCBuYW1lJywnQnJhbmQnLCdQcmljZSAoTkdOKScsJ1N0b2NrJ11baV19IG5hbWU9e2t9IHR5cGU9e2kgPiAxID8gJ251bWJlcicgOiAndGV4dCd9IG1pbj17aSA9PT0gMiA/IDAuMDEgOiBpID09PSAzID8gMCA6IHVuZGVmaW5lZH0gc3RlcD17aSA9PT0gMiA/ICcwLjAxJyA6IGkgPT09IDMgPyAnMScgOiB1bmRlZmluZWR9IHZhbHVlPXtmb3JtW2tdfSBvbkNoYW5nZT17dXBkYXRlfSByZXF1aXJlZCAvPil9CiAgICAgIDxsYWJlbCBjbGFzc05hbWU9ImJsb2NrIHRleHQtc20gZm9udC1zZW1pYm9sZCI+Q2F0ZWdvcnk8c2VsZWN0IGNsYXNzTmFtZT17ZmllbGR9IG5hbWU9ImNhdGVnb3J5U2x1ZyIgdmFsdWU9e2Zvcm0uY2F0ZWdvcnlTbHVnfSBvbkNoYW5nZT17dXBkYXRlfT57Q0FURUdPUklFUy5tYXAoYyA9PiA8b3B0aW9uIGtleT17Yy5zbHVnfSB2YWx1ZT17Yy5zbHVnfT57Yy5uYW1lfTwvb3B0aW9uPil9PC9zZWxlY3Q+PC9sYWJlbD4KICAgICAgPGxhYmVsIGNsYXNzTmFtZT0iYmxvY2sgdGV4dC1zbSBmb250LXNlbWlib2xkIj5EZXNjcmlwdGlvbjx0ZXh0YXJlYSBjbGFzc05hbWU9e2ZpZWxkfSBuYW1lPSJkZXNjcmlwdGlvbiIgdmFsdWU9e2Zvcm0uZGVzY3JpcHRpb259IG9uQ2hhbmdlPXt1cGRhdGV9IHJlcXVpcmVkIC8+PC9sYWJlbD4KICAgICAgPElucHV0IGxhYmVsPSJIVFRQUyBpbWFnZSBVUkxzIChjb21tYSBzZXBhcmF0ZWQsIG9wdGlvbmFsIHdpdGggdXBsb2FkKSIgbmFtZT0iaW1hZ2UiIHZhbHVlPXtmb3JtLmltYWdlfSBvbkNoYW5nZT17dXBkYXRlfSAvPgogICAgICA8bGFiZWwgY2xhc3NOYW1lPSJibG9jayB0ZXh0LXNtIGZvbnQtc2VtaWJvbGQiPlVwbG9hZCBpbWFnZXM8aW5wdXQgY2xhc3NOYW1lPXtmaWVsZH0gdHlwZT0iZmlsZSIgYWNjZXB0PSJpbWFnZS9qcGVnLGltYWdlL3BuZyxpbWFnZS93ZWJwIiBtdWx0aXBsZSBvbkNoYW5nZT17dXBsb2FkfSBkaXNhYmxlZD17YnVzeSB8fCBpbWFnZXMubGVuZ3RoID49IDh9IC8+PC9sYWJlbD4KICAgICAgPHAgY2xhc3NOYW1lPSJ0ZXh0LXhzIj57aW1hZ2VzLmxlbmd0aH0gdXBsb2FkZWQ8L3A+CiAgICAgIDxJbnB1dCBsYWJlbD0nVmFyaWF0aW9ucyAob3B0aW9uYWwgSlNPTiwgZS5nLiBbeyJuYW1lIjoiU2l6ZSIsIm9wdGlvbnMiOlsiTSIsIkwiXX1dKScgbmFtZT0idmFyaWF0aW9ucyIgdmFsdWU9e2Zvcm0udmFyaWF0aW9uc30gb25DaGFuZ2U9e3VwZGF0ZX0gLz4KICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9e2J1dHRvbn0gZGlzYWJsZWQ9e2J1c3l9PlN1Ym1pdCBmb3IgYXBwcm92YWw8L2J1dHRvbj4KICAgIDwvZm9ybT59CiAgICA8aDIgY2xhc3NOYW1lPSJ0ZXh0LXhsIGZvbnQtYm9sZCI+WW91ciBwcm9kdWN0czwvaDI+CiAgICB7ZGF0YT8ucHJvZHVjdHMubGVuZ3RoID09PSAwICYmIDxwPk5vIHByb2R1Y3RzIHN1Ym1pdHRlZCB5ZXQuPC9wPn0KICAgIHtkYXRhPy5wcm9kdWN0cy5tYXAocCA9PiA8ZGl2IGNsYXNzTmFtZT0icm91bmRlZC14bCBib3JkZXIgcC0zIiBrZXk9e3AuX2lkfT57cC5uYW1lfSDCtyB7cC5hcHByb3ZhbFN0YXR1c30gwrcg4oKme3AucHJpY2VOR059PC9kaXY+KX0KICA8L1NoZWxsPjsKfQpleHBvcnQgZnVuY3Rpb24gQWRtaW5BcHByb3ZhbHMoKSB7CiAgY29uc3QgeyB1c2VyLCBpc0F1dGhlbnRpY2F0ZWQgfSA9IHVzZUF1dGgoKTsKICBjb25zdCBbcXVldWUsIHNldFF1ZXVlXSA9IHVzZVN0YXRlKG51bGwpLCBbZXJyb3IsIHNldEVycm9yXSA9IHVzZVN0YXRlKCcnKTsKICBjb25zdCBsb2FkID0gKCkgPT4gYXBpUmVxdWVzdCgnL21hcmtldHBsYWNlL2FkbWluL3F1ZXVlJykudGhlbihzZXRRdWV1ZSkuY2F0Y2goZSA9PiBzZXRFcnJvcihlLm1lc3NhZ2UpKTsKICB1c2VFZmZlY3QoKCkgPT4geyBpZiAodXNlcj8ucm9sZSA9PT0gJ2FkbWluJykgbG9hZCgpOyB9LCBbdXNlcj8uaWQsIHVzZXI/LnJvbGVdKTsKICBjb25zdCBkZWNpZGUgPSBhc3luYyAodHlwZSwgaWQsIHN0YXR1cykgPT4gewogICAgdHJ5IHsgc2V0RXJyb3IoJycpOyBhd2FpdCBhcGlSZXF1ZXN0KCcvbWFya2V0cGxhY2UvYWRtaW4vJyArIHR5cGUgKyAnLycgKyBpZCwgeyBtZXRob2Q6ICdQQVRDSCcsIGJvZHk6IEpTT04uc3RyaW5naWZ5KHsgc3RhdHVzIH0pIH0pOyBhd2FpdCBsb2FkKCk7IH0KICAgIGNhdGNoIChlKSB7IHNldEVycm9yKGUubWVzc2FnZSk7IH0KICB9OwogIGlmICghaXNBdXRoZW50aWNhdGVkIHx8IHVzZXI/LnJvbGUgIT09ICdhZG1pbicpIHJldHVybiA8U2hlbGwgdGl0bGU9IkFkbWluaXN0cmF0b3IgYXBwcm92YWxzIj48cD5BZG1pbmlzdHJhdG9yIGFjY2VzcyByZXF1aXJlZC4gPExpbmsgY2xhc3NOYW1lPSJ0ZXh0LWJsdWUtNzAwIHVuZGVybGluZSIgdG89Ii9hY2NvdW50L2xvZ2luIj5TaWduIGluPC9MaW5rPjwvcD48L1NoZWxsPjsKICByZXR1cm4gPFNoZWxsIHRpdGxlPSJBZG1pbmlzdHJhdG9yIGFwcHJvdmFscyI+CiAgICB7ZXJyb3IgJiYgPHAgcm9sZT0iYWxlcnQiIGNsYXNzTmFtZT0idGV4dC1yZWQtNzAwIj57ZXJyb3J9PC9wPn0KICAgIHshcXVldWUgJiYgPHA+TG9hZGluZyBhcHByb3ZhbHPigKY8L3A+fQogICAge1snc2VsbGVycycsJ3Byb2R1Y3RzJ10ubWFwKHR5cGUgPT4gPHNlY3Rpb24ga2V5PXt0eXBlfSBjbGFzc05hbWU9InNwYWNlLXktMyI+CiAgICAgIDxoMiBjbGFzc05hbWU9InRleHQteGwgZm9udC1ib2xkIj5QZW5kaW5nIHt0eXBlfTwvaDI+CiAgICAgIHtxdWV1ZT8uW3R5cGVdPy5sZW5ndGggPT09IDAgJiYgPHA+Tm90aGluZyBwZW5kaW5nLjwvcD59CiAgICAgIHtxdWV1ZT8uW3R5cGVdPy5tYXAoaXRlbSA9PiA8ZGl2IGtleT17aXRlbS5faWR9IGNsYXNzTmFtZT0ic3BhY2UteS0yIHJvdW5kZWQteGwgYm9yZGVyIHAtNCI+CiAgICAgICAgPHAgY2xhc3NOYW1lPSJmb250LWJvbGQiPntpdGVtLnN0b3JlTmFtZSB8fCBpdGVtLm5hbWV9PC9wPgogICAgICAgIDxwIGNsYXNzTmFtZT0idGV4dC1zbSI+e2l0ZW0ubG9jYXRpb24gfHwgaXRlbS5kZXNjcmlwdGlvbn08L3A+CiAgICAgICAge2l0ZW0uaW1hZ2VzPy5bMF0gJiYgPGltZyBzcmM9e2l0ZW0uaW1hZ2VzWzBdfSBhbHQ9IiIgY2xhc3NOYW1lPSJoLTI0IHctMjQgcm91bmRlZC1sZyBvYmplY3QtY292ZXIiIC8+fQogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJmbGV4IGdhcC0yIj57WydhcHByb3ZlZCcsJ3JlamVjdGVkJ10ubWFwKHN0YXR1cyA9PiA8YnV0dG9uIGNsYXNzTmFtZT17YnV0dG9ufSBrZXk9e3N0YXR1c30gb25DbGljaz17KCkgPT4gZGVjaWRlKHR5cGUsIGl0ZW0uX2lkLCBzdGF0dXMpfT57c3RhdHVzID09PSAnYXBwcm92ZWQnID8gJ0FwcHJvdmUnIDogJ1JlamVjdCd9PC9idXR0b24+KX08L2Rpdj4KICAgICAgPC9kaXY+KX0KICAgIDwvc2VjdGlvbj4pfQogIDwvU2hlbGw+Owp9Cg==
+import React, { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { apiRequest } from '../services/api';
+import { CATEGORIES } from '../data/mockMarketplaceData';
+
+const field = 'w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm';
+const button = 'rounded-xl bg-blue-700 px-4 py-2 text-sm font-bold text-white disabled:opacity-50';
+function Input({ label, ...props }) {
+  return <label className="block space-y-1 text-sm font-semibold text-slate-700"><span>{label}</span><input className={field} {...props} /></label>;
+}
+function Shell({ title, children }) {
+  return <main className="mx-auto max-w-4xl space-y-5 px-4 py-8"><h1 className="text-3xl font-extrabold text-[#0B1A33]">{title}</h1>{children}</main>;
+}
+export function SellerRegister() {
+  const { registerSeller, isAuthenticated } = useAuth();
+  const navigate = useNavigate();
+  const [form, setForm] = useState({ fullName: '', email: '', password: '', storeName: '', location: '', accountType: 'individual' });
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const update = e => setForm({ ...form, [e.target.name]: e.target.value });
+  const submit = async e => {
+    e.preventDefault(); setBusy(true); setError('');
+    const result = await registerSeller(form);
+    setBusy(false);
+    if (!result.ok) setError(result.error); else navigate('/seller/dashboard');
+  };
+  return <Shell title="Apply to sell on ORYVANTA">
+    {isAuthenticated && <p>Use a separate seller account. <Link className="text-blue-700 underline" to="/seller/dashboard">Open seller dashboard</Link></p>}
+    <form onSubmit={submit} className="space-y-4 rounded-2xl border bg-slate-50 p-5">
+      {['fullName','email','password','storeName','location'].map((k,i) => <Input key={k} label={['Full name','Email','Password','Store name','Store location'][i]} name={k} type={k === 'password' ? 'password' : k === 'email' ? 'email' : 'text'} minLength={k === 'password' ? 8 : undefined} value={form[k]} onChange={update} required />)}
+      <label className="block text-sm font-semibold">Account type<select className={field} name="accountType" value={form.accountType} onChange={update}><option value="individual">Individual</option><option value="business">Business</option></select></label>
+      {error && <p role="alert" className="text-red-700">{error}</p>}
+      <button className={button} disabled={busy}>Submit seller application</button>
+      <p className="text-sm">Already registered? <Link className="text-blue-700 underline" to="/account/login">Sign in</Link></p>
+    </form>
+  </Shell>;
+}
+export function SellerDashboard() {
+  const { user, isAuthenticated } = useAuth();
+  const [data, setData] = useState(null), [error, setError] = useState(''), [busy, setBusy] = useState(false);
+  const [form, setForm] = useState({ name: '', brand: '', description: '', priceNGN: '', stock: '', categorySlug: CATEGORIES[0].slug, image: '', variations: '' });
+  const [images, setImages] = useState([]);
+  const [editingId, setEditingId] = useState(null);
+  const load = () => apiRequest('/marketplace/me').then(setData).catch(e => setError(e.message));
+  useEffect(() => { if (user?.role === 'seller') load(); }, [user?.id, user?.role]);
+  const update = e => setForm({ ...form, [e.target.name]: e.target.value });
+  const upload = async e => {
+    const files = [...e.target.files].slice(0, 8 - images.length); setBusy(true); setError('');
+    try {
+      for (const file of files) {
+        if (!['image/jpeg','image/png','image/webp'].includes(file.type) || file.size > 10000000) throw new Error('Use JPEG, PNG or WebP images under 10 MB.');
+        const s = await apiRequest('/marketplace/upload-signature', { method: 'POST' });
+        const body = new FormData();
+        for (const [k,v] of Object.entries({ file, api_key: s.key, timestamp: s.timestamp, folder: s.folder, signature: s.signature })) body.append(k, v);
+        const response = await fetch('https://api.cloudinary.com/v1_1/' + encodeURIComponent(s.cloud) + '/image/upload', { method: 'POST', body });
+        const result = await response.json();
+        if (!response.ok || !result.secure_url) throw new Error('Image upload failed.');
+        setImages(prev => [...prev, result.secure_url]);
+      }
+    } catch (e) { setError(e.message); } finally { setBusy(false); }
+  };
+  const submit = async e => {
+    e.preventDefault(); setBusy(true); setError('');
+    try {
+      const category = CATEGORIES.find(c => c.slug === form.categorySlug);
+      const variations = form.variations.trim() ? JSON.parse(form.variations) : [];
+      await apiRequest('/marketplace/products' + (editingId ? '/' + editingId : ''), { method: editingId ? 'PATCH' : 'POST', body: JSON.stringify({
+        ...form, category: category.name, images: [...images, ...form.image.split(',').map(s => s.trim()).filter(Boolean)],
+        priceNGN: Number(form.priceNGN), stock: Number(form.stock), variations
+      }) });
+      setForm({ ...form, name: '', description: '', priceNGN: '', stock: '', image: '', variations: '' }); setImages([]); setEditingId(null); await load();
+    } catch (e) { setError(e.message); } finally { setBusy(false); }
+  };
+  if (!isAuthenticated || user?.role !== 'seller') return <Shell title="Seller dashboard"><p><Link to="/account/login" className="text-blue-700 underline">Sign in with your seller account</Link> or <Link to="/seller/register" className="text-blue-700 underline">apply to sell</Link>.</p></Shell>;
+  return <Shell title={data?.seller?.storeName || 'Seller dashboard'}>
+    {error && <p role="alert" className="text-red-700">{error}</p>}
+    {!data && <p>Loading seller profile…</p>}
+    {!user?.isEmailVerified && <p><Link className="text-blue-700 underline" to="/account/verify-email">Verify your email address</Link></p>}
+    {data && <p className="rounded-xl bg-blue-50 p-4">Application status — <strong>{data.seller.status}</strong></p>}
+    {data?.seller.status === 'approved' && <form onSubmit={submit} className="space-y-4 rounded-2xl border p-5">
+      <h2 className="text-xl font-bold">{editingId ? 'Edit product' : 'Submit a product'}</h2>
+      {['name','brand','priceNGN','stock'].map((k,i) => <Input key={k} label={['Product name','Brand','Price (NGN)','Stock'][i]} name={k} type={i > 1 ? 'number' : 'text'} min={i === 2 ? 0.01 : i === 3 ? 0 : undefined} step={i === 2 ? '0.01' : i === 3 ? '1' : undefined} value={form[k]} onChange={update} required />)}
+      <label className="block text-sm font-semibold">Category<select className={field} name="categorySlug" value={form.categorySlug} onChange={update}>{CATEGORIES.map(c => <option key={c.slug} value={c.slug}>{c.name}</option>)}</select></label>
+      <label className="block text-sm font-semibold">Description<textarea className={field} name="description" value={form.description} onChange={update} required /></label>
+      <Input label="HTTPS image URLs (comma separated, optional with upload)" name="image" value={form.image} onChange={update} />
+      <label className="block text-sm font-semibold">Upload images<input className={field} type="file" accept="image/jpeg,image/png,image/webp" multiple onChange={upload} disabled={busy || images.length >= 8} /></label>
+      <p className="text-xs">{images.length} uploaded</p>
+      <Input label='Variations (optional JSON, e.g. [{"name":"Size","options":["M","L"]}])' name="variations" value={form.variations} onChange={update} />
+      <button className={button} disabled={busy}>Submit for approval</button>
+    </form>}
+    <h2 className="text-xl font-bold">Your products</h2>
+    {data?.products.length === 0 && <p>No products submitted yet.</p>}
+    {data?.products.map(p => <div className="rounded-xl border p-3" key={p._id}>{p.name} · {p.approvalStatus} · ₦{p.priceNGN}</div>)}
+  </Shell>;
+}
+export function AdminApprovals() {
+  const { user, isAuthenticated } = useAuth();
+  const [queue, setQueue] = useState(null), [error, setError] = useState('');
+  const load = () => apiRequest('/marketplace/admin/queue').then(setQueue).catch(e => setError(e.message));
+  useEffect(() => { if (user?.role === 'admin') load(); }, [user?.id, user?.role]);
+  const decide = async (type, id, status) => {
+    try { setError(''); await apiRequest('/marketplace/admin/' + type + '/' + id, { method: 'PATCH', body: JSON.stringify({ status }) }); await load(); }
+    catch (e) { setError(e.message); }
+  };
+  if (!isAuthenticated || user?.role !== 'admin') return <Shell title="Administrator approvals"><p>Administrator access required. <Link className="text-blue-700 underline" to="/account/login">Sign in</Link></p></Shell>;
+  return <Shell title="Administrator approvals">
+    {error && <p role="alert" className="text-red-700">{error}</p>}
+    {!queue && <p>Loading approvals…</p>}
+    {['sellers','products'].map(type => <section key={type} className="space-y-3">
+      <h2 className="text-xl font-bold">Pending {type}</h2>
+      {queue?.[type]?.length === 0 && <p>Nothing pending.</p>}
+      {queue?.[type]?.map(item => <div key={item._id} className="space-y-2 rounded-xl border p-4">
+        <p className="font-bold">{item.storeName || item.name}</p>
+        <p className="text-sm">{item.location || item.description}</p>
+        {item.images?.[0] && <img src={item.images[0]} alt="" className="h-24 w-24 rounded-lg object-cover" />}
+        <div className="flex gap-2">{['approved','rejected'].map(status => <button className={button} key={status} onClick={() => decide(type, item._id, status)}>{status === 'approved' ? 'Approve' : 'Reject'}</button>)}</div>
+      </div>)}
+    </section>)}
+  </Shell>;
+}

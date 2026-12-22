@@ -1,1 +1,328 @@
-aW1wb3J0IGNyeXB0byBmcm9tICdjcnlwdG8nOwppbXBvcnQgVXNlciBmcm9tICcuLi9tb2RlbHMvVXNlci5qcyc7CmltcG9ydCBTZWxsZXJQcm9maWxlIGZyb20gJy4uL21vZGVscy9TZWxsZXJQcm9maWxlLmpzJzsKaW1wb3J0IHsgZW1haWxDb25maWd1cmVkLCBzZW5kQWNjb3VudEVtYWlsLCB0cnlWZXJpZmljYXRpb25FbWFpbCwgdHJ5TG9naW5FbWFpbCB9IGZyb20gJy4uL3NlcnZpY2VzL2FjY291bnRFbWFpbC5qcyc7CmltcG9ydCB7IHNpZ25BdXRoVG9rZW4gfSBmcm9tICcuLi9taWRkbGV3YXJlL2F1dGhNaWRkbGV3YXJlLmpzJzsKCmZ1bmN0aW9uIGhhc2hUb2tlbih2YWx1ZSkgewogIHJldHVybiBjcnlwdG8uY3JlYXRlSGFzaCgnc2hhMjU2JykudXBkYXRlKFN0cmluZyh2YWx1ZSkpLmRpZ2VzdCgnaGV4Jyk7Cn0KCmZ1bmN0aW9uIGdlbmVyYXRlU2l4RGlnaXRDb2RlKCkgewogIHJldHVybiBTdHJpbmcoY3J5cHRvLnJhbmRvbUludCgxMDAwMDAsIDk5OTk5OSkpOwp9CgpmdW5jdGlvbiBzYW5pdGl6ZVVzZXIodXNlcikgewogIHJldHVybiB7CiAgICBpZDogdXNlci5faWQsCiAgICBmdWxsTmFtZTogdXNlci5mdWxsTmFtZSwKICAgIGVtYWlsOiB1c2VyLmVtYWlsLAogICAgcGhvbmU6IHVzZXIucGhvbmUsCiAgICBjb3VudHJ5OiB1c2VyLmNvdW50cnksCiAgICByb2xlOiB1c2VyLnJvbGUsCiAgICBpc0VtYWlsVmVyaWZpZWQ6IHVzZXIuaXNFbWFpbFZlcmlmaWVkLAogICAgdHdvRmFjdG9yRW5hYmxlZDogdXNlci50d29GYWN0b3JFbmFibGVkLAogICAgYWRkcmVzc2VzOiB1c2VyLmFkZHJlc3NlcyB8fCBbXSwKICAgIG5vdGlmaWNhdGlvbnM6IHVzZXIubm90aWZpY2F0aW9ucyB8fCBbXSwKICAgIGNyZWF0ZWRBdDogdXNlci5jcmVhdGVkQXQsCiAgfTsKfQoKZXhwb3J0IGFzeW5jIGZ1bmN0aW9uIHJlZ2lzdGVyQ3VzdG9tZXIocmVxLCByZXMsIG5leHQpIHsKICB0cnkgewogICAgY29uc3QgeyBmdWxsTmFtZSwgZW1haWwsIHBob25lLCBjb3VudHJ5LCBwYXNzd29yZCB9ID0gcmVxLmJvZHk7CgogICAgaWYgKCFmdWxsTmFtZSB8fCAhZW1haWwgfHwgIXBhc3N3b3JkKSB7CiAgICAgIHJldHVybiByZXMuc3RhdHVzKDQwMCkuanNvbih7IG1lc3NhZ2U6ICdGdWxsIG5hbWUsIGVtYWlsLCBhbmQgcGFzc3dvcmQgYXJlIHJlcXVpcmVkLicgfSk7CiAgICB9CiAgICBpZiAoU3RyaW5nKHBhc3N3b3JkKS5sZW5ndGggPCA4KSB7CiAgICAgIHJldHVybiByZXMuc3RhdHVzKDQwMCkuanNvbih7IG1lc3NhZ2U6ICdQYXNzd29yZCBtdXN0IGJlIGF0IGxlYXN0IDggY2hhcmFjdGVycyBsb25nLicgfSk7CiAgICB9CgogICAgY29uc3Qgbm9ybWFsaXplZEVtYWlsID0gU3RyaW5nKGVtYWlsKS50cmltKCkudG9Mb3dlckNhc2UoKTsKICAgIGNvbnN0IGV4aXN0aW5nID0gYXdhaXQgVXNlci5maW5kT25lKHsgZW1haWw6IG5vcm1hbGl6ZWRFbWFpbCB9KTsKICAgIGlmIChleGlzdGluZykgewogICAgICByZXR1cm4gcmVzLnN0YXR1cyg0MDkpLmpzb24oeyBtZXNzYWdlOiAnQW4gYWNjb3VudCB3aXRoIHRoaXMgZW1haWwgYWRkcmVzcyBhbHJlYWR5IGV4aXN0cy4nIH0pOwogICAgfQoKICAgIGNvbnN0IHZlcmlmaWNhdGlvbkNvZGUgPSBnZW5lcmF0ZVNpeERpZ2l0Q29kZSgpOwoKICAgIGNvbnN0IHVzZXIgPSBhd2FpdCBVc2VyLmNyZWF0ZSh7CiAgICAgIGZ1bGxOYW1lOiBTdHJpbmcoZnVsbE5hbWUpLnRyaW0oKSwKICAgICAgZW1haWw6IG5vcm1hbGl6ZWRFbWFpbCwKICAgICAgcGhvbmU6IHBob25lID8gU3RyaW5nKHBob25lKS50cmltKCkgOiAnJywKICAgICAgY291bnRyeTogY291bnRyeSB8fCAnTmlnZXJpYScsCiAgICAgIHBhc3N3b3JkSGFzaDogcGFzc3dvcmQsCiAgICAgIHJvbGU6ICdjdXN0b21lcicsCiAgICAgIGlzRW1haWxWZXJpZmllZDogZmFsc2UsCiAgICAgIGVtYWlsVmVyaWZpY2F0aW9uQ29kZUhhc2g6IGhhc2hUb2tlbih2ZXJpZmljYXRpb25Db2RlKSwKICAgICAgZW1haWxWZXJpZmljYXRpb25FeHBpcmVzOiBuZXcgRGF0ZShEYXRlLm5vdygpICsgMzAgKiA2MCAqIDEwMDApLAogICAgICBub3RpZmljYXRpb25zOiBbCiAgICAgICAgewogICAgICAgICAgdGl0bGU6ICdXZWxjb21lIHRvIE9SWVZBTlRBIScsCiAgICAgICAgICBtZXNzYWdlOiAnVmVyaWZ5IHlvdXIgZW1haWwgYWRkcmVzcyB0byB1bmxvY2sgZnVsbCBvcmRlciBhbGVydHMgYW5kIHBhc3N3b3JkIHJlY292ZXJ5LicsCiAgICAgICAgICB0eXBlOiAnc2VjdXJpdHknLAogICAgICAgIH0sCiAgICAgIF0sCiAgICB9KTsKCiAgICBjb25zdCB0b2tlbiA9IHNpZ25BdXRoVG9rZW4odXNlci5faWQsIHVzZXIucm9sZSk7CiAgICBjb25zdCBlbWFpbERlbGl2ZXJ5ID0gcHJvY2Vzcy5lbnYuTk9ERV9FTlYgPT09ICdkZXZlbG9wbWVudCcgPyAnZGV2ZWxvcG1lbnQnIDogYXdhaXQgdHJ5VmVyaWZpY2F0aW9uRW1haWwobm9ybWFsaXplZEVtYWlsLCB2ZXJpZmljYXRpb25Db2RlLCB1c2VyLmZ1bGxOYW1lKTsKCiAgICByZXMuc3RhdHVzKDIwMSkuanNvbih7CiAgICAgIGVtYWlsRGVsaXZlcnksCiAgICAgIHRva2VuLAogICAgICB1c2VyOiBzYW5pdGl6ZVVzZXIodXNlciksCiAgICAgIC4uLihwcm9jZXNzLmVudi5OT0RFX0VOViA9PT0gJ2RldmVsb3BtZW50JyAmJiB7IGRldlZlcmlmaWNhdGlvbkNvZGU6IHZlcmlmaWNhdGlvbkNvZGUgfSksCiAgICB9KTsKICB9IGNhdGNoIChlcnIpIHsKICAgIG5leHQoZXJyKTsKICB9Cn0KCmV4cG9ydCBhc3luYyBmdW5jdGlvbiBsb2dpbihyZXEsIHJlcywgbmV4dCkgewogIHRyeSB7CiAgICBjb25zdCB7IGVtYWlsLCBwYXNzd29yZCB9ID0gcmVxLmJvZHk7CiAgICBpZiAoIWVtYWlsIHx8ICFwYXNzd29yZCkgewogICAgICByZXR1cm4gcmVzLnN0YXR1cyg0MDApLmpzb24oeyBtZXNzYWdlOiAnRW1haWwgYW5kIHBhc3N3b3JkIGFyZSByZXF1aXJlZC4nIH0pOwogICAgfQoKICAgIGNvbnN0IHVzZXIgPSBhd2FpdCBVc2VyLmZpbmRPbmUoeyBlbWFpbDogU3RyaW5nKGVtYWlsKS50cmltKCkudG9Mb3dlckNhc2UoKSB9KS5zZWxlY3QoCiAgICAgICcrcGFzc3dvcmRIYXNoJwogICAgKTsKICAgIGlmICghdXNlciB8fCAhKGF3YWl0IHVzZXIuY29tcGFyZVBhc3N3b3JkKHBhc3N3b3JkKSkpIHsKICAgICAgaWYgKHVzZXI/LmlzRW1haWxWZXJpZmllZCAmJiAhdXNlci5pc1N1c3BlbmRlZCAmJiBlbWFpbENvbmZpZ3VyZWQoKSkgewogICAgICAgIGNvbnN0IGN1dG9mZiA9IG5ldyBEYXRlKERhdGUubm93KCkgLSAzMCAqIDYwICogMTAwMCk7CiAgICAgICAgY29uc3QgY2xhaW0gPSBhd2FpdCBVc2VyLnVwZGF0ZU9uZSgKICAgICAgICAgIHsgX2lkOiB1c2VyLl9pZCwgJG9yOiBbeyBsYXN0RmFpbGVkTG9naW5BbGVydEF0OiB7ICRleGlzdHM6IGZhbHNlIH0gfSwgeyBsYXN0RmFpbGVkTG9naW5BbGVydEF0OiB7ICRsdDogY3V0b2ZmIH0gfV0gfSwKICAgICAgICAgIHsgJHNldDogeyBsYXN0RmFpbGVkTG9naW5BbGVydEF0OiBuZXcgRGF0ZSgpIH0gfQogICAgICAgICkuY2F0Y2goKCkgPT4gbnVsbCk7CiAgICAgICAgaWYgKGNsYWltPy5tb2RpZmllZENvdW50KSBhd2FpdCB0cnlMb2dpbkVtYWlsKHVzZXIsIHJlcSwgdHJ1ZSk7CiAgICAgIH0KICAgICAgcmV0dXJuIHJlcy5zdGF0dXMoNDAxKS5qc29uKHsgbWVzc2FnZTogJ0ludmFsaWQgZW1haWwgYWRkcmVzcyBvciBwYXNzd29yZC4nIH0pOwogICAgfQogICAgaWYgKHVzZXIuaXNTdXNwZW5kZWQpIHsKICAgICAgcmV0dXJuIHJlcy5zdGF0dXMoNDAzKS5qc29uKHsgbWVzc2FnZTogJ1lvdXIgYWNjb3VudCBpcyBjdXJyZW50bHkgc3VzcGVuZGVkLicgfSk7CiAgICB9CgogICAgY29uc3QgdG9rZW4gPSBzaWduQXV0aFRva2VuKHVzZXIuX2lkLCB1c2VyLnJvbGUpOwogICAgaWYgKHByb2Nlc3MuZW52Lk5PREVfRU5WICE9PSAnZGV2ZWxvcG1lbnQnKSBhd2FpdCB0cnlMb2dpbkVtYWlsKHVzZXIsIHJlcSk7CiAgICByZXMuanNvbih7IHRva2VuLCB1c2VyOiBzYW5pdGl6ZVVzZXIodXNlcikgfSk7CiAgfSBjYXRjaCAoZXJyKSB7CiAgICBuZXh0KGVycik7CiAgfQp9CgpleHBvcnQgYXN5bmMgZnVuY3Rpb24gdmVyaWZ5RW1haWwocmVxLCByZXMsIG5leHQpIHsKICB0cnkgewogICAgY29uc3QgeyBlbWFpbCwgY29kZSB9ID0gcmVxLmJvZHk7CiAgICBpZiAoIWVtYWlsIHx8ICFjb2RlKSB7CiAgICAgIHJldHVybiByZXMuc3RhdHVzKDQwMCkuanNvbih7IG1lc3NhZ2U6ICdFbWFpbCBhbmQgNi1kaWdpdCB2ZXJpZmljYXRpb24gY29kZSBhcmUgcmVxdWlyZWQuJyB9KTsKICAgIH0KCiAgICBjb25zdCB1c2VyID0gYXdhaXQgVXNlci5maW5kT25lKHsgZW1haWw6IFN0cmluZyhlbWFpbCkudHJpbSgpLnRvTG93ZXJDYXNlKCkgfSkuc2VsZWN0KAogICAgICAnK2VtYWlsVmVyaWZpY2F0aW9uQ29kZUhhc2ggK2VtYWlsVmVyaWZpY2F0aW9uRXhwaXJlcycKICAgICk7CgogICAgaWYgKAogICAgICAhdXNlciB8fAogICAgICB1c2VyLmlzRW1haWxWZXJpZmllZCB8fAogICAgICAhdXNlci5lbWFpbFZlcmlmaWNhdGlvbkNvZGVIYXNoIHx8CiAgICAgIHVzZXIuZW1haWxWZXJpZmljYXRpb25Db2RlSGFzaCAhPT0gaGFzaFRva2VuKGNvZGUudHJpbSgpKSB8fAogICAgICB1c2VyLmVtYWlsVmVyaWZpY2F0aW9uRXhwaXJlcyA8IG5ldyBEYXRlKCkKICAgICkgewogICAgICByZXR1cm4gcmVzLnN0YXR1cyg0MDApLmpzb24oeyBtZXNzYWdlOiAnSW52YWxpZCBvciBleHBpcmVkIHZlcmlmaWNhdGlvbiBjb2RlLicgfSk7CiAgICB9CgogICAgdXNlci5pc0VtYWlsVmVyaWZpZWQgPSB0cnVlOwogICAgdXNlci5lbWFpbFZlcmlmaWNhdGlvbkNvZGVIYXNoID0gdW5kZWZpbmVkOwogICAgdXNlci5lbWFpbFZlcmlmaWNhdGlvbkV4cGlyZXMgPSB1bmRlZmluZWQ7CiAgICBhd2FpdCB1c2VyLnNhdmUoKTsKCiAgICBpZiAocHJvY2Vzcy5lbnYuTk9ERV9FTlYgIT09ICdkZXZlbG9wbWVudCcgJiYgZW1haWxDb25maWd1cmVkKCkpIHsKICAgICAgdHJ5IHsKICAgICAgICBhd2FpdCBzZW5kQWNjb3VudEVtYWlsKHVzZXIuZW1haWwsICdXZWxjb21lIHRvIE9SWVZBTlRBJywKICAgICAgICAgICdZb3VyIGVtYWlsIGlzIHZlcmlmaWVkIGFuZCB5b3VyIGFjY291bnQgaXMgcmVhZHkuIEV4cGxvcmUgcHJvZHVjdHMsIHRyYWNrIG9yZGVycyBhbmQgbWFuYWdlIHlvdXIgYWNjb3VudCBmcm9tIHlvdXIgZGFzaGJvYXJkLicsCiAgICAgICAgICB7IGtpbmQ6ICd3ZWxjb21lJywgbmFtZTogdXNlci5mdWxsTmFtZSB9KTsKICAgICAgfSBjYXRjaCB7IC8qIFZlcmlmaWNhdGlvbiByZW1haW5zIHN1Y2Nlc3NmdWwgaWYgdGhlIHdlbGNvbWUgZW1haWwgZmFpbHMuICovIH0KICAgIH0KICAgIHJlcy5qc29uKHsgbWVzc2FnZTogJ0VtYWlsIHZlcmlmaWVkIHN1Y2Nlc3NmdWxseS4nLCB1c2VyOiBzYW5pdGl6ZVVzZXIodXNlcikgfSk7CiAgfSBjYXRjaCAoZXJyKSB7CiAgICBuZXh0KGVycik7CiAgfQp9CgpleHBvcnQgYXN5bmMgZnVuY3Rpb24gcmVzZW5kVmVyaWZpY2F0aW9uKHJlcSwgcmVzLCBuZXh0KSB7CiAgdHJ5IHsKICAgIGNvbnN0IGVtYWlsID0gU3RyaW5nKHJlcS5ib2R5LmVtYWlsIHx8ICcnKS50cmltKCkudG9Mb3dlckNhc2UoKTsKICAgIGNvbnN0IGRldmVsb3BtZW50ID0gcHJvY2Vzcy5lbnYuTk9ERV9FTlYgPT09ICdkZXZlbG9wbWVudCc7CiAgICBpZiAoIWRldmVsb3BtZW50ICYmICFlbWFpbENvbmZpZ3VyZWQoKSkgcmV0dXJuIHJlcy5zdGF0dXMoNTAzKS5qc29uKHsgbWVzc2FnZTogJ0VtYWlsIGRlbGl2ZXJ5IGlzIG5vdCBjb25maWd1cmVkIHlldC4gQ29udGFjdCBzdXBwb3J0LicgfSk7CiAgICBjb25zdCB1c2VyID0gYXdhaXQgVXNlci5maW5kT25lKHsgZW1haWwgfSk7CiAgICBpZiAoIXVzZXIgfHwgdXNlci5pc0VtYWlsVmVyaWZpZWQpIHJldHVybiByZXMuanNvbih7IG1lc3NhZ2U6ICdJZiB2ZXJpZmljYXRpb24gaXMgbmVlZGVkLCBhIGNvZGUgd2lsbCBiZSBzZW50LicgfSk7CiAgICBjb25zdCBjb2RlID0gZ2VuZXJhdGVTaXhEaWdpdENvZGUoKTsKICAgIHVzZXIuZW1haWxWZXJpZmljYXRpb25Db2RlSGFzaCA9IGhhc2hUb2tlbihjb2RlKTsKICAgIHVzZXIuZW1haWxWZXJpZmljYXRpb25FeHBpcmVzID0gbmV3IERhdGUoRGF0ZS5ub3coKSArIDMwICogNjAgKiAxMDAwKTsKICAgIGF3YWl0IHVzZXIuc2F2ZSgpOwogICAgaWYgKCFkZXZlbG9wbWVudCAmJiBhd2FpdCB0cnlWZXJpZmljYXRpb25FbWFpbChlbWFpbCwgY29kZSwgdXNlci5mdWxsTmFtZSkgIT09ICdzZW50JykgewogICAgICByZXR1cm4gcmVzLnN0YXR1cyg1MDMpLmpzb24oeyBtZXNzYWdlOiAnRW1haWwgZGVsaXZlcnkgZmFpbGVkLiBQbGVhc2UgdHJ5IGFnYWluIGxhdGVyLicgfSk7CiAgICB9CiAgICByZXMuanNvbih7IG1lc3NhZ2U6ICdWZXJpZmljYXRpb24gY29kZSBzZW50LicsIC4uLihkZXZlbG9wbWVudCAmJiB7IGRldlZlcmlmaWNhdGlvbkNvZGU6IGNvZGUgfSkgfSk7CiAgfSBjYXRjaCAoZXJyKSB7IG5leHQoZXJyKTsgfQp9CgpleHBvcnQgYXN5bmMgZnVuY3Rpb24gZm9yZ290UGFzc3dvcmQocmVxLCByZXMsIG5leHQpIHsKICB0cnkgewogICAgY29uc3QgZW1haWwgPSBTdHJpbmcocmVxLmJvZHkuZW1haWwgfHwgJycpLnRyaW0oKS50b0xvd2VyQ2FzZSgpOwogICAgY29uc3QgZGV2ZWxvcG1lbnQgPSBwcm9jZXNzLmVudi5OT0RFX0VOViA9PT0gJ2RldmVsb3BtZW50JzsKICAgIGlmICghZGV2ZWxvcG1lbnQgJiYgIWVtYWlsQ29uZmlndXJlZCgpKSByZXR1cm4gcmVzLnN0YXR1cyg1MDMpLmpzb24oeyBtZXNzYWdlOiAnRW1haWwgZGVsaXZlcnkgaXMgbm90IGNvbmZpZ3VyZWQgeWV0LiBDb250YWN0IHN1cHBvcnQuJyB9KTsKICAgIGNvbnN0IHVzZXIgPSBhd2FpdCBVc2VyLmZpbmRPbmUoeyBlbWFpbCB9KTsKICAgIGlmICghdXNlcikgcmV0dXJuIHJlcy5qc29uKHsgbWVzc2FnZTogJ0lmIGFuIGFjY291bnQgZXhpc3RzLCBhIHJlc2V0IHRva2VuIHdpbGwgYmUgc2VudC4nIH0pOwogICAgY29uc3QgdG9rZW4gPSBjcnlwdG8ucmFuZG9tQnl0ZXMoMjQpLnRvU3RyaW5nKCdoZXgnKTsKICAgIHVzZXIucGFzc3dvcmRSZXNldFRva2VuSGFzaCA9IGhhc2hUb2tlbih0b2tlbik7CiAgICB1c2VyLnBhc3N3b3JkUmVzZXRFeHBpcmVzID0gbmV3IERhdGUoRGF0ZS5ub3coKSArIDMwICogNjAgKiAxMDAwKTsKICAgIGF3YWl0IHVzZXIuc2F2ZSgpOwogICAgaWYgKCFkZXZlbG9wbWVudCkgewogICAgICB0cnkgewogICAgICAgIGF3YWl0IHNlbmRBY2NvdW50RW1haWwoZW1haWwsICdSZXNldCB5b3VyIE9SWVZBTlRBIHBhc3N3b3JkJywKICAgICAgICAgICdZb3VyIHBhc3N3b3JkIHJlc2V0IHRva2VuIGlzICcgKyB0b2tlbiArICcuIEl0IGV4cGlyZXMgaW4gMzAgbWludXRlcy4nKTsKICAgICAgfSBjYXRjaCB7CiAgICAgICAgcmV0dXJuIHJlcy5zdGF0dXMoNTAzKS5qc29uKHsgbWVzc2FnZTogJ0VtYWlsIGRlbGl2ZXJ5IGZhaWxlZC4gUGxlYXNlIHRyeSBhZ2FpbiBsYXRlci4nIH0pOwogICAgICB9CiAgICB9CiAgICByZXMuanNvbih7IG1lc3NhZ2U6ICdJZiBhbiBhY2NvdW50IGV4aXN0cywgYSByZXNldCB0b2tlbiB3aWxsIGJlIHNlbnQuJywgLi4uKGRldmVsb3BtZW50ICYmIHsgZGV2UmVzZXRUb2tlbjogdG9rZW4gfSkgfSk7CiAgfSBjYXRjaCAoZXJyKSB7IG5leHQoZXJyKTsgfQp9CgpleHBvcnQgYXN5bmMgZnVuY3Rpb24gcmVzZXRQYXNzd29yZChyZXEsIHJlcywgbmV4dCkgewogIHRyeSB7CiAgICBjb25zdCB7IGVtYWlsLCB0b2tlbiwgbmV3UGFzc3dvcmQgfSA9IHJlcS5ib2R5OwogICAgaWYgKCFlbWFpbCB8fCAhdG9rZW4gfHwgIW5ld1Bhc3N3b3JkIHx8IFN0cmluZyhuZXdQYXNzd29yZCkubGVuZ3RoIDwgOCkgewogICAgICByZXR1cm4gcmVzCiAgICAgICAgLnN0YXR1cyg0MDApCiAgICAgICAgLmpzb24oeyBtZXNzYWdlOiAnVmFsaWQgZW1haWwsIHJlc2V0IHRva2VuLCBhbmQgOCsgY2hhcmFjdGVyIHBhc3N3b3JkIGFyZSByZXF1aXJlZC4nIH0pOwogICAgfQoKICAgIGNvbnN0IHVzZXIgPSBhd2FpdCBVc2VyLmZpbmRPbmUoeyBlbWFpbDogU3RyaW5nKGVtYWlsKS50cmltKCkudG9Mb3dlckNhc2UoKSB9KS5zZWxlY3QoCiAgICAgICcrcGFzc3dvcmRSZXNldFRva2VuSGFzaCArcGFzc3dvcmRSZXNldEV4cGlyZXMnCiAgICApOwoKICAgIGlmICgKICAgICAgIXVzZXIgfHwKICAgICAgIXVzZXIucGFzc3dvcmRSZXNldFRva2VuSGFzaCB8fAogICAgICB1c2VyLnBhc3N3b3JkUmVzZXRUb2tlbkhhc2ggIT09IGhhc2hUb2tlbih0b2tlbi50cmltKCkpIHx8CiAgICAgIHVzZXIucGFzc3dvcmRSZXNldEV4cGlyZXMgPCBuZXcgRGF0ZSgpCiAgICApIHsKICAgICAgcmV0dXJuIHJlcy5zdGF0dXMoNDAwKS5qc29uKHsgbWVzc2FnZTogJ0ludmFsaWQgb3IgZXhwaXJlZCBwYXNzd29yZCByZXNldCB0b2tlbi4nIH0pOwogICAgfQoKICAgIHVzZXIucGFzc3dvcmRIYXNoID0gbmV3UGFzc3dvcmQ7CiAgICB1c2VyLnBhc3N3b3JkUmVzZXRUb2tlbkhhc2ggPSB1bmRlZmluZWQ7CiAgICB1c2VyLnBhc3N3b3JkUmVzZXRFeHBpcmVzID0gdW5kZWZpbmVkOwogICAgYXdhaXQgdXNlci5zYXZlKCk7CgogICAgcmVzLmpzb24oeyBtZXNzYWdlOiAnUGFzc3dvcmQgdXBkYXRlZCBzdWNjZXNzZnVsbHkuJyB9KTsKICB9IGNhdGNoIChlcnIpIHsKICAgIG5leHQoZXJyKTsKICB9Cn0KCmV4cG9ydCBhc3luYyBmdW5jdGlvbiBnZXRNZShyZXEsIHJlcykgewogIHJlcy5qc29uKHsgdXNlcjogc2FuaXRpemVVc2VyKHJlcS51c2VyKSB9KTsKfQoKZXhwb3J0IGFzeW5jIGZ1bmN0aW9uIGRlbGV0ZUFjY291bnQocmVxLCByZXMsIG5leHQpIHsKICB0cnkgewogICAgY29uc3QgeyBwYXNzd29yZCwgY29uZmlybWF0aW9uIH0gPSByZXEuYm9keTsKICAgIGlmICh0eXBlb2YgcGFzc3dvcmQgIT09ICdzdHJpbmcnIHx8ICFwYXNzd29yZCB8fCBjb25maXJtYXRpb24gIT09ICdERUxFVEUnKSB7CiAgICAgIHJldHVybiByZXMuc3RhdHVzKDQwMCkuanNvbih7IG1lc3NhZ2U6ICdFbnRlciB5b3VyIHBhc3N3b3JkIGFuZCB0eXBlIERFTEVURSB0byBjb25maXJtLicgfSk7CiAgICB9CiAgICBjb25zdCB1c2VyID0gYXdhaXQgVXNlci5maW5kQnlJZChyZXEudXNlci5faWQpLnNlbGVjdCgnK3Bhc3N3b3JkSGFzaCcpOwogICAgaWYgKCF1c2VyIHx8ICEoYXdhaXQgdXNlci5jb21wYXJlUGFzc3dvcmQocGFzc3dvcmQpKSkgewogICAgICByZXR1cm4gcmVzLnN0YXR1cyg0MDApLmpzb24oeyBtZXNzYWdlOiAnSW5jb3JyZWN0IHBhc3N3b3JkLicgfSk7CiAgICB9CiAgICBpZiAoYXdhaXQgU2VsbGVyUHJvZmlsZS5leGlzdHMoeyB1c2VyOiB1c2VyLl9pZCB9KSkgewogICAgICByZXR1cm4gcmVzLnN0YXR1cyg0MDkpLmpzb24oeyBtZXNzYWdlOiAnU2VsbGVyIGFjY291bnRzIHJlcXVpcmUgc3VwcG9ydCB0byBjbG9zZSBvdXRzdGFuZGluZyBzdG9yZSByZWNvcmRzLicgfSk7CiAgICB9CiAgICBhd2FpdCBVc2VyLmRlbGV0ZU9uZSh7IF9pZDogdXNlci5faWQgfSk7CiAgICByZXMuanNvbih7IG1lc3NhZ2U6ICdBY2NvdW50IGRlbGV0ZWQuIFlvdSBjYW4gcmVnaXN0ZXIgYWdhaW4gd2l0aCB0aGUgc2FtZSBlbWFpbC4nIH0pOwogIH0gY2F0Y2ggKGVycikgeyBuZXh0KGVycik7IH0KfQoKZXhwb3J0IGFzeW5jIGZ1bmN0aW9uIHVwZGF0ZVByb2ZpbGUocmVxLCByZXMsIG5leHQpIHsKICB0cnkgewogICAgY29uc3QgeyBmdWxsTmFtZSwgcGhvbmUsIGNvdW50cnksIHR3b0ZhY3RvckVuYWJsZWQgfSA9IHJlcS5ib2R5OwogICAgaWYgKGZ1bGxOYW1lICE9PSB1bmRlZmluZWQpIHJlcS51c2VyLmZ1bGxOYW1lID0gU3RyaW5nKGZ1bGxOYW1lKS50cmltKCk7CiAgICBpZiAocGhvbmUgIT09IHVuZGVmaW5lZCkgcmVxLnVzZXIucGhvbmUgPSBTdHJpbmcocGhvbmUpLnRyaW0oKTsKICAgIGlmIChjb3VudHJ5ICE9PSB1bmRlZmluZWQpIHJlcS51c2VyLmNvdW50cnkgPSBTdHJpbmcoY291bnRyeSkudHJpbSgpOwogICAgaWYgKHR5cGVvZiB0d29GYWN0b3JFbmFibGVkID09PSAnYm9vbGVhbicpIHJlcS51c2VyLnR3b0ZhY3RvckVuYWJsZWQgPSB0d29GYWN0b3JFbmFibGVkOwoKICAgIGF3YWl0IHJlcS51c2VyLnNhdmUoKTsKICAgIHJlcy5qc29uKHsgdXNlcjogc2FuaXRpemVVc2VyKHJlcS51c2VyKSB9KTsKICB9IGNhdGNoIChlcnIpIHsKICAgIG5leHQoZXJyKTsKICB9Cn0KCmV4cG9ydCBhc3luYyBmdW5jdGlvbiBjaGFuZ2VQYXNzd29yZChyZXEsIHJlcywgbmV4dCkgewogIHRyeSB7CiAgICBjb25zdCB7IGN1cnJlbnRQYXNzd29yZCwgbmV3UGFzc3dvcmQgfSA9IHJlcS5ib2R5OwogICAgaWYgKCFuZXdQYXNzd29yZCB8fCBTdHJpbmcobmV3UGFzc3dvcmQpLmxlbmd0aCA8IDgpIHsKICAgICAgcmV0dXJuIHJlcy5zdGF0dXMoNDAwKS5qc29uKHsgbWVzc2FnZTogJ05ldyBwYXNzd29yZCBtdXN0IGJlIGF0IGxlYXN0IDggY2hhcmFjdGVycy4nIH0pOwogICAgfQoKICAgIGNvbnN0IHVzZXJXaXRoUGFzcyA9IGF3YWl0IFVzZXIuZmluZEJ5SWQocmVxLnVzZXIuX2lkKS5zZWxlY3QoJytwYXNzd29yZEhhc2gnKTsKICAgIGlmICghKGF3YWl0IHVzZXJXaXRoUGFzcy5jb21wYXJlUGFzc3dvcmQoY3VycmVudFBhc3N3b3JkKSkpIHsKICAgICAgcmV0dXJuIHJlcy5zdGF0dXMoNDAwKS5qc29uKHsgbWVzc2FnZTogJ0N1cnJlbnQgcGFzc3dvcmQgaXMgaW5jb3JyZWN0LicgfSk7CiAgICB9CgogICAgdXNlcldpdGhQYXNzLnBhc3N3b3JkSGFzaCA9IG5ld1Bhc3N3b3JkOwogICAgYXdhaXQgdXNlcldpdGhQYXNzLnNhdmUoKTsKICAgIHJlcy5qc29uKHsgbWVzc2FnZTogJ1Bhc3N3b3JkIGNoYW5nZWQgc3VjY2Vzc2Z1bGx5LicgfSk7CiAgfSBjYXRjaCAoZXJyKSB7CiAgICBuZXh0KGVycik7CiAgfQp9CgpleHBvcnQgYXN5bmMgZnVuY3Rpb24gYWRkQWRkcmVzcyhyZXEsIHJlcywgbmV4dCkgewogIHRyeSB7CiAgICBjb25zdCBhZGRyZXNzID0gcmVxLmJvZHk7CiAgICBjb25zdCBpc0RlZmF1bHQgPSByZXEudXNlci5hZGRyZXNzZXMubGVuZ3RoID09PSAwID8gdHJ1ZSA6IEJvb2xlYW4oYWRkcmVzcy5pc0RlZmF1bHQpOwogICAgaWYgKGlzRGVmYXVsdCkgewogICAgICByZXEudXNlci5hZGRyZXNzZXMuZm9yRWFjaCgoYSkgPT4gewogICAgICAgIGEuaXNEZWZhdWx0ID0gZmFsc2U7CiAgICAgIH0pOwogICAgfQogICAgcmVxLnVzZXIuYWRkcmVzc2VzLnVuc2hpZnQoeyAuLi5hZGRyZXNzLCBpc0RlZmF1bHQgfSk7CiAgICBhd2FpdCByZXEudXNlci5zYXZlKCk7CiAgICByZXMuc3RhdHVzKDIwMSkuanNvbih7IHVzZXI6IHNhbml0aXplVXNlcihyZXEudXNlcikgfSk7CiAgfSBjYXRjaCAoZXJyKSB7CiAgICBuZXh0KGVycik7CiAgfQp9CgpleHBvcnQgYXN5bmMgZnVuY3Rpb24gc2V0RGVmYXVsdEFkZHJlc3MocmVxLCByZXMsIG5leHQpIHsKICB0cnkgewogICAgY29uc3QgeyBhZGRyZXNzSWQgfSA9IHJlcS5wYXJhbXM7CiAgICByZXEudXNlci5hZGRyZXNzZXMuZm9yRWFjaCgoYSkgPT4gewogICAgICBhLmlzRGVmYXVsdCA9IFN0cmluZyhhLl9pZCkgPT09IGFkZHJlc3NJZDsKICAgIH0pOwogICAgYXdhaXQgcmVxLnVzZXIuc2F2ZSgpOwogICAgcmVzLmpzb24oeyB1c2VyOiBzYW5pdGl6ZVVzZXIocmVxLnVzZXIpIH0pOwogIH0gY2F0Y2ggKGVycikgewogICAgbmV4dChlcnIpOwogIH0KfQoKZXhwb3J0IGFzeW5jIGZ1bmN0aW9uIGRlbGV0ZUFkZHJlc3MocmVxLCByZXMsIG5leHQpIHsKICB0cnkgewogICAgY29uc3QgeyBhZGRyZXNzSWQgfSA9IHJlcS5wYXJhbXM7CiAgICByZXEudXNlci5hZGRyZXNzZXMgPSByZXEudXNlci5hZGRyZXNzZXMuZmlsdGVyKChhKSA9PiBTdHJpbmcoYS5faWQpICE9PSBhZGRyZXNzSWQpOwogICAgaWYgKHJlcS51c2VyLmFkZHJlc3Nlcy5sZW5ndGggPiAwICYmICFyZXEudXNlci5hZGRyZXNzZXMuc29tZSgoYSkgPT4gYS5pc0RlZmF1bHQpKSB7CiAgICAgIHJlcS51c2VyLmFkZHJlc3Nlc1swXS5pc0RlZmF1bHQgPSB0cnVlOwogICAgfQogICAgYXdhaXQgcmVxLnVzZXIuc2F2ZSgpOwogICAgcmVzLmpzb24oeyB1c2VyOiBzYW5pdGl6ZVVzZXIocmVxLnVzZXIpIH0pOwogIH0gY2F0Y2ggKGVycikgewogICAgbmV4dChlcnIpOwogIH0KfQo=
+import crypto from 'crypto';
+import User from '../models/User.js';
+import SellerProfile from '../models/SellerProfile.js';
+import { emailConfigured, sendAccountEmail, tryVerificationEmail, tryLoginEmail } from '../services/accountEmail.js';
+import { signAuthToken } from '../middleware/authMiddleware.js';
+
+function hashToken(value) {
+  return crypto.createHash('sha256').update(String(value)).digest('hex');
+}
+
+function generateSixDigitCode() {
+  return String(crypto.randomInt(100000, 999999));
+}
+
+function sanitizeUser(user) {
+  return {
+    id: user._id,
+    fullName: user.fullName,
+    email: user.email,
+    phone: user.phone,
+    country: user.country,
+    role: user.role,
+    isEmailVerified: user.isEmailVerified,
+    twoFactorEnabled: user.twoFactorEnabled,
+    addresses: user.addresses || [],
+    notifications: user.notifications || [],
+    createdAt: user.createdAt,
+  };
+}
+
+export async function registerCustomer(req, res, next) {
+  try {
+    const { fullName, email, phone, country, password } = req.body;
+
+    if (!fullName || !email || !password) {
+      return res.status(400).json({ message: 'Full name, email, and password are required.' });
+    }
+    if (String(password).length < 8) {
+      return res.status(400).json({ message: 'Password must be at least 8 characters long.' });
+    }
+
+    const normalizedEmail = String(email).trim().toLowerCase();
+    const existing = await User.findOne({ email: normalizedEmail });
+    if (existing) {
+      return res.status(409).json({ message: 'An account with this email address already exists.' });
+    }
+
+    const verificationCode = generateSixDigitCode();
+
+    const user = await User.create({
+      fullName: String(fullName).trim(),
+      email: normalizedEmail,
+      phone: phone ? String(phone).trim() : '',
+      country: country || 'Nigeria',
+      passwordHash: password,
+      role: 'customer',
+      isEmailVerified: false,
+      emailVerificationCodeHash: hashToken(verificationCode),
+      emailVerificationExpires: new Date(Date.now() + 30 * 60 * 1000),
+      notifications: [
+        {
+          title: 'Welcome to ORYVANTA!',
+          message: 'Verify your email address to unlock full order alerts and password recovery.',
+          type: 'security',
+        },
+      ],
+    });
+
+    const token = signAuthToken(user._id, user.role);
+    const emailDelivery = process.env.NODE_ENV === 'development' ? 'development' : await tryVerificationEmail(normalizedEmail, verificationCode, user.fullName);
+
+    res.status(201).json({
+      emailDelivery,
+      token,
+      user: sanitizeUser(user),
+      ...(process.env.NODE_ENV === 'development' && { devVerificationCode: verificationCode }),
+    });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function login(req, res, next) {
+  try {
+    const { email, password } = req.body;
+    if (!email || !password) {
+      return res.status(400).json({ message: 'Email and password are required.' });
+    }
+
+    const user = await User.findOne({ email: String(email).trim().toLowerCase() }).select(
+      '+passwordHash'
+    );
+    if (!user || !(await user.comparePassword(password))) {
+      if (user?.isEmailVerified && !user.isSuspended && emailConfigured()) {
+        const cutoff = new Date(Date.now() - 30 * 60 * 1000);
+        const claim = await User.updateOne(
+          { _id: user._id, $or: [{ lastFailedLoginAlertAt: { $exists: false } }, { lastFailedLoginAlertAt: { $lt: cutoff } }] },
+          { $set: { lastFailedLoginAlertAt: new Date() } }
+        ).catch(() => null);
+        if (claim?.modifiedCount) await tryLoginEmail(user, req, true);
+      }
+      return res.status(401).json({ message: 'Invalid email address or password.' });
+    }
+    if (user.isSuspended) {
+      return res.status(403).json({ message: 'Your account is currently suspended.' });
+    }
+
+    const token = signAuthToken(user._id, user.role);
+    if (process.env.NODE_ENV !== 'development') await tryLoginEmail(user, req);
+    res.json({ token, user: sanitizeUser(user) });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function verifyEmail(req, res, next) {
+  try {
+    const { email, code } = req.body;
+    if (!email || !code) {
+      return res.status(400).json({ message: 'Email and 6-digit verification code are required.' });
+    }
+
+    const user = await User.findOne({ email: String(email).trim().toLowerCase() }).select(
+      '+emailVerificationCodeHash +emailVerificationExpires'
+    );
+
+    if (
+      !user ||
+      user.isEmailVerified ||
+      !user.emailVerificationCodeHash ||
+      user.emailVerificationCodeHash !== hashToken(code.trim()) ||
+      user.emailVerificationExpires < new Date()
+    ) {
+      return res.status(400).json({ message: 'Invalid or expired verification code.' });
+    }
+
+    user.isEmailVerified = true;
+    user.emailVerificationCodeHash = undefined;
+    user.emailVerificationExpires = undefined;
+    await user.save();
+
+    if (process.env.NODE_ENV !== 'development' && emailConfigured()) {
+      try {
+        await sendAccountEmail(user.email, 'Welcome to ORYVANTA',
+          'Your email is verified and your account is ready. Explore products, track orders and manage your account from your dashboard.',
+          { kind: 'welcome', name: user.fullName });
+      } catch { /* Verification remains successful if the welcome email fails. */ }
+    }
+    res.json({ message: 'Email verified successfully.', user: sanitizeUser(user) });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function resendVerification(req, res, next) {
+  try {
+    const email = String(req.body.email || '').trim().toLowerCase();
+    const development = process.env.NODE_ENV === 'development';
+    if (!development && !emailConfigured()) return res.status(503).json({ message: 'Email delivery is not configured yet. Contact support.' });
+    const user = await User.findOne({ email });
+    if (!user || user.isEmailVerified) return res.json({ message: 'If verification is needed, a code will be sent.' });
+    const code = generateSixDigitCode();
+    user.emailVerificationCodeHash = hashToken(code);
+    user.emailVerificationExpires = new Date(Date.now() + 30 * 60 * 1000);
+    await user.save();
+    if (!development && await tryVerificationEmail(email, code, user.fullName) !== 'sent') {
+      return res.status(503).json({ message: 'Email delivery failed. Please try again later.' });
+    }
+    res.json({ message: 'Verification code sent.', ...(development && { devVerificationCode: code }) });
+  } catch (err) { next(err); }
+}
+
+export async function forgotPassword(req, res, next) {
+  try {
+    const email = String(req.body.email || '').trim().toLowerCase();
+    const development = process.env.NODE_ENV === 'development';
+    if (!development && !emailConfigured()) return res.status(503).json({ message: 'Email delivery is not configured yet. Contact support.' });
+    const user = await User.findOne({ email });
+    if (!user) return res.json({ message: 'If an account exists, a reset token will be sent.' });
+    const token = crypto.randomBytes(24).toString('hex');
+    user.passwordResetTokenHash = hashToken(token);
+    user.passwordResetExpires = new Date(Date.now() + 30 * 60 * 1000);
+    await user.save();
+    if (!development) {
+      try {
+        await sendAccountEmail(email, 'Reset your ORYVANTA password',
+          'Your password reset token is ' + token + '. It expires in 30 minutes.');
+      } catch {
+        return res.status(503).json({ message: 'Email delivery failed. Please try again later.' });
+      }
+    }
+    res.json({ message: 'If an account exists, a reset token will be sent.', ...(development && { devResetToken: token }) });
+  } catch (err) { next(err); }
+}
+
+export async function resetPassword(req, res, next) {
+  try {
+    const { email, token, newPassword } = req.body;
+    if (!email || !token || !newPassword || String(newPassword).length < 8) {
+      return res
+        .status(400)
+        .json({ message: 'Valid email, reset token, and 8+ character password are required.' });
+    }
+
+    const user = await User.findOne({ email: String(email).trim().toLowerCase() }).select(
+      '+passwordResetTokenHash +passwordResetExpires'
+    );
+
+    if (
+      !user ||
+      !user.passwordResetTokenHash ||
+      user.passwordResetTokenHash !== hashToken(token.trim()) ||
+      user.passwordResetExpires < new Date()
+    ) {
+      return res.status(400).json({ message: 'Invalid or expired password reset token.' });
+    }
+
+    user.passwordHash = newPassword;
+    user.passwordResetTokenHash = undefined;
+    user.passwordResetExpires = undefined;
+    await user.save();
+
+    res.json({ message: 'Password updated successfully.' });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function getMe(req, res) {
+  res.json({ user: sanitizeUser(req.user) });
+}
+
+export async function deleteAccount(req, res, next) {
+  try {
+    const { password, confirmation } = req.body;
+    if (typeof password !== 'string' || !password || confirmation !== 'DELETE') {
+      return res.status(400).json({ message: 'Enter your password and type DELETE to confirm.' });
+    }
+    const user = await User.findById(req.user._id).select('+passwordHash');
+    if (!user || !(await user.comparePassword(password))) {
+      return res.status(400).json({ message: 'Incorrect password.' });
+    }
+    if (await SellerProfile.exists({ user: user._id })) {
+      return res.status(409).json({ message: 'Seller accounts require support to close outstanding store records.' });
+    }
+    await User.deleteOne({ _id: user._id });
+    res.json({ message: 'Account deleted. You can register again with the same email.' });
+  } catch (err) { next(err); }
+}
+
+export async function updateProfile(req, res, next) {
+  try {
+    const { fullName, phone, country, twoFactorEnabled } = req.body;
+    if (fullName !== undefined) req.user.fullName = String(fullName).trim();
+    if (phone !== undefined) req.user.phone = String(phone).trim();
+    if (country !== undefined) req.user.country = String(country).trim();
+    if (typeof twoFactorEnabled === 'boolean') req.user.twoFactorEnabled = twoFactorEnabled;
+
+    await req.user.save();
+    res.json({ user: sanitizeUser(req.user) });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function changePassword(req, res, next) {
+  try {
+    const { currentPassword, newPassword } = req.body;
+    if (!newPassword || String(newPassword).length < 8) {
+      return res.status(400).json({ message: 'New password must be at least 8 characters.' });
+    }
+
+    const userWithPass = await User.findById(req.user._id).select('+passwordHash');
+    if (!(await userWithPass.comparePassword(currentPassword))) {
+      return res.status(400).json({ message: 'Current password is incorrect.' });
+    }
+
+    userWithPass.passwordHash = newPassword;
+    await userWithPass.save();
+    res.json({ message: 'Password changed successfully.' });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function addAddress(req, res, next) {
+  try {
+    const address = req.body;
+    const isDefault = req.user.addresses.length === 0 ? true : Boolean(address.isDefault);
+    if (isDefault) {
+      req.user.addresses.forEach((a) => {
+        a.isDefault = false;
+      });
+    }
+    req.user.addresses.unshift({ ...address, isDefault });
+    await req.user.save();
+    res.status(201).json({ user: sanitizeUser(req.user) });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function setDefaultAddress(req, res, next) {
+  try {
+    const { addressId } = req.params;
+    req.user.addresses.forEach((a) => {
+      a.isDefault = String(a._id) === addressId;
+    });
+    await req.user.save();
+    res.json({ user: sanitizeUser(req.user) });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function deleteAddress(req, res, next) {
+  try {
+    const { addressId } = req.params;
+    req.user.addresses = req.user.addresses.filter((a) => String(a._id) !== addressId);
+    if (req.user.addresses.length > 0 && !req.user.addresses.some((a) => a.isDefault)) {
+      req.user.addresses[0].isDefault = true;
+    }
+    await req.user.save();
+    res.json({ user: sanitizeUser(req.user) });
+  } catch (err) {
+    next(err);
+  }
+}

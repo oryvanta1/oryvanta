@@ -1,1 +1,102 @@
-Y29uc3QgU1RPUkVfVVJMID0gJ2h0dHBzOi8vb3J5dmFudGEtd2ViLnZlcmNlbC5hcHAnOwpjb25zdCBMT0dPX1VSTCA9IFNUT1JFX1VSTCArICcvb3J5dmFudGEtZW1haWwtbG9nby5wbmcnOwoKZXhwb3J0IGZ1bmN0aW9uIGVtYWlsQ29uZmlndXJlZCgpIHsKICByZXR1cm4gQm9vbGVhbihwcm9jZXNzLmVudi5SRVNFTkRfQVBJX0tFWSAmJiBwcm9jZXNzLmVudi5SRVNFTkRfRlJPTSk7Cn0KCmZ1bmN0aW9uIGVzY2FwZUh0bWwodmFsdWUpIHsKICByZXR1cm4gU3RyaW5nKHZhbHVlID8/ICcnKS5yZXBsYWNlKC9bJjw+IiddL2csIGNoYXJhY3RlciA9PiAoewogICAgJyYnOiAnJmFtcDsnLCAnPCc6ICcmbHQ7JywgJz4nOiAnJmd0OycsICciJzogJyZxdW90OycsICInIjogJyYjMzk7JwogIH0pW2NoYXJhY3Rlcl0pOwp9CgpmdW5jdGlvbiBzYWZlSGVhZGVyKHZhbHVlLCBmYWxsYmFjayA9ICdVbmF2YWlsYWJsZScpIHsKICByZXR1cm4gU3RyaW5nKHZhbHVlIHx8IGZhbGxiYWNrKS5yZXBsYWNlKC9bXHJcbl0vZywgJycpLnNsaWNlKDAsIDE1MCk7Cn0KCmV4cG9ydCBmdW5jdGlvbiBsb2dpbkRldGFpbHMocmVxKSB7CiAgY29uc3QgYWdlbnQgPSBzYWZlSGVhZGVyKHJlcS5nZXQoJ3VzZXItYWdlbnQnKSwgJycpOwogIGNvbnN0IGJyb3dzZXIgPSAvRWRnXC8vLnRlc3QoYWdlbnQpID8gJ0VkZ2UnIDogL0ZpcmVmb3hcLy8udGVzdChhZ2VudCkgPyAnRmlyZWZveCcKICAgIDogL0Nocm9tZVwvLy50ZXN0KGFnZW50KSA/ICdDaHJvbWUnIDogL1NhZmFyaVwvLy50ZXN0KGFnZW50KSA/ICdTYWZhcmknIDogJ1Vua25vd24gYnJvd3Nlcic7CiAgY29uc3Qgb3MgPSAvQW5kcm9pZC8udGVzdChhZ2VudCkgPyAnQW5kcm9pZCcgOiAvaVBob25lfGlQYWQvLnRlc3QoYWdlbnQpID8gJ2lPUycKICAgIDogL1dpbmRvd3MvLnRlc3QoYWdlbnQpID8gJ1dpbmRvd3MnIDogL01hYyBPUy8udGVzdChhZ2VudCkgPyAnbWFjT1MnCiAgICA6IC9MaW51eC8udGVzdChhZ2VudCkgPyAnTGludXgnIDogJ1Vua25vd24gZGV2aWNlJzsKICBjb25zdCBkZWNvZGUgPSB2YWx1ZSA9PiB7CiAgICB0cnkgeyByZXR1cm4gZGVjb2RlVVJJQ29tcG9uZW50KHNhZmVIZWFkZXIodmFsdWUsICcnKSk7IH0gY2F0Y2ggeyByZXR1cm4gJyc7IH0KICB9OwogIGNvbnN0IGhvc3RlZCA9IHByb2Nlc3MuZW52LlZFUkNFTCA9PT0gJzEnOwogIGNvbnN0IGNpdHkgPSBob3N0ZWQgPyBkZWNvZGUocmVxLmdldCgneC12ZXJjZWwtaXAtY2l0eScpKSA6ICcnOwogIGNvbnN0IGNvdW50cnkgPSBob3N0ZWQgPyBkZWNvZGUocmVxLmdldCgneC12ZXJjZWwtaXAtY291bnRyeScpKSA6ICcnOwogIGNvbnN0IGlwID0gaG9zdGVkID8gc2FmZUhlYWRlcihyZXEuZ2V0KCd4LXZlcmNlbC1mb3J3YXJkZWQtZm9yJyk/LnNwbGl0KCcsJylbMF0/LnRyaW0oKSkgOiAnVW5hdmFpbGFibGUnOwogIHJldHVybiB7CiAgICB0aW1lOiBuZXcgSW50bC5EYXRlVGltZUZvcm1hdCgnZW4tR0InLCB7IGRhdGVTdHlsZTogJ21lZGl1bScsIHRpbWVTdHlsZTogJ3Nob3J0JywgdGltZVpvbmU6ICdVVEMnIH0pLmZvcm1hdChuZXcgRGF0ZSgpKSArICcgVVRDJywKICAgIGRldmljZTogYnJvd3NlciArICcgb24gJyArIG9zLAogICAgbG9jYXRpb246IFtjaXR5LCBjb3VudHJ5XS5maWx0ZXIoQm9vbGVhbikuam9pbignLCAnKSB8fCAnVW5hdmFpbGFibGUnLAogICAgaXAKICB9Owp9CgpleHBvcnQgZnVuY3Rpb24gYWNjb3VudEVtYWlsSHRtbChzdWJqZWN0LCBtZXNzYWdlLCBvcHRpb25zID0ge30pIHsKICBjb25zdCB7IG5hbWUsIGNvZGUsIGRldGFpbHMsIGtpbmQgPSAnYWNjb3VudCcgfSA9IG9wdGlvbnM7CiAgY29uc3QgbGFiZWxzID0geyB2ZXJpZnk6ICdBQ0NPVU5UIFZFUklGSUNBVElPTicsIGxvZ2luOiAnQUNDT1VOVCBTRUNVUklUWScsIGF0dGVtcHQ6ICdTSUdOLUlOIEFMRVJUJywgd2VsY29tZTogJ1dFTENPTUUgVE8gT1JZVkFOVEEnLCByZXNldDogJ1BBU1NXT1JEIFNFQ1VSSVRZJyB9OwogIGNvbnN0IGRldGFpbFJvd3MgPSBkZXRhaWxzID8gT2JqZWN0LmVudHJpZXMoZGV0YWlscykubWFwKChba2V5LCB2YWx1ZV0pID0+CiAgICBgPHRyPjx0ZCBzdHlsZT0icGFkZGluZzoxMHB4IDEycHg7Y29sb3I6IzY0NzQ4Yjtmb250LXNpemU6MTNweDtib3JkZXItYm90dG9tOjFweCBzb2xpZCAjZTJlOGYwIj4ke2VzY2FwZUh0bWwoa2V5KX08L3RkPjx0ZCBzdHlsZT0icGFkZGluZzoxMHB4IDEycHg7Y29sb3I6IzBiMWEzMztmb250LXNpemU6MTRweDtmb250LXdlaWdodDpib2xkO2JvcmRlci1ib3R0b206MXB4IHNvbGlkICNlMmU4ZjAiPiR7ZXNjYXBlSHRtbCh2YWx1ZSl9PC90ZD48L3RyPmAKICApLmpvaW4oJycpIDogJyc7CiAgcmV0dXJuIGA8IWRvY3R5cGUgaHRtbD48aHRtbCBsYW5nPSJlbiI+PGJvZHkgc3R5bGU9Im1hcmdpbjowO2JhY2tncm91bmQ6I2VkZjJmODtmb250LWZhbWlseTpBcmlhbCxIZWx2ZXRpY2Esc2Fucy1zZXJpZjtjb2xvcjojMGIxYTMzIj4KICA8dGFibGUgcm9sZT0icHJlc2VudGF0aW9uIiB3aWR0aD0iMTAwJSIgY2VsbHNwYWNpbmc9IjAiIGNlbGxwYWRkaW5nPSIwIiBzdHlsZT0iYmFja2dyb3VuZDojZWRmMmY4Ij48dHI+PHRkIGFsaWduPSJjZW50ZXIiIHN0eWxlPSJwYWRkaW5nOjMycHggMTJweCI+CiAgPHRhYmxlIHJvbGU9InByZXNlbnRhdGlvbiIgd2lkdGg9IjEwMCUiIGNlbGxzcGFjaW5nPSIwIiBjZWxscGFkZGluZz0iMCIgc3R5bGU9Im1heC13aWR0aDo1ODBweDtiYWNrZ3JvdW5kOiNmZmY7Ym9yZGVyOjFweCBzb2xpZCAjZGJlNGYwO2JvcmRlci1yYWRpdXM6MTZweDtvdmVyZmxvdzpoaWRkZW4iPgogIDx0cj48dGQgc3R5bGU9ImJhY2tncm91bmQ6IzBiMWEzMztwYWRkaW5nOjI0cHggMjhweDtib3JkZXItYm90dG9tOjRweCBzb2xpZCAjMjU2M2ViIj4KICA8dGFibGUgcm9sZT0icHJlc2VudGF0aW9uIiBjZWxsc3BhY2luZz0iMCIgY2VsbHBhZGRpbmc9IjAiPjx0cj48dGQgc3R5bGU9InBhZGRpbmctcmlnaHQ6MTJweCI+PGltZyBzcmM9IiR7TE9HT19VUkx9IiB3aWR0aD0iNDYiIGhlaWdodD0iNDYiIGFsdD0iT1JZVkFOVEEgbG9nbyIgc3R5bGU9ImRpc3BsYXk6YmxvY2s7Ym9yZGVyOjAiPjwvdGQ+CiAgPHRkIHN0eWxlPSJmb250LXNpemU6MjVweDtmb250LXdlaWdodDo4MDA7Y29sb3I6I2ZmZjtsZXR0ZXItc3BhY2luZzotMXB4Ij5PUlk8c3BhbiBzdHlsZT0iY29sb3I6IzYwYTVmYSI+VkFOVEE8L3NwYW4+PGJyPjxzcGFuIHN0eWxlPSJmb250LXNpemU6MTBweDtsZXR0ZXItc3BhY2luZzoycHg7Y29sb3I6I2JmZGJmZSI+U0hPUCBNT1JFLiBMSVZFIEJFVFRFUi48L3NwYW4+PC90ZD48L3RyPjwvdGFibGU+PC90ZD48L3RyPgogIDx0cj48dGQgc3R5bGU9InBhZGRpbmc6MzBweCAyOHB4IDI2cHgiPgogIDxwIHN0eWxlPSJtYXJnaW46MCAwIDEwcHg7Zm9udC1zaXplOjExcHg7Zm9udC13ZWlnaHQ6Ym9sZDtsZXR0ZXItc3BhY2luZzoycHg7Y29sb3I6IzFkNGVkOCI+JHtsYWJlbHNba2luZF0gfHwgJ0FDQ09VTlQgVVBEQVRFJ308L3A+CiAgPGgxIHN0eWxlPSJtYXJnaW46MCAwIDE4cHg7Zm9udC1zaXplOjI3cHg7bGluZS1oZWlnaHQ6MS4yO2NvbG9yOiMwYjFhMzMiPiR7ZXNjYXBlSHRtbChzdWJqZWN0KX08L2gxPgogICR7bmFtZSA/IGA8cCBzdHlsZT0ibWFyZ2luOjAgMCAxMHB4O2ZvbnQtc2l6ZToxNnB4O2ZvbnQtd2VpZ2h0OmJvbGQiPkhpICR7ZXNjYXBlSHRtbChuYW1lKX0sPC9wPmAgOiAnJ30KICA8cCBzdHlsZT0ibWFyZ2luOjAgMCAxOHB4O2ZvbnQtc2l6ZToxNnB4O2xpbmUtaGVpZ2h0OjEuNjtjb2xvcjojMzM0MTU1Ij4ke2VzY2FwZUh0bWwobWVzc2FnZSl9PC9wPgogICR7Y29kZSA/IGA8dGFibGUgcm9sZT0icHJlc2VudGF0aW9uIiB3aWR0aD0iMTAwJSIgY2VsbHNwYWNpbmc9IjAiIGNlbGxwYWRkaW5nPSIwIj48dHI+PHRkIGFsaWduPSJjZW50ZXIiIHN0eWxlPSJiYWNrZ3JvdW5kOiNlZmY2ZmY7Ym9yZGVyOjFweCBzb2xpZCAjYmZkYmZlO2JvcmRlci1yYWRpdXM6MTBweDtwYWRkaW5nOjIwcHg7Zm9udC1zaXplOjMycHg7bGV0dGVyLXNwYWNpbmc6N3B4O2ZvbnQtd2VpZ2h0OmJvbGQ7Y29sb3I6IzFkNGVkOCI+JHtlc2NhcGVIdG1sKGNvZGUpfTwvdGQ+PC90cj48L3RhYmxlPjxwIHN0eWxlPSJmb250LXNpemU6MTNweDtjb2xvcjojNjQ3NDhiIj5UaGlzIGNvZGUgZXhwaXJlcyBpbiAzMCBtaW51dGVzLiBLZWVwIGl0IHByaXZhdGUuPC9wPmAgOiAnJ30KICAke2RldGFpbHMgPyBgPHRhYmxlIHJvbGU9InByZXNlbnRhdGlvbiIgd2lkdGg9IjEwMCUiIGNlbGxzcGFjaW5nPSIwIiBjZWxscGFkZGluZz0iMCIgc3R5bGU9ImJhY2tncm91bmQ6I2Y4ZmFmYztib3JkZXI6MXB4IHNvbGlkICNlMmU4ZjA7Ym9yZGVyLXJhZGl1czo4cHgiPiR7ZGV0YWlsUm93c308L3RhYmxlPmAgOiAnJ30KICAke2tpbmQgPT09ICdsb2dpbicgfHwga2luZCA9PT0gJ2F0dGVtcHQnID8gJzxwIHN0eWxlPSJmb250LXNpemU6MTVweDtsaW5lLWhlaWdodDoxLjY7Y29sb3I6IzMzNDE1NSI+SWYgdGhpcyB3YXMgbm90IHlvdSwgY2hhbmdlIHlvdXIgcGFzc3dvcmQgaW1tZWRpYXRlbHkgYW5kIHJldmlldyB5b3VyIGFjY291bnQgYWN0aXZpdHkuPC9wPicgOiAnJ30KICAke2tpbmQgPT09ICd3ZWxjb21lJyB8fCBraW5kID09PSAnbG9naW4nID8gYDxhIGhyZWY9IiR7U1RPUkVfVVJMfS9hY2NvdW50IiBzdHlsZT0iZGlzcGxheTppbmxpbmUtYmxvY2s7YmFja2dyb3VuZDojMWQ0ZWQ4O2NvbG9yOiNmZmY7dGV4dC1kZWNvcmF0aW9uOm5vbmU7Ym9yZGVyLXJhZGl1czo4cHg7cGFkZGluZzoxM3B4IDIwcHg7Zm9udC13ZWlnaHQ6Ym9sZCI+T3BlbiB5b3VyIGFjY291bnQg4oaSPC9hPmAgOiAnJ30KICAke2tpbmQgPT09ICdhdHRlbXB0JyA/IGA8YSBocmVmPSIke1NUT1JFX1VSTH0vYWNjb3VudC9mb3Jnb3QtcGFzc3dvcmQiIHN0eWxlPSJkaXNwbGF5OmlubGluZS1ibG9jaztiYWNrZ3JvdW5kOiMxZDRlZDg7Y29sb3I6I2ZmZjt0ZXh0LWRlY29yYXRpb246bm9uZTtib3JkZXItcmFkaXVzOjhweDtwYWRkaW5nOjEzcHggMjBweDtmb250LXdlaWdodDpib2xkIj5SZXNldCBwYXNzd29yZCDihpI8L2E+YCA6ICcnfQogIDwvdGQ+PC90cj48dHI+PHRkIHN0eWxlPSJwYWRkaW5nOjE4cHggMjhweDtiYWNrZ3JvdW5kOiNmOGZhZmM7Ym9yZGVyLXRvcDoxcHggc29saWQgI2UyZThmMDtmb250LXNpemU6MTJweDtsaW5lLWhlaWdodDoxLjY7Y29sb3I6IzY0NzQ4YiI+T1JZVkFOVEEgQWNjb3VudCBTZWN1cml0eTxicj5Gb3IgeW91ciBzYWZldHksIG5ldmVyIHNoYXJlIHZlcmlmaWNhdGlvbiBjb2RlcyBvciBwYXNzd29yZHMuPC90ZD48L3RyPgogIDwvdGFibGU+PC90ZD48L3RyPjwvdGFibGU+PC9ib2R5PjwvaHRtbD5gOwp9CgpleHBvcnQgYXN5bmMgZnVuY3Rpb24gc2VuZEFjY291bnRFbWFpbCh0bywgc3ViamVjdCwgbWVzc2FnZSwgb3B0aW9ucyA9IHt9KSB7CiAgaWYgKCFlbWFpbENvbmZpZ3VyZWQoKSkgdGhyb3cgbmV3IEVycm9yKCdFbWFpbCBkZWxpdmVyeSBpcyBub3QgY29uZmlndXJlZC4nKTsKICBjb25zdCByZXNwb25zZSA9IGF3YWl0IGZldGNoKCdodHRwczovL2FwaS5yZXNlbmQuY29tL2VtYWlscycsIHsKICAgIG1ldGhvZDogJ1BPU1QnLAogICAgaGVhZGVyczogeyBBdXRob3JpemF0aW9uOiAnQmVhcmVyICcgKyBwcm9jZXNzLmVudi5SRVNFTkRfQVBJX0tFWSwgJ0NvbnRlbnQtVHlwZSc6ICdhcHBsaWNhdGlvbi9qc29uJyB9LAogICAgYm9keTogSlNPTi5zdHJpbmdpZnkoeyBmcm9tOiBwcm9jZXNzLmVudi5SRVNFTkRfRlJPTSwgdG86IFt0b10sIHN1YmplY3QsCiAgICAgIHRleHQ6IChvcHRpb25zLm5hbWUgPyAnSGkgJyArIG9wdGlvbnMubmFtZSArICcsXG5cbicgOiAnJykgKyBtZXNzYWdlCiAgICAgICAgKyAob3B0aW9ucy5kZXRhaWxzID8gJ1xuJyArIE9iamVjdC5lbnRyaWVzKG9wdGlvbnMuZGV0YWlscykubWFwKChbaywgdl0pID0+IGsgKyAnOiAnICsgdikuam9pbignXG4nKSA6ICcnKQogICAgICAgICsgKG9wdGlvbnMuY29kZSA/ICdcbkNvZGU6ICcgKyBvcHRpb25zLmNvZGUgOiAnJykKICAgICAgICArIChvcHRpb25zLmtpbmQgPT09ICdsb2dpbicgfHwgb3B0aW9ucy5raW5kID09PSAnYXR0ZW1wdCcgPyAnXG5JZiB0aGlzIHdhcyBub3QgeW91LCByZXNldCB5b3VyIHBhc3N3b3JkOiAnICsgU1RPUkVfVVJMICsgJy9hY2NvdW50L2ZvcmdvdC1wYXNzd29yZCcgOiAnJyksCiAgICAgIGh0bWw6IGFjY291bnRFbWFpbEh0bWwoc3ViamVjdCwgbWVzc2FnZSwgb3B0aW9ucykgfSksCiAgICBzaWduYWw6IEFib3J0U2lnbmFsLnRpbWVvdXQoMTAwMDApCiAgfSk7CiAgaWYgKCFyZXNwb25zZS5vaykgdGhyb3cgbmV3IEVycm9yKCdFbWFpbCBkZWxpdmVyeSBmYWlsZWQuJyk7Cn0KCmV4cG9ydCBhc3luYyBmdW5jdGlvbiB0cnlWZXJpZmljYXRpb25FbWFpbChlbWFpbCwgY29kZSwgbmFtZSkgewogIHRyeSB7CiAgICBhd2FpdCBzZW5kQWNjb3VudEVtYWlsKGVtYWlsLCAnUGxlYXNlIHZlcmlmeSB5b3VyIGFjY291bnQnLAogICAgICAnQmVmb3JlIHlvdSBjb250aW51ZSB0byBPUllWQU5UQSwgdmVyaWZ5IHlvdXIgZW1haWwgYWRkcmVzcyB1c2luZyB0aGUgY29kZSBiZWxvdy4nLCB7IGtpbmQ6ICd2ZXJpZnknLCBjb2RlLCBuYW1lIH0pOwogICAgcmV0dXJuICdzZW50JzsKICB9IGNhdGNoIHsgcmV0dXJuICd1bmF2YWlsYWJsZSc7IH0KfQoKZXhwb3J0IGFzeW5jIGZ1bmN0aW9uIHRyeUxvZ2luRW1haWwodXNlciwgcmVxLCBmYWlsZWQgPSBmYWxzZSkgewogIGlmICghZW1haWxDb25maWd1cmVkKCkpIHJldHVybjsKICBjb25zdCBkZXRhaWxzID0gbG9naW5EZXRhaWxzKHJlcSk7CiAgdHJ5IHsKICAgIGF3YWl0IHNlbmRBY2NvdW50RW1haWwodXNlci5lbWFpbCwgZmFpbGVkID8gJ1NpZ24taW4gYXR0ZW1wdCBkZXRlY3RlZCcgOiAnV2VsY29tZSBiYWNrIHRvIE9SWVZBTlRBJywKICAgICAgZmFpbGVkID8gJ0Egc2lnbi1pbiBhdHRlbXB0IHRvIHlvdXIgYWNjb3VudCB3YXMgdW5zdWNjZXNzZnVsLiBIZXJlIGFyZSB0aGUgZGV0YWlscy4nCiAgICAgICAgOiAnWW91IGhhdmUgc2lnbmVkIGluIHN1Y2Nlc3NmdWxseS4gRGlzY292ZXIgcHJvZHVjdHMsIHRyYWNrIG9yZGVycyBhbmQgbWFuYWdlIHlvdXIgYWNjb3VudCBmcm9tIHlvdXIgZGFzaGJvYXJkLicsCiAgICAgIHsga2luZDogZmFpbGVkID8gJ2F0dGVtcHQnIDogJ2xvZ2luJywgbmFtZTogdXNlci5mdWxsTmFtZSwgZGV0YWlsczogewogICAgICAgICdBY2NvdW50JzogdXNlci5lbWFpbCwgJ1doZW4nOiBkZXRhaWxzLnRpbWUsICdEZXZpY2UnOiBkZXRhaWxzLmRldmljZSwKICAgICAgICAnQXBwcm94aW1hdGUgbG9jYXRpb24nOiBkZXRhaWxzLmxvY2F0aW9uLCAnSVAgYWRkcmVzcyc6IGRldGFpbHMuaXAKICAgICAgfSB9KTsKICB9IGNhdGNoIHsgLyogRW1haWwgZGVsaXZlcnkgbXVzdCBub3QgcHJldmVudCBzaWduLWluLiAqLyB9Cn0K
+const STORE_URL = 'https://oryvanta-web.vercel.app';
+const LOGO_URL = STORE_URL + '/oryvanta-email-logo.png';
+
+export function emailConfigured() {
+  return Boolean(process.env.RESEND_API_KEY && process.env.RESEND_FROM);
+}
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, character => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[character]);
+}
+
+function safeHeader(value, fallback = 'Unavailable') {
+  return String(value || fallback).replace(/[\r\n]/g, '').slice(0, 150);
+}
+
+export function loginDetails(req) {
+  const agent = safeHeader(req.get('user-agent'), '');
+  const browser = /Edg\//.test(agent) ? 'Edge' : /Firefox\//.test(agent) ? 'Firefox'
+    : /Chrome\//.test(agent) ? 'Chrome' : /Safari\//.test(agent) ? 'Safari' : 'Unknown browser';
+  const os = /Android/.test(agent) ? 'Android' : /iPhone|iPad/.test(agent) ? 'iOS'
+    : /Windows/.test(agent) ? 'Windows' : /Mac OS/.test(agent) ? 'macOS'
+    : /Linux/.test(agent) ? 'Linux' : 'Unknown device';
+  const decode = value => {
+    try { return decodeURIComponent(safeHeader(value, '')); } catch { return ''; }
+  };
+  const hosted = process.env.VERCEL === '1';
+  const city = hosted ? decode(req.get('x-vercel-ip-city')) : '';
+  const country = hosted ? decode(req.get('x-vercel-ip-country')) : '';
+  const ip = hosted ? safeHeader(req.get('x-vercel-forwarded-for')?.split(',')[0]?.trim()) : 'Unavailable';
+  return {
+    time: new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' }).format(new Date()) + ' UTC',
+    device: browser + ' on ' + os,
+    location: [city, country].filter(Boolean).join(', ') || 'Unavailable',
+    ip
+  };
+}
+
+export function accountEmailHtml(subject, message, options = {}) {
+  const { name, code, details, kind = 'account' } = options;
+  const labels = { verify: 'ACCOUNT VERIFICATION', login: 'ACCOUNT SECURITY', attempt: 'SIGN-IN ALERT', welcome: 'WELCOME TO ORYVANTA', reset: 'PASSWORD SECURITY' };
+  const detailRows = details ? Object.entries(details).map(([key, value]) =>
+    `<tr><td style="padding:10px 12px;color:#64748b;font-size:13px;border-bottom:1px solid #e2e8f0">${escapeHtml(key)}</td><td style="padding:10px 12px;color:#0b1a33;font-size:14px;font-weight:bold;border-bottom:1px solid #e2e8f0">${escapeHtml(value)}</td></tr>`
+  ).join('') : '';
+  return `<!doctype html><html lang="en"><body style="margin:0;background:#edf2f8;font-family:Arial,Helvetica,sans-serif;color:#0b1a33">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#edf2f8"><tr><td align="center" style="padding:32px 12px">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:580px;background:#fff;border:1px solid #dbe4f0;border-radius:16px;overflow:hidden">
+  <tr><td style="background:#0b1a33;padding:24px 28px;border-bottom:4px solid #2563eb">
+  <table role="presentation" cellspacing="0" cellpadding="0"><tr><td style="padding-right:12px"><img src="${LOGO_URL}" width="46" height="46" alt="ORYVANTA logo" style="display:block;border:0"></td>
+  <td style="font-size:25px;font-weight:800;color:#fff;letter-spacing:-1px">ORY<span style="color:#60a5fa">VANTA</span><br><span style="font-size:10px;letter-spacing:2px;color:#bfdbfe">SHOP MORE. LIVE BETTER.</span></td></tr></table></td></tr>
+  <tr><td style="padding:30px 28px 26px">
+  <p style="margin:0 0 10px;font-size:11px;font-weight:bold;letter-spacing:2px;color:#1d4ed8">${labels[kind] || 'ACCOUNT UPDATE'}</p>
+  <h1 style="margin:0 0 18px;font-size:27px;line-height:1.2;color:#0b1a33">${escapeHtml(subject)}</h1>
+  ${name ? `<p style="margin:0 0 10px;font-size:16px;font-weight:bold">Hi ${escapeHtml(name)},</p>` : ''}
+  <p style="margin:0 0 18px;font-size:16px;line-height:1.6;color:#334155">${escapeHtml(message)}</p>
+  ${code ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="center" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:20px;font-size:32px;letter-spacing:7px;font-weight:bold;color:#1d4ed8">${escapeHtml(code)}</td></tr></table><p style="font-size:13px;color:#64748b">This code expires in 30 minutes. Keep it private.</p>` : ''}
+  ${details ? `<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px">${detailRows}</table>` : ''}
+  ${kind === 'login' || kind === 'attempt' ? '<p style="font-size:15px;line-height:1.6;color:#334155">If this was not you, change your password immediately and review your account activity.</p>' : ''}
+  ${kind === 'welcome' || kind === 'login' ? `<a href="${STORE_URL}/account" style="display:inline-block;background:#1d4ed8;color:#fff;text-decoration:none;border-radius:8px;padding:13px 20px;font-weight:bold">Open your account →</a>` : ''}
+  ${kind === 'attempt' ? `<a href="${STORE_URL}/account/forgot-password" style="display:inline-block;background:#1d4ed8;color:#fff;text-decoration:none;border-radius:8px;padding:13px 20px;font-weight:bold">Reset password →</a>` : ''}
+  </td></tr><tr><td style="padding:18px 28px;background:#f8fafc;border-top:1px solid #e2e8f0;font-size:12px;line-height:1.6;color:#64748b">ORYVANTA Account Security<br>For your safety, never share verification codes or passwords.</td></tr>
+  </table></td></tr></table></body></html>`;
+}
+
+export async function sendAccountEmail(to, subject, message, options = {}) {
+  if (!emailConfigured()) throw new Error('Email delivery is not configured.');
+  const response = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ from: process.env.RESEND_FROM, to: [to], subject,
+      text: (options.name ? 'Hi ' + options.name + ',\n\n' : '') + message
+        + (options.details ? '\n' + Object.entries(options.details).map(([k, v]) => k + ': ' + v).join('\n') : '')
+        + (options.code ? '\nCode: ' + options.code : '')
+        + (options.kind === 'login' || options.kind === 'attempt' ? '\nIf this was not you, reset your password: ' + STORE_URL + '/account/forgot-password' : ''),
+      html: accountEmailHtml(subject, message, options) }),
+    signal: AbortSignal.timeout(10000)
+  });
+  if (!response.ok) throw new Error('Email delivery failed.');
+}
+
+export async function tryVerificationEmail(email, code, name) {
+  try {
+    await sendAccountEmail(email, 'Please verify your account',
+      'Before you continue to ORYVANTA, verify your email address using the code below.', { kind: 'verify', code, name });
+    return 'sent';
+  } catch { return 'unavailable'; }
+}
+
+export async function tryLoginEmail(user, req, failed = false) {
+  if (!emailConfigured()) return;
+  const details = loginDetails(req);
+  try {
+    await sendAccountEmail(user.email, failed ? 'Sign-in attempt detected' : 'Welcome back to ORYVANTA',
+      failed ? 'A sign-in attempt to your account was unsuccessful. Here are the details.'
+        : 'You have signed in successfully. Discover products, track orders and manage your account from your dashboard.',
+      { kind: failed ? 'attempt' : 'login', name: user.fullName, details: {
+        'Account': user.email, 'When': details.time, 'Device': details.device,
+        'Approximate location': details.location, 'IP address': details.ip
+      } });
+  } catch { /* Email delivery must not prevent sign-in. */ }
+}

@@ -1,1 +1,51 @@
-aW1wb3J0IGV4cHJlc3MgZnJvbSAnZXhwcmVzcyc7CmltcG9ydCBjb3JzIGZyb20gJ2NvcnMnOwppbXBvcnQgaGVsbWV0IGZyb20gJ2hlbG1ldCc7CmltcG9ydCBhdXRoUm91dGVzIGZyb20gJy4vcm91dGVzL2F1dGhSb3V0ZXMuanMnOwppbXBvcnQgbWFya2V0cGxhY2VSb3V0ZXMgZnJvbSAnLi9yb3V0ZXMvbWFya2V0cGxhY2VSb3V0ZXMuanMnOwppbXBvcnQgcHJvZHVjdFJvdXRlcyBmcm9tICcuL3JvdXRlcy9wcm9kdWN0Um91dGVzLmpzJzsKaW1wb3J0IG9yZGVyUm91dGVzIGZyb20gJy4vcm91dGVzL29yZGVyUm91dGVzLmpzJzsKaW1wb3J0IHsgYXBpTGltaXRlciB9IGZyb20gJy4vbWlkZGxld2FyZS9yYXRlTGltaXRlcnMuanMnOwppbXBvcnQgeyBlcnJvckhhbmRsZXIsIG5vdEZvdW5kIH0gZnJvbSAnLi9taWRkbGV3YXJlL2Vycm9yTWlkZGxld2FyZS5qcyc7Cgpjb25zdCBhcHAgPSBleHByZXNzKCk7CgovLyBTZWN1cml0eSBoZWFkZXJzICYgQ09SUwphcHAudXNlKGhlbG1ldCgpKTsKYXBwLnVzZSgKICBjb3JzKHsKICAgIG9yaWdpbjogWy4uLm5ldyBTZXQoWwogICAgICBwcm9jZXNzLmVudi5DTElFTlRfVVJMIHx8ICdodHRwOi8vbG9jYWxob3N0OjUxNzMnLAogICAgICAnaHR0cHM6Ly9vcnl2YW50YS5zdG9yZScsCiAgICBdKV0sCiAgICBjcmVkZW50aWFsczogdHJ1ZSwKICB9KQopOwphcHAudXNlKGV4cHJlc3MuanNvbih7IGxpbWl0OiAnMW1iJyB9KSk7CmFwcC51c2UoJy9hcGknLCBhcGlMaW1pdGVyKTsKCi8vIFNlbmQgdmlzaXRvcnMgd2hvIG9wZW4gdGhlIEFQSSByb290IHRvIHRoZSBzdG9yZWZyb250LgphcHAuZ2V0KCcvJywgKF9yZXEsIHJlcykgPT4gewogIHJlcy5yZWRpcmVjdCgzMDIsIHByb2Nlc3MuZW52LkNMSUVOVF9VUkwgfHwgJ2h0dHA6Ly9sb2NhbGhvc3Q6NTE3MycpOwp9KTsKCi8vIEhlYWx0aCBjaGVjawphcHAuZ2V0KCcvYXBpL2hlYWx0aCcsIChfcmVxLCByZXMpID0+IHsKICByZXMuanNvbih7CiAgICBzdGF0dXM6ICdvaycsCiAgICBzZXJ2aWNlOiAnT1JZVkFOVEEgTWFya2V0cGxhY2UgQVBJJywKICAgIHRpbWVzdGFtcDogbmV3IERhdGUoKS50b0lTT1N0cmluZygpLAogIH0pOwp9KTsKCi8vIENvcmUgQVBJIHJvdXRlcwphcHAudXNlKCcvYXBpL2F1dGgnLCBhdXRoUm91dGVzKTsKYXBwLnVzZSgnL2FwaS9tYXJrZXRwbGFjZScsIG1hcmtldHBsYWNlUm91dGVzKTsKYXBwLnVzZSgnL2FwaS9wcm9kdWN0cycsIHByb2R1Y3RSb3V0ZXMpOwphcHAudXNlKCcvYXBpL29yZGVycycsIG9yZGVyUm91dGVzKTsKCi8vIEVycm9yIGhhbmRsaW5nCmFwcC51c2Uobm90Rm91bmQpOwphcHAudXNlKGVycm9ySGFuZGxlcik7CgpleHBvcnQgZGVmYXVsdCBhcHA7Cg==
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
+import authRoutes from './routes/authRoutes.js';
+import marketplaceRoutes from './routes/marketplaceRoutes.js';
+import productRoutes from './routes/productRoutes.js';
+import orderRoutes from './routes/orderRoutes.js';
+import { apiLimiter } from './middleware/rateLimiters.js';
+import { errorHandler, notFound } from './middleware/errorMiddleware.js';
+
+const app = express();
+
+// Security headers & CORS
+app.use(helmet());
+app.use(
+  cors({
+    origin: [...new Set([
+      process.env.CLIENT_URL || 'http://localhost:5173',
+      'https://oryvanta.store',
+    ])],
+    credentials: true,
+  })
+);
+app.use(express.json({ limit: '1mb' }));
+app.use('/api', apiLimiter);
+
+// Send visitors who open the API root to the storefront.
+app.get('/', (_req, res) => {
+  res.redirect(302, process.env.CLIENT_URL || 'http://localhost:5173');
+});
+
+// Health check
+app.get('/api/health', (_req, res) => {
+  res.json({
+    status: 'ok',
+    service: 'ORYVANTA Marketplace API',
+    timestamp: new Date().toISOString(),
+  });
+});
+
+// Core API routes
+app.use('/api/auth', authRoutes);
+app.use('/api/marketplace', marketplaceRoutes);
+app.use('/api/products', productRoutes);
+app.use('/api/orders', orderRoutes);
+
+// Error handling
+app.use(notFound);
+app.use(errorHandler);
+
+export default app;

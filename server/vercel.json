@@ -1,1 +1,16 @@
-ewogICJmcmFtZXdvcmsiOiBudWxsLAogICJyZWRpcmVjdHMiOiBbCiAgICB7CiAgICAgICJzb3VyY2UiOiAiLyIsCiAgICAgICJkZXN0aW5hdGlvbiI6ICJodHRwczovL29yeXZhbnRhLXdlYi52ZXJjZWwuYXBwIiwKICAgICAgInBlcm1hbmVudCI6IGZhbHNlCiAgICB9CiAgXSwKICAicmV3cml0ZXMiOiBbCiAgICB7CiAgICAgICJzb3VyY2UiOiAiL2FwaS86cGF0aCoiLAogICAgICAiZGVzdGluYXRpb24iOiAiL2FwaS9pbmRleD9yb3V0ZT06cGF0aCoiCiAgICB9CiAgXQp9Cg==
+{
+  "framework": null,
+  "redirects": [
+    {
+      "source": "/",
+      "destination": "https://oryvanta-web.vercel.app",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api/index?route=:path*"
+    }
+  ]
+}

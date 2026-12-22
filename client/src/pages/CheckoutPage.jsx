@@ -431,9 +431,8 @@ export default function CheckoutPage({
             <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3 text-[11px] text-slate-600">
               <Lock className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
               <span>
-                ORYVANTA never collects or stores raw card numbers. In production (Phase 10),
-                selecting Paystack or Flutterwave opens their official hosted verification flow and
-                confirms orders only after backend signature verification.
+                ORYVANTA never collects or stores raw card numbers. Secure payment processing
+                completes through the selected provider’s hosted checkout.
               </span>
             </div>
           </section>

@@ -1,1 +1,636 @@
-aW1wb3J0IHsgdXNlQ2F0YWxvZyB9IGZyb20gJy4uLy4uL2NvbnRleHQvQ2F0YWxvZ0NvbnRleHQnOwppbXBvcnQgUmVhY3QsIHsgdXNlU3RhdGUgfSBmcm9tICdyZWFjdCc7CmltcG9ydCB7IExpbmssIE5hdkxpbmssIHVzZU5hdmlnYXRlLCB1c2VQYXJhbXMgfSBmcm9tICdyZWFjdC1yb3V0ZXItZG9tJzsKaW1wb3J0IHsKICBBbGVydFRyaWFuZ2xlLAogIEJhZGdlQ2hlY2ssCiAgQmVsbCwKICBDaGVjaywKICBDaGVja0NpcmNsZTIsCiAgSGVhcnQsCiAgTG9nT3V0LAogIE1hcFBpbiwKICBQYWNrYWdlLAogIFBsdXMsCiAgU2hpZWxkLAogIFRyYXNoMiwKICBVc2VyLAp9IGZyb20gJ2x1Y2lkZS1yZWFjdCc7CmltcG9ydCB7IHVzZUF1dGggfSBmcm9tICcuLi8uLi9jb250ZXh0L0F1dGhDb250ZXh0JzsKaW1wb3J0IHt9IGZyb20gJy4uLy4uL2RhdGEvbW9ja01hcmtldHBsYWNlRGF0YSc7CmltcG9ydCB7IFNVUFBPUlRFRF9SRUdJT05TLCBmb3JtYXRQcmljZSB9IGZyb20gJy4uLy4uL3V0aWxzL2N1cnJlbmN5JzsKaW1wb3J0IFByb2R1Y3RDYXJkIGZyb20gJy4uLy4uL2NvbXBvbmVudHMvY29tbW9uL1Byb2R1Y3RDYXJkJzsKCmNvbnN0IE5BVl9JVEVNUyA9IFsKICB7IGlkOiAncHJvZmlsZScsIGxhYmVsOiAnUHJvZmlsZScsIGljb246IFVzZXIgfSwKICB7IGlkOiAnb3JkZXJzJywgbGFiZWw6ICdPcmRlciBIaXN0b3J5JywgaWNvbjogUGFja2FnZSB9LAogIHsgaWQ6ICdhZGRyZXNzZXMnLCBsYWJlbDogJ0RlbGl2ZXJ5IEFkZHJlc3NlcycsIGljb246IE1hcFBpbiB9LAogIHsgaWQ6ICd3aXNobGlzdCcsIGxhYmVsOiAnU2F2ZWQgV2lzaGxpc3QnLCBpY29uOiBIZWFydCB9LAogIHsgaWQ6ICdub3RpZmljYXRpb25zJywgbGFiZWw6ICdOb3RpZmljYXRpb25zJywgaWNvbjogQmVsbCB9LAogIHsgaWQ6ICdzZWN1cml0eScsIGxhYmVsOiAnU2VjdXJpdHkgU2V0dGluZ3MnLCBpY29uOiBTaGllbGQgfSwKXTsKCmV4cG9ydCBkZWZhdWx0IGZ1bmN0aW9uIEFjY291bnREYXNoYm9hcmRQYWdlKHsKICByZWdpb24sCiAgd2lzaGxpc3RJZHMsCiAgb25Ub2dnbGVXaXNobGlzdCwKICBvbkFkZFRvQ2FydCwKfSkgewogIGNvbnN0IHsgc2VjdGlvbiA9ICdwcm9maWxlJyB9ID0gdXNlUGFyYW1zKCk7CiAgY29uc3QgbmF2aWdhdGUgPSB1c2VOYXZpZ2F0ZSgpOwogIGNvbnN0IHsKICAgIHVzZXIsCiAgICBsb2dvdXQsCiAgICByZXNlbmRWZXJpZmljYXRpb25Db2RlLAogICAgdXBkYXRlUHJvZmlsZSwKICAgIGNoYW5nZVBhc3N3b3JkLAogICAgZGVsZXRlQWNjb3VudCwKICAgIGFkZEFkZHJlc3MsCiAgICBzZXREZWZhdWx0QWRkcmVzcywKICAgIGRlbGV0ZUFkZHJlc3MsCiAgICBtYXJrTm90aWZpY2F0aW9uUmVhZCwKICAgIG1hcmtBbGxOb3RpZmljYXRpb25zUmVhZCwKICB9ID0gdXNlQXV0aCgpOwoKICAvLyBQcm9maWxlIGZvcm0gc3RhdGUKICBjb25zdCBbZnVsbE5hbWUsIHNldEZ1bGxOYW1lXSA9IHVzZVN0YXRlKHVzZXI/LmZ1bGxOYW1lIHx8ICcnKTsKICBjb25zdCBbcGhvbmUsIHNldFBob25lXSA9IHVzZVN0YXRlKHVzZXI/LnBob25lIHx8ICcnKTsKICBjb25zdCBbY291bnRyeSwgc2V0Q291bnRyeV0gPSB1c2VTdGF0ZSh1c2VyPy5jb3VudHJ5IHx8ICdOaWdlcmlhJyk7CiAgY29uc3QgW3Byb2ZpbGVTYXZlZCwgc2V0UHJvZmlsZVNhdmVkXSA9IHVzZVN0YXRlKGZhbHNlKTsKCiAgLy8gQWRkcmVzcyBmb3JtIHN0YXRlCiAgY29uc3QgW3Nob3dBZGRyZXNzRm9ybSwgc2V0U2hvd0FkZHJlc3NGb3JtXSA9IHVzZVN0YXRlKGZhbHNlKTsKICBjb25zdCBbYWRkckxhYmVsLCBzZXRBZGRyTGFiZWxdID0gdXNlU3RhdGUoJycpOwogIGNvbnN0IFthZGRyUmVjaXBpZW50LCBzZXRBZGRyUmVjaXBpZW50XSA9IHVzZVN0YXRlKHVzZXI/LmZ1bGxOYW1lIHx8ICcnKTsKICBjb25zdCBbYWRkclBob25lLCBzZXRBZGRyUGhvbmVdID0gdXNlU3RhdGUodXNlcj8ucGhvbmUgfHwgJycpOwogIGNvbnN0IFthZGRyU3RyZWV0LCBzZXRBZGRyU3RyZWV0XSA9IHVzZVN0YXRlKCcnKTsKICBjb25zdCBbYWRkckNpdHksIHNldEFkZHJDaXR5XSA9IHVzZVN0YXRlKCcnKTsKICBjb25zdCBbYWRkclN0YXRlLCBzZXRBZGRyU3RhdGVdID0gdXNlU3RhdGUoJycpOwogIGNvbnN0IFthZGRyQ291bnRyeSwgc2V0QWRkckNvdW50cnldID0gdXNlU3RhdGUoJ05pZ2VyaWEnKTsKICBjb25zdCBbYWRkclBvc3RhbCwgc2V0QWRkclBvc3RhbF0gPSB1c2VTdGF0ZSgnJyk7CiAgY29uc3QgW2FkZHJEZWZhdWx0LCBzZXRBZGRyRGVmYXVsdF0gPSB1c2VTdGF0ZSh0cnVlKTsKCiAgLy8gU2VjdXJpdHkgcGFzc3dvcmQgY2hhbmdlIHN0YXRlCiAgY29uc3QgW2N1cnJlbnRQYXNzd29yZCwgc2V0Q3VycmVudFBhc3N3b3JkXSA9IHVzZVN0YXRlKCcnKTsKICBjb25zdCBbbmV3UGFzc3dvcmQsIHNldE5ld1Bhc3N3b3JkXSA9IHVzZVN0YXRlKCcnKTsKICBjb25zdCBbY29uZmlybU5ld1Bhc3N3b3JkLCBzZXRDb25maXJtTmV3UGFzc3dvcmRdID0gdXNlU3RhdGUoJycpOwogIGNvbnN0IFtzZWN1cml0eU1lc3NhZ2UsIHNldFNlY3VyaXR5TWVzc2FnZV0gPSB1c2VTdGF0ZShudWxsKTsKICBjb25zdCBbZGVsZXRlT3Blbiwgc2V0RGVsZXRlT3Blbl0gPSB1c2VTdGF0ZShmYWxzZSk7CiAgY29uc3QgW2RlbGV0ZVBhc3N3b3JkLCBzZXREZWxldGVQYXNzd29yZF0gPSB1c2VTdGF0ZSgnJyk7CiAgY29uc3QgW2RlbGV0ZUNvbmZpcm1hdGlvbiwgc2V0RGVsZXRlQ29uZmlybWF0aW9uXSA9IHVzZVN0YXRlKCcnKTsKICBjb25zdCBbZGVsZXRlRXJyb3IsIHNldERlbGV0ZUVycm9yXSA9IHVzZVN0YXRlKCcnKTsKICBjb25zdCBbZGVsZXRpbmcsIHNldERlbGV0aW5nXSA9IHVzZVN0YXRlKGZhbHNlKTsKCiAgY29uc3QgaGFuZGxlRGVsZXRlQWNjb3VudCA9IGFzeW5jIChldmVudCkgPT4gewogICAgZXZlbnQucHJldmVudERlZmF1bHQoKTsKICAgIHNldERlbGV0aW5nKHRydWUpOwogICAgc2V0RGVsZXRlRXJyb3IoJycpOwogICAgY29uc3QgcmVzdWx0ID0gYXdhaXQgZGVsZXRlQWNjb3VudChkZWxldGVQYXNzd29yZCwgZGVsZXRlQ29uZmlybWF0aW9uKTsKICAgIHNldERlbGV0aW5nKGZhbHNlKTsKICAgIGlmICghcmVzdWx0Lm9rKSB7IHNldERlbGV0ZUVycm9yKHJlc3VsdC5lcnJvcik7IHJldHVybjsgfQogICAgbmF2aWdhdGUoJy9hY2NvdW50L3JlZ2lzdGVyJywgeyByZXBsYWNlOiB0cnVlLCBzdGF0ZTogeyBhY2NvdW50RGVsZXRlZDogdHJ1ZSB9IH0pOwogIH07CgogIGlmICghdXNlcikgcmV0dXJuIG51bGw7CgogIGNvbnN0IHVucmVhZENvdW50ID0gdXNlci5ub3RpZmljYXRpb25zLmZpbHRlcigobikgPT4gIW4ucmVhZCkubGVuZ3RoOwogIGNvbnN0IHsgcHJvZHVjdHM6IEFMTF9QUk9EVUNUUyB9ID0gdXNlQ2F0YWxvZygpOwogIGNvbnN0IHdpc2hsaXN0UHJvZHVjdHMgPSBBTExfUFJPRFVDVFMuZmlsdGVyKChwKSA9PiB3aXNobGlzdElkcy5pbmNsdWRlcyhwLmlkKSk7CgogIGNvbnN0IGhhbmRsZVNhdmVQcm9maWxlID0gKGUpID0+IHsKICAgIGUucHJldmVudERlZmF1bHQoKTsKICAgIHVwZGF0ZVByb2ZpbGUoeyBmdWxsTmFtZTogZnVsbE5hbWUudHJpbSgpLCBwaG9uZTogcGhvbmUudHJpbSgpLCBjb3VudHJ5IH0pOwogICAgc2V0UHJvZmlsZVNhdmVkKHRydWUpOwogICAgc2V0VGltZW91dCgoKSA9PiBzZXRQcm9maWxlU2F2ZWQoZmFsc2UpLCAyMDAwKTsKICB9OwoKICBjb25zdCBoYW5kbGVBZGRBZGRyZXNzID0gKGUpID0+IHsKICAgIGUucHJldmVudERlZmF1bHQoKTsKICAgIGFkZEFkZHJlc3MoewogICAgICBsYWJlbDogYWRkckxhYmVsLnRyaW0oKSB8fCAnSG9tZScsCiAgICAgIHJlY2lwaWVudE5hbWU6IGFkZHJSZWNpcGllbnQudHJpbSgpLAogICAgICBwaG9uZTogYWRkclBob25lLnRyaW0oKSwKICAgICAgc3RyZWV0OiBhZGRyU3RyZWV0LnRyaW0oKSwKICAgICAgY2l0eTogYWRkckNpdHkudHJpbSgpLAogICAgICBzdGF0ZTogYWRkclN0YXRlLnRyaW0oKSwKICAgICAgY291bnRyeTogYWRkckNvdW50cnksCiAgICAgIHBvc3RhbENvZGU6IGFkZHJQb3N0YWwudHJpbSgpLAogICAgICBpc0RlZmF1bHQ6IGFkZHJEZWZhdWx0LAogICAgfSk7CiAgICBzZXRBZGRyTGFiZWwoJycpOwogICAgc2V0QWRkclN0cmVldCgnJyk7CiAgICBzZXRBZGRyQ2l0eSgnJyk7CiAgICBzZXRBZGRyU3RhdGUoJycpOwogICAgc2V0QWRkclBvc3RhbCgnJyk7CiAgICBzZXRTaG93QWRkcmVzc0Zvcm0oZmFsc2UpOwogIH07CgogIGNvbnN0IGhhbmRsZVBhc3N3b3JkQ2hhbmdlID0gYXN5bmMgKGUpID0+IHsKICAgIGUucHJldmVudERlZmF1bHQoKTsKICAgIHNldFNlY3VyaXR5TWVzc2FnZShudWxsKTsKICAgIGlmIChuZXdQYXNzd29yZC5sZW5ndGggPCA4KSB7CiAgICAgIHNldFNlY3VyaXR5TWVzc2FnZSh7IHR5cGU6ICdlcnJvcicsIHRleHQ6ICdOZXcgcGFzc3dvcmQgbXVzdCBiZSBhdCBsZWFzdCA4IGNoYXJhY3RlcnMuJyB9KTsKICAgICAgcmV0dXJuOwogICAgfQogICAgaWYgKG5ld1Bhc3N3b3JkICE9PSBjb25maXJtTmV3UGFzc3dvcmQpIHsKICAgICAgc2V0U2VjdXJpdHlNZXNzYWdlKHsgdHlwZTogJ2Vycm9yJywgdGV4dDogJ05ldyBwYXNzd29yZHMgZG8gbm90IG1hdGNoLicgfSk7CiAgICAgIHJldHVybjsKICAgIH0KICAgIGNvbnN0IHJlcyA9IGF3YWl0IGNoYW5nZVBhc3N3b3JkKGN1cnJlbnRQYXNzd29yZCwgbmV3UGFzc3dvcmQpOwogICAgaWYgKCFyZXMub2spIHsKICAgICAgc2V0U2VjdXJpdHlNZXNzYWdlKHsgdHlwZTogJ2Vycm9yJywgdGV4dDogcmVzLmVycm9yIH0pOwogICAgICByZXR1cm47CiAgICB9CiAgICBzZXRDdXJyZW50UGFzc3dvcmQoJycpOwogICAgc2V0TmV3UGFzc3dvcmQoJycpOwogICAgc2V0Q29uZmlybU5ld1Bhc3N3b3JkKCcnKTsKICAgIHNldFNlY3VyaXR5TWVzc2FnZSh7IHR5cGU6ICdzdWNjZXNzJywgdGV4dDogJ1Bhc3N3b3JkIHVwZGF0ZWQgc3VjY2Vzc2Z1bGx5LicgfSk7CiAgfTsKCiAgY29uc3QgaGFuZGxlVmVyaWZ5Tm93ID0gKCkgPT4gewogICAgcmVzZW5kVmVyaWZpY2F0aW9uQ29kZSh1c2VyLmVtYWlsKTsKICAgIG5hdmlnYXRlKCcvYWNjb3VudC92ZXJpZnktZW1haWwnKTsKICB9OwoKICBjb25zdCBoYW5kbGVTaWduT3V0ID0gKCkgPT4gewogICAgbG9nb3V0KCk7CiAgICBuYXZpZ2F0ZSgnLycsIHsgcmVwbGFjZTogdHJ1ZSB9KTsKICB9OwoKICByZXR1cm4gKAogICAgPG1haW4gY2xhc3NOYW1lPSJteC1hdXRvIG1heC13LTd4bCBweC00IHB5LTggc206cHgtNiBsZzpweC04Ij4KICAgICAgey8qIFVudmVyaWZpZWQgRW1haWwgTm90aWNlICovfQogICAgICB7IXVzZXIuaXNFbWFpbFZlcmlmaWVkICYmICgKICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibWItNiBmbGV4IGZsZXgtY29sIGl0ZW1zLXN0YXJ0IGp1c3RpZnktYmV0d2VlbiBnYXAtNCByb3VuZGVkLTJ4bCBib3JkZXIgYm9yZGVyLWFtYmVyLTIwMCBiZy1hbWJlci01MCBwLTQgc206ZmxleC1yb3cgc206aXRlbXMtY2VudGVyIj4KICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPSJmbGV4IGl0ZW1zLXN0YXJ0IGdhcC0zIj4KICAgICAgICAgICAgPEFsZXJ0VHJpYW5nbGUgY2xhc3NOYW1lPSJtdC0wLjUgaC01IHctNSBzaHJpbmstMCB0ZXh0LWFtYmVyLTYwMCIgLz4KICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9InRleHQteHMgdGV4dC1hbWJlci05MDAiPgogICAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0iZm9udC1ib2xkIj5WZXJpZnkgeW91ciBlbWFpbCBhZGRyZXNzICh7dXNlci5lbWFpbH0pPC9wPgogICAgICAgICAgICAgIDxwIGNsYXNzTmFtZT0ibXQtMC41IHRleHQtYW1iZXItODAwIj4KICAgICAgICAgICAgICAgIENvbXBsZXRlIGVtYWlsIHZlcmlmaWNhdGlvbiB0byBzZWN1cmUgcGFzc3dvcmQgcmVjb3ZlcnkgYW5kIG9yZGVyIGFsZXJ0cy4KICAgICAgICAgICAgICA8L3A+CiAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgPC9kaXY+CiAgICAgICAgICA8YnV0dG9uCiAgICAgICAgICAgIHR5cGU9ImJ1dHRvbiIKICAgICAgICAgICAgb25DbGljaz17aGFuZGxlVmVyaWZ5Tm93fQogICAgICAgICAgICBjbGFzc05hbWU9InNocmluay0wIHJvdW5kZWQteGwgYmctYW1iZXItNjAwIHB4LTQgcHktMiB0ZXh0LXhzIGZvbnQtYm9sZCB0ZXh0LXdoaXRlIGhvdmVyOmJnLWFtYmVyLTcwMCIKICAgICAgICAgID4KICAgICAgICAgICAgVmVyaWZ5IEVtYWlsIE5vdwogICAgICAgICAgPC9idXR0b24+CiAgICAgICAgPC9kaXY+CiAgICAgICl9CgogICAgICA8ZGl2IGNsYXNzTmFtZT0iZ3JpZCBncmlkLWNvbHMtMSBnYXAtNyBsZzpncmlkLWNvbHMtMTIiPgogICAgICAgIHsvKiBTaWRlYmFyICovfQogICAgICAgIDxhc2lkZSBjbGFzc05hbWU9ImxnOmNvbC1zcGFuLTMiPgogICAgICAgICAgPGRpdiBjbGFzc05hbWU9InJvdW5kZWQtMnhsIGJvcmRlciBib3JkZXItc2xhdGUtMjAwIGJnLXdoaXRlIHAtNSBzaGFkb3cteHMiPgogICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTMgYm9yZGVyLWIgYm9yZGVyLXNsYXRlLTEwMCBwYi00Ij4KICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZmxleCBoLTEyIHctMTIgc2hyaW5rLTAgaXRlbXMtY2VudGVyIGp1c3RpZnktY2VudGVyIHJvdW5kZWQtMnhsIGJnLVsjMEIxQTMzXSBmb250LWRpc3BsYXkgdGV4dC1iYXNlIGZvbnQtZXh0cmFib2xkIHRleHQtd2hpdGUiPgogICAgICAgICAgICAgICAge3VzZXIuZnVsbE5hbWUKICAgICAgICAgICAgICAgICAgLnNwbGl0KCcgJykKICAgICAgICAgICAgICAgICAgLm1hcCgobikgPT4gblswXSkKICAgICAgICAgICAgICAgICAgLmpvaW4oJycpCiAgICAgICAgICAgICAgICAgIC5zbGljZSgwLCAyKQogICAgICAgICAgICAgICAgICAudG9VcHBlckNhc2UoKX0KICAgICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0ibWluLXctMCI+CiAgICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9InRydW5jYXRlIGZvbnQtZGlzcGxheSB0ZXh0LXNtIGZvbnQtYm9sZCB0ZXh0LVsjMEIxQTMzXSI+CiAgICAgICAgICAgICAgICAgIHt1c2VyLmZ1bGxOYW1lfQogICAgICAgICAgICAgICAgPC9wPgogICAgICAgICAgICAgICAgPHAgY2xhc3NOYW1lPSJ0cnVuY2F0ZSB0ZXh0LXhzIHRleHQtc2xhdGUtNTAwIj57dXNlci5lbWFpbH08L3A+CiAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgIDwvZGl2PgoKICAgICAgICAgICAgPG5hdiBjbGFzc05hbWU9Im10LTQgc3BhY2UteS0xIj4KICAgICAgICAgICAgICB7TkFWX0lURU1TLm1hcCgoaXRlbSkgPT4gewogICAgICAgICAgICAgICAgY29uc3QgSWNvbiA9IGl0ZW0uaWNvbjsKICAgICAgICAgICAgICAgIGNvbnN0IHRhcmdldCA9IGl0ZW0uaWQgPT09ICdwcm9maWxlJyA/ICcvYWNjb3VudCcgOiBgL2FjY291bnQvJHtpdGVtLmlkfWA7CiAgICAgICAgICAgICAgICBjb25zdCBpc0FjdGl2ZSA9IHNlY3Rpb24gPT09IGl0ZW0uaWQ7CiAgICAgICAgICAgICAgICByZXR1cm4gKAogICAgICAgICAgICAgICAgICA8TmF2TGluawogICAgICAgICAgICAgICAgICAgIGtleT17aXRlbS5pZH0KICAgICAgICAgICAgICAgICAgICB0bz17dGFyZ2V0fQogICAgICAgICAgICAgICAgICAgIGVuZD17aXRlbS5pZCA9PT0gJ3Byb2ZpbGUnfQogICAgICAgICAgICAgICAgICAgIGNsYXNzTmFtZT17YGZsZXggaXRlbXMtY2VudGVyIGp1c3RpZnktYmV0d2VlbiByb3VuZGVkLXhsIHB4LTMgcHktMi41IHRleHQteHMgZm9udC1zZW1pYm9sZCB0cmFuc2l0aW9uLWNvbG9ycyAkewogICAgICAgICAgICAgICAgICAgICAgaXNBY3RpdmUKICAgICAgICAgICAgICAgICAgICAgICAgPyAnYmctWyMwQjFBMzNdIHRleHQtd2hpdGUnCiAgICAgICAgICAgICAgICAgICAgICAgIDogJ3RleHQtc2xhdGUtNzAwIGhvdmVyOmJnLXNsYXRlLTUwIGhvdmVyOnRleHQtYmx1ZS03MDAnCiAgICAgICAgICAgICAgICAgICAgfWB9CiAgICAgICAgICAgICAgICAgID4KICAgICAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9ImZsZXggaXRlbXMtY2VudGVyIGdhcC0yLjUiPgogICAgICAgICAgICAgICAgICAgICAgPEljb24gY2xhc3NOYW1lPSJoLTQgdy00IiAvPgogICAgICAgICAgICAgICAgICAgICAge2l0ZW0ubGFiZWx9CiAgICAgICAgICAgICAgICAgICAgPC9zcGFuPgogICAgICAgICAgICAgICAgICAgIHtpdGVtLmlkID09PSAnbm90aWZpY2F0aW9ucycgJiYgdW5yZWFkQ291bnQgPiAwICYmICgKICAgICAgICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT0icm91bmRlZC1mdWxsIGJnLWJsdWUtNjAwIHB4LTIgcHktMC41IHRleHQtWzEwcHhdIGZvbnQtYm9sZCB0ZXh0LXdoaXRlIj4KICAgICAgICAgICAgICAgICAgICAgICAge3VucmVhZENvdW50fQogICAgICAgICAgICAgICAgICAgICAgPC9zcGFuPgogICAgICAgICAgICAgICAgICAgICl9CiAgICAgICAgICAgICAgICAgIDwvTmF2TGluaz4KICAgICAgICAgICAgICAgICk7CiAgICAgICAgICAgICAgfSl9CiAgICAgICAgICAgIDwvbmF2PgoKICAgICAgICAgICAgPGJ1dHRvbgogICAgICAgICAgICAgIHR5cGU9ImJ1dHRvbiIKICAgICAgICAgICAgICBvbkNsaWNrPXtoYW5kbGVTaWduT3V0fQogICAgICAgICAgICAgIGNsYXNzTmFtZT0ibXQtNSBmbGV4IHctZnVsbCBpdGVtcy1jZW50ZXIganVzdGlmeS1jZW50ZXIgZ2FwLTIgcm91bmRlZC14bCBib3JkZXIgYm9yZGVyLXNsYXRlLTIwMCBweS0yLjUgdGV4dC14cyBmb250LXNlbWlib2xkIHRleHQtcm9zZS02MDAgdHJhbnNpdGlvbi1jb2xvcnMgaG92ZXI6Ymctcm9zZS01MCIKICAgICAgICAgICAgPgogICAgICAgICAgICAgIDxMb2dPdXQgY2xhc3NOYW1lPSJoLTQgdy00IiAvPgogICAgICAgICAgICAgIFNpZ24gT3V0CiAgICAgICAgICAgIDwvYnV0dG9uPgogICAgICAgICAgPC9kaXY+CiAgICAgICAgPC9hc2lkZT4KCiAgICAgICAgey8qIEFjdGl2ZSBQYW5lbCBDb250ZW50ICovfQogICAgICAgIDxzZWN0aW9uIGNsYXNzTmFtZT0ibGc6Y29sLXNwYW4tOSI+CiAgICAgICAgICB7c2VjdGlvbiA9PT0gJ3Byb2ZpbGUnICYmICgKICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9InJvdW5kZWQtMnhsIGJvcmRlciBib3JkZXItc2xhdGUtMjAwIGJnLXdoaXRlIHAtNiBzaGFkb3cteHMgc206cC04Ij4KICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZmxleCBmbGV4LXdyYXAgaXRlbXMtY2VudGVyIGp1c3RpZnktYmV0d2VlbiBnYXAtMyBib3JkZXItYiBib3JkZXItc2xhdGUtMTAwIHBiLTQiPgogICAgICAgICAgICAgICAgPGRpdj4KICAgICAgICAgICAgICAgICAgPGgxIGNsYXNzTmFtZT0iZm9udC1kaXNwbGF5IHRleHQteGwgZm9udC1leHRyYWJvbGQgdGV4dC1bIzBCMUEzM10iPgogICAgICAgICAgICAgICAgICAgIFByb2ZpbGUgTWFuYWdlbWVudAogICAgICAgICAgICAgICAgICA8L2gxPgogICAgICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9Im10LTAuNSB0ZXh0LXhzIHRleHQtc2xhdGUtNTAwIj4KICAgICAgICAgICAgICAgICAgICBNYW5hZ2UgeW91ciBwZXJzb25hbCBkZXRhaWxzIGFuZCBkZWZhdWx0IHNob3BwaW5nIHJlZ2lvbi4KICAgICAgICAgICAgICAgICAgPC9wPgogICAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgICB7dXNlci5pc0VtYWlsVmVyaWZpZWQgPyAoCiAgICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT0iaW5saW5lLWZsZXggaXRlbXMtY2VudGVyIGdhcC0xLjUgcm91bmRlZC1mdWxsIGJnLWVtZXJhbGQtNTAgcHgtMyBweS0xIHRleHQteHMgZm9udC1zZW1pYm9sZCB0ZXh0LWVtZXJhbGQtNzAwIj4KICAgICAgICAgICAgICAgICAgICA8QmFkZ2VDaGVjayBjbGFzc05hbWU9ImgtNCB3LTQiIC8+CiAgICAgICAgICAgICAgICAgICAgRW1haWwgVmVyaWZpZWQKICAgICAgICAgICAgICAgICAgPC9zcGFuPgogICAgICAgICAgICAgICAgKSA6ICgKICAgICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJyb3VuZGVkLWZ1bGwgYmctYW1iZXItNTAgcHgtMyBweS0xIHRleHQteHMgZm9udC1zZW1pYm9sZCB0ZXh0LWFtYmVyLTcwMCI+CiAgICAgICAgICAgICAgICAgICAgRW1haWwgVW52ZXJpZmllZAogICAgICAgICAgICAgICAgICA8L3NwYW4+CiAgICAgICAgICAgICAgICApfQogICAgICAgICAgICAgIDwvZGl2PgoKICAgICAgICAgICAgICA8Zm9ybSBvblN1Ym1pdD17aGFuZGxlU2F2ZVByb2ZpbGV9IGNsYXNzTmFtZT0ibXQtNiBzcGFjZS15LTQgbWF4LXcteGwiPgogICAgICAgICAgICAgICAgPGRpdj4KICAgICAgICAgICAgICAgICAgPGxhYmVsIGNsYXNzTmFtZT0ibWItMSBibG9jayB0ZXh0LXhzIGZvbnQtc2VtaWJvbGQgdGV4dC1zbGF0ZS03MDAiPgogICAgICAgICAgICAgICAgICAgIEZ1bGwgTmFtZQogICAgICAgICAgICAgICAgICA8L2xhYmVsPgogICAgICAgICAgICAgICAgICA8aW5wdXQKICAgICAgICAgICAgICAgICAgICB0eXBlPSJ0ZXh0IgogICAgICAgICAgICAgICAgICAgIHJlcXVpcmVkCiAgICAgICAgICAgICAgICAgICAgdmFsdWU9e2Z1bGxOYW1lfQogICAgICAgICAgICAgICAgICAgIG9uQ2hhbmdlPXsoZSkgPT4gc2V0RnVsbE5hbWUoZS50YXJnZXQudmFsdWUpfQogICAgICAgICAgICAgICAgICAgIGNsYXNzTmFtZT0idy1mdWxsIHJvdW5kZWQteGwgYm9yZGVyIGJvcmRlci1zbGF0ZS0zMDAgcHgtMy41IHB5LTIuNSB0ZXh0LXNtIGZvY3VzOmJvcmRlci1ibHVlLTYwMCBmb2N1czpvdXRsaW5lLW5vbmUiCiAgICAgICAgICAgICAgICAgIC8+CiAgICAgICAgICAgICAgICA8L2Rpdj4KCiAgICAgICAgICAgICAgICA8ZGl2PgogICAgICAgICAgICAgICAgICA8bGFiZWwgY2xhc3NOYW1lPSJtYi0xIGJsb2NrIHRleHQteHMgZm9udC1zZW1pYm9sZCB0ZXh0LXNsYXRlLTcwMCI+CiAgICAgICAgICAgICAgICAgICAgRW1haWwgQWRkcmVzcwogICAgICAgICAgICAgICAgICA8L2xhYmVsPgogICAgICAgICAgICAgICAgICA8aW5wdXQKICAgICAgICAgICAgICAgICAgICB0eXBlPSJlbWFpbCIKICAgICAgICAgICAgICAgICAgICBkaXNhYmxlZAogICAgICAgICAgICAgICAgICAgIHZhbHVlPXt1c2VyLmVtYWlsfQogICAgICAgICAgICAgICAgICAgIGNsYXNzTmFtZT0idy1mdWxsIHJvdW5kZWQteGwgYm9yZGVyIGJvcmRlci1zbGF0ZS0yMDAgYmctc2xhdGUtNTAgcHgtMy41IHB5LTIuNSB0ZXh0LXNtIHRleHQtc2xhdGUtNTAwIgogICAgICAgICAgICAgICAgICAvPgogICAgICAgICAgICAgICAgPC9kaXY+CgogICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImdyaWQgZ3JpZC1jb2xzLTEgZ2FwLTQgc206Z3JpZC1jb2xzLTIiPgogICAgICAgICAgICAgICAgICA8ZGl2PgogICAgICAgICAgICAgICAgICAgIDxsYWJlbCBjbGFzc05hbWU9Im1iLTEgYmxvY2sgdGV4dC14cyBmb250LXNlbWlib2xkIHRleHQtc2xhdGUtNzAwIj4KICAgICAgICAgICAgICAgICAgICAgIFBob25lIE51bWJlcgogICAgICAgICAgICAgICAgICAgIDwvbGFiZWw+CiAgICAgICAgICAgICAgICAgICAgPGlucHV0CiAgICAgICAgICAgICAgICAgICAgICB0eXBlPSJ0ZWwiCiAgICAgICAgICAgICAgICAgICAgICByZXF1aXJlZAogICAgICAgICAgICAgICAgICAgICAgdmFsdWU9e3Bob25lfQogICAgICAgICAgICAgICAgICAgICAgb25DaGFuZ2U9eyhlKSA9PiBzZXRQaG9uZShlLnRhcmdldC52YWx1ZSl9CiAgICAgICAgICAgICAgICAgICAgICBjbGFzc05hbWU9InctZnVsbCByb3VuZGVkLXhsIGJvcmRlciBib3JkZXItc2xhdGUtMzAwIHB4LTMuNSBweS0yLjUgdGV4dC1zbSBmb2N1czpib3JkZXItYmx1ZS02MDAgZm9jdXM6b3V0bGluZS1ub25lIgogICAgICAgICAgICAgICAgICAgIC8+CiAgICAgICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgICAgICA8ZGl2PgogICAgICAgICAgICAgICAgICAgIDxsYWJlbCBjbGFzc05hbWU9Im1iLTEgYmxvY2sgdGV4dC14cyBmb250LXNlbWlib2xkIHRleHQtc2xhdGUtNzAwIj4KICAgICAgICAgICAgICAgICAgICAgIFByaW1hcnkgQ291bnRyeQogICAgICAgICAgICAgICAgICAgIDwvbGFiZWw+CiAgICAgICAgICAgICAgICAgICAgPHNlbGVjdAogICAgICAgICAgICAgICAgICAgICAgdmFsdWU9e2NvdW50cnl9CiAgICAgICAgICAgICAgICAgICAgICBvbkNoYW5nZT17KGUpID0+IHNldENvdW50cnkoZS50YXJnZXQudmFsdWUpfQogICAgICAgICAgICAgICAgICAgICAgY2xhc3NOYW1lPSJ3LWZ1bGwgcm91bmRlZC14bCBib3JkZXIgYm9yZGVyLXNsYXRlLTMwMCBiZy13aGl0ZSBweC0zLjUgcHktMi41IHRleHQtc20gZm9jdXM6Ym9yZGVyLWJsdWUtNjAwIGZvY3VzOm91dGxpbmUtbm9uZSIKICAgICAgICAgICAgICAgICAgICA+CiAgICAgICAgICAgICAgICAgICAgICB7U1VQUE9SVEVEX1JFR0lPTlMubWFwKChpdGVtKSA9PiAoCiAgICAgICAgICAgICAgICAgICAgICAgIDxvcHRpb24ga2V5PXtpdGVtLmNvZGV9IHZhbHVlPXtpdGVtLmNvdW50cnl9PgogICAgICAgICAgICAgICAgICAgICAgICAgIHtpdGVtLmZsYWd9IHtpdGVtLmNvdW50cnl9CiAgICAgICAgICAgICAgICAgICAgICAgIDwvb3B0aW9uPgogICAgICAgICAgICAgICAgICAgICAgKSl9CiAgICAgICAgICAgICAgICAgICAgPC9zZWxlY3Q+CiAgICAgICAgICAgICAgICAgIDwvZGl2PgogICAgICAgICAgICAgICAgPC9kaXY+CgogICAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9ImZsZXggaXRlbXMtY2VudGVyIGdhcC0zIHB0LTIiPgogICAgICAgICAgICAgICAgICA8YnV0dG9uCiAgICAgICAgICAgICAgICAgICAgdHlwZT0ic3VibWl0IgogICAgICAgICAgICAgICAgICAgIGNsYXNzTmFtZT0icm91bmRlZC14bCBiZy1bIzBCMUEzM10gcHgtNiBweS0yLjUgdGV4dC14cyBmb250LWJvbGQgdGV4dC13aGl0ZSBob3ZlcjpiZy1bIzFENEVEOF0iCiAgICAgICAgICAgICAgICAgID4KICAgICAgICAgICAgICAgICAgICBTYXZlIENoYW5nZXMKICAgICAgICAgICAgICAgICAgPC9idXR0b24+CiAgICAgICAgICAgICAgICAgIHtwcm9maWxlU2F2ZWQgJiYgKAogICAgICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT0iaW5saW5lLWZsZXggaXRlbXMtY2VudGVyIGdhcC0xIHRleHQteHMgZm9udC1zZW1pYm9sZCB0ZXh0LWVtZXJhbGQtNzAwIj4KICAgICAgICAgICAgICAgICAgICAgIDxDaGVjayBjbGFzc05hbWU9ImgtNCB3LTQiIC8+IFNhdmVkCiAgICAgICAgICAgICAgICAgICAgPC9zcGFuPgogICAgICAgICAgICAgICAgICApfQogICAgICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICAgICAgPC9mb3JtPgogICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICl9CgogICAgICAgICAge3NlY3Rpb24gPT09ICdhZGRyZXNzZXMnICYmICgKICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9InJvdW5kZWQtMnhsIGJvcmRlciBib3JkZXItc2xhdGUtMjAwIGJnLXdoaXRlIHAtNiBzaGFkb3cteHMgc206cC04Ij4KICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZmxleCBmbGV4LXdyYXAgaXRlbXMtY2VudGVyIGp1c3RpZnktYmV0d2VlbiBnYXAtMyBib3JkZXItYiBib3JkZXItc2xhdGUtMTAwIHBiLTQiPgogICAgICAgICAgICAgICAgPGRpdj4KICAgICAgICAgICAgICAgICAgPGgxIGNsYXNzTmFtZT0iZm9udC1kaXNwbGF5IHRleHQteGwgZm9udC1leHRyYWJvbGQgdGV4dC1bIzBCMUEzM10iPgogICAgICAgICAgICAgICAgICAgIERlbGl2ZXJ5IEFkZHJlc3NlcwogICAgICAgICAgICAgICAgICA8L2gxPgogICAgICAgICAgICAgICAgICA8cCBjbGFzc05hbWU9Im10LTAuNSB0ZXh0LXhzIHRleHQtc2xhdGUtNTAwIj4KICAgICAgICAgICAgICAgICAgICBNYW5hZ2UgTmlnZXJpYW4gYW5kIGludGVybmF0aW9uYWwgc2hpcHBpbmcgZGVzdGluYXRpb25zLgogICAgICAgICAgICAgICAgICA8L3A+CiAgICAgICAgICAgICAgICA8L2Rpdj4KICAgICAgICAgICAgICAgIDxidXR0b24KICAgICAgICAgICAgICAgICAgdHlwZT0iYnV0dG9uIgogICAgICAgICAgICAgICAgICBvbkNsaWNrPXsoKS…14786 tokens truncated…NrIFlvdXIgSW5ib3gKICAgICAgICA8L2gyPgogICAgICAgIDxwIGNsYXNzTmFtZT0ibXQtMSB0ZXh0LXhzIHRleHQtc2xhdGUtNjAwIj4KICAgICAgICAgIHtwZW5kaW5nVmVyaWZpY2F0aW9uPy5kZWxpdmVyeSA9PT0gJ3VuYXZhaWxhYmxlJyA/ICdFbWFpbCBkZWxpdmVyeSBpcyBub3QgY29uZmlndXJlZCB5ZXQuIE9uY2UgY29uZmlndXJlZCwgcmVxdWVzdCBhIG5ldyBjb2RlIGZvciAnIDogJ0VudGVyIHRoZSA2LWRpZ2l0IHZlcmlmaWNhdGlvbiBjb2RlIHNlbnQgdG8gJ30KICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT0iZm9udC1zZW1pYm9sZCB0ZXh0LVsjMEIxQTMzXSI+e3RhcmdldEVtYWlsIHx8ICd5b3VyIGVtYWlsJ308L3NwYW4+LgogICAgICAgIDwvcD4KICAgICAgPC9kaXY+CgogICAgICB7LyogRGV2ZWxvcG1lbnQgbW9kZSB2ZXJpZmljYXRpb24gY29kZSBwcmV2aWV3ICovfQogICAgICB7cGVuZGluZ1ZlcmlmaWNhdGlvbj8uY29kZSAmJiAhdmVyaWZpZWQgJiYgKAogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJtYi01IHJvdW5kZWQteGwgYm9yZGVyIGJvcmRlci1ibHVlLTIwMCBiZy1ibHVlLTUwLzcwIHAtMy41IHRleHQteHMgdGV4dC1zbGF0ZS03MDAiPgogICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJmb250LWJvbGQgdGV4dC1bIzBCMUEzM10iPkRldmVsb3BtZW50IFByZXZpZXcgQ29kZTo8L3NwYW4+eycgJ30KICAgICAgICAgIDxjb2RlIGNsYXNzTmFtZT0icm91bmRlZCBiZy13aGl0ZSBweC0yIHB5LTAuNSBmb250LW1vbm8gZm9udC1ib2xkIHRleHQtYmx1ZS03MDAiPgogICAgICAgICAgICB7cGVuZGluZ1ZlcmlmaWNhdGlvbi5jb2RlfQogICAgICAgICAgPC9jb2RlPgogICAgICAgICAgPHAgY2xhc3NOYW1lPSJtdC0xIHRleHQtWzExcHhdIHRleHQtc2xhdGUtNTAwIj4KICAgICAgICAgICAgSW4gcHJvZHVjdGlvbiAoUGhhc2UgNispLCB0aGlzIGNvZGUgaXMgZW1haWxlZCBzZWN1cmVseSB2aWEgdHJhbnNhY3Rpb25hbCBTTVRQLgogICAgICAgICAgPC9wPgogICAgICAgIDwvZGl2PgogICAgICApfQoKICAgICAge3ZlcmlmaWVkID8gKAogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJmbGV4IGl0ZW1zLWNlbnRlciBnYXAtMyByb3VuZGVkLTJ4bCBib3JkZXIgYm9yZGVyLWVtZXJhbGQtMjAwIGJnLWVtZXJhbGQtNTAgcC00IHRleHQtc20gZm9udC1zZW1pYm9sZCB0ZXh0LWVtZXJhbGQtODAwIj4KICAgICAgICAgIDxDaGVja0NpcmNsZTIgY2xhc3NOYW1lPSJoLTUgdy01IHNocmluay0wIHRleHQtZW1lcmFsZC02MDAiIC8+CiAgICAgICAgICA8c3Bhbj5FbWFpbCB2ZXJpZmllZCEgUmVkaXJlY3RpbmcgdG8geW91ciBhY2NvdW50IGRhc2hib2FyZC4uLjwvc3Bhbj4KICAgICAgICA8L2Rpdj4KICAgICAgKSA6ICgKICAgICAgICA8Zm9ybSBvblN1Ym1pdD17aGFuZGxlU3VibWl0fSBjbGFzc05hbWU9InNwYWNlLXktNCI+CiAgICAgICAgICB7ZXJyb3IgJiYgKAogICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT0iZmxleCBpdGVtcy1jZW50ZXIgZ2FwLTIgcm91bmRlZC14bCBib3JkZXIgYm9yZGVyLXJvc2UtMjAwIGJnLXJvc2UtNTAgcHgtMy41IHB5LTIuNSB0ZXh0LXhzIGZvbnQtbWVkaXVtIHRleHQtcm9zZS03MDAiPgogICAgICAgICAgICAgIDxBbGVydENpcmNsZSBjbGFzc05hbWU9ImgtNCB3LTQgc2hyaW5rLTAiIC8+CiAgICAgICAgICAgICAgPHNwYW4+e2Vycm9yfTwvc3Bhbj4KICAgICAgICAgICAgPC9kaXY+CiAgICAgICAgICApfQoKICAgICAgICAgIDxkaXY+CiAgICAgICAgICAgIDxsYWJlbCBjbGFzc05hbWU9Im1iLTEuNSBibG9jayB0ZXh0LXhzIGZvbnQtc2VtaWJvbGQgdGV4dC1zbGF0ZS03MDAiPgogICAgICAgICAgICAgIDYtRGlnaXQgVmVyaWZpY2F0aW9uIENvZGUKICAgICAgICAgICAgPC9sYWJlbD4KICAgICAgICAgICAgPGlucHV0CiAgICAgICAgICAgICAgdHlwZT0idGV4dCIKICAgICAgICAgICAgICBtYXhMZW5ndGg9ezZ9CiAgICAgICAgICAgICAgcmVxdWlyZWQKICAgICAgICAgICAgICB2YWx1ZT17Y29kZUlucHV0fQogICAgICAgICAgICAgIG9uQ2hhbmdlPXsoZSkgPT4gc2V0Q29kZUlucHV0KGUudGFyZ2V0LnZhbHVlLnJlcGxhY2UoL1xEL2csICcnKSl9CiAgICAgICAgICAgICAgcGxhY2Vob2xkZXI9IkVudGVyIDYtZGlnaXQgY29kZSIKICAgICAgICAgICAgICBjbGFzc05hbWU9InctZnVsbCByb3VuZGVkLXhsIGJvcmRlciBib3JkZXItc2xhdGUtMzAwIHB4LTQgcHktMyB0ZXh0LWNlbnRlciBmb250LW1vbm8gdGV4dC1sZyBmb250LWJvbGQgdHJhY2tpbmctWzAuNGVtXSB0ZXh0LVsjMEIxQTMzXSBmb2N1czpib3JkZXItYmx1ZS02MDAgZm9jdXM6b3V0bGluZS1ub25lIgogICAgICAgICAgICAvPgogICAgICAgICAgPC9kaXY+CgogICAgICAgICAgPGJ1dHRvbgogICAgICAgICAgICB0eXBlPSJzdWJtaXQiCiAgICAgICAgICAgIGNsYXNzTmFtZT0idy1mdWxsIHJvdW5kZWQteGwgYmctWyMwQjFBMzNdIHB5LTMgdGV4dC1zbSBmb250LWJvbGQgdGV4dC13aGl0ZSB0cmFuc2l0aW9uLWNvbG9ycyBob3ZlcjpiZy1bIzFENEVEOF0iCiAgICAgICAgICA+CiAgICAgICAgICAgIFZlcmlmeSBFbWFpbCBBZGRyZXNzCiAgICAgICAgICA8L2J1dHRvbj4KCiAgICAgICAgICA8YnV0dG9uCiAgICAgICAgICAgIHR5cGU9ImJ1dHRvbiIKICAgICAgICAgICAgZGlzYWJsZWQ9e2Nvb2xkb3duID4gMCB8fCAhdGFyZ2V0RW1haWx9CiAgICAgICAgICAgIG9uQ2xpY2s9e2hhbmRsZVJlc2VuZH0KICAgICAgICAgICAgY2xhc3NOYW1lPSJmbGV4IHctZnVsbCBpdGVtcy1jZW50ZXIganVzdGlmeS1jZW50ZXIgZ2FwLTIgcm91bmRlZC14bCBib3JkZXIgYm9yZGVyLXNsYXRlLTIwMCBweS0yLjUgdGV4dC14cyBmb250LXNlbWlib2xkIHRleHQtc2xhdGUtNzAwIGhvdmVyOmJnLXNsYXRlLTUwIGRpc2FibGVkOm9wYWNpdHktNTAiCiAgICAgICAgICA+CiAgICAgICAgICAgIDxSZWZyZXNoQ3cgY2xhc3NOYW1lPSJoLTMuNSB3LTMuNSIgLz4KICAgICAgICAgICAge2Nvb2xkb3duID4gMCA/IGBSZXNlbmQgY29kZSBpbiAke2Nvb2xkb3dufXNgIDogJ1Jlc2VuZCB2ZXJpZmljYXRpb24gY29kZSd9CiAgICAgICAgICA8L2J1dHRvbj4KICAgICAgICA8L2Zvcm0+CiAgICAgICl9CiAgICA8L0F1dGhMYXlvdXQ+CiAgKTsKfQo=
+import { useCatalog } from '../../context/CatalogContext';
+import React, { useState } from 'react';
+import { Link, NavLink, useNavigate, useParams } from 'react-router-dom';
+import {
+  AlertTriangle,
+  BadgeCheck,
+  Bell,
+  Check,
+  CheckCircle2,
+  Heart,
+  LogOut,
+  MapPin,
+  Package,
+  Plus,
+  Shield,
+  Trash2,
+  User,
+} from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
+import {} from '../../data/mockMarketplaceData';
+import { SUPPORTED_REGIONS, formatPrice } from '../../utils/currency';
+import ProductCard from '../../components/common/ProductCard';
+
+const NAV_ITEMS = [
+  { id: 'profile', label: 'Profile', icon: User },
+  { id: 'orders', label: 'Order History', icon: Package },
+  { id: 'addresses', label: 'Delivery Addresses', icon: MapPin },
+  { id: 'wishlist', label: 'Saved Wishlist', icon: Heart },
+  { id: 'notifications', label: 'Notifications', icon: Bell },
+  { id: 'security', label: 'Security Settings', icon: Shield },
+];
+
+export default function AccountDashboardPage({
+  region,
+  wishlistIds,
+  onToggleWishlist,
+  onAddToCart,
+}) {
+  const { section = 'profile' } = useParams();
+  const navigate = useNavigate();
+  const {
+    user,
+    logout,
+    resendVerificationCode,
+    updateProfile,
+    changePassword,
+    deleteAccount,
+    addAddress,
+    setDefaultAddress,
+    deleteAddress,
+    markNotificationRead,
+    markAllNotificationsRead,
+  } = useAuth();
+
+  // Profile form state
+  const [fullName, setFullName] = useState(user?.fullName || '');
+  const [phone, setPhone] = useState(user?.phone || '');
+  const [country, setCountry] = useState(user?.country || 'Nigeria');
+  const [profileSaved, setProfileSaved] = useState(false);
+
+  // Address form state
+  const [showAddressForm, setShowAddressForm] = useState(false);
+  const [addrLabel, setAddrLabel] = useState('');
+  const [addrRecipient, setAddrRecipient] = useState(user?.fullName || '');
+  const [addrPhone, setAddrPhone] = useState(user?.phone || '');
+  const [addrStreet, setAddrStreet] = useState('');
+  const [addrCity, setAddrCity] = useState('');
+  const [addrState, setAddrState] = useState('');
+  const [addrCountry, setAddrCountry] = useState('Nigeria');
+  const [addrPostal, setAddrPostal] = useState('');
+  const [addrDefault, setAddrDefault] = useState(true);
+
+  // Security password change state
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmNewPassword, setConfirmNewPassword] = useState('');
+  const [securityMessage, setSecurityMessage] = useState(null);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deletePassword, setDeletePassword] = useState('');
+  const [deleteConfirmation, setDeleteConfirmation] = useState('');
+  const [deleteError, setDeleteError] = useState('');
+  const [deleting, setDeleting] = useState(false);
+
+  const handleDeleteAccount = async (event) => {
+    event.preventDefault();
+    setDeleting(true);
+    setDeleteError('');
+    const result = await deleteAccount(deletePassword, deleteConfirmation);
+    setDeleting(false);
+    if (!result.ok) { setDeleteError(result.error); return; }
+    navigate('/account/register', { replace: true, state: { accountDeleted: true } });
+  };
+
+  if (!user) return null;
+
+  const unreadCount = user.notifications.filter((n) => !n.read).length;
+  const { products: ALL_PRODUCTS } = useCatalog();
+  const wishlistProducts = ALL_PRODUCTS.filter((p) => wishlistIds.includes(p.id));
+
+  const handleSaveProfile = (e) => {
+    e.preventDefault();
+    updateProfile({ fullName: fullName.trim(), phone: phone.trim(), country });
+    setProfileSaved(true);
+    setTimeout(() => setProfileSaved(false), 2000);
+  };
+
+  const handleAddAddress = (e) => {
+    e.preventDefault();
+    addAddress({
+      label: addrLabel.trim() || 'Home',
+      recipientName: addrRecipient.trim(),
+      phone: addrPhone.trim(),
+      street: addrStreet.trim(),
+      city: addrCity.trim(),
+      state: addrState.trim(),
+      country: addrCountry,
+      postalCode: addrPostal.trim(),
+      isDefault: addrDefault,
+    });
+    setAddrLabel('');
+    setAddrStreet('');
+    setAddrCity('');
+    setAddrState('');
+    setAddrPostal('');
+    setShowAddressForm(false);
+  };
+
+  const handlePasswordChange = async (e) => {
+    e.preventDefault();
+    setSecurityMessage(null);
+    if (newPassword.length < 8) {
+      setSecurityMessage({ type: 'error', text: 'New password must be at least 8 characters.' });
+      return;
+    }
+    if (newPassword !== confirmNewPassword) {
+      setSecurityMessage({ type: 'error', text: 'New passwords do not match.' });
+      return;
+    }
+    const res = await changePassword(currentPassword, newPassword);
+    if (!res.ok) {
+      setSecurityMessage({ type: 'error', text: res.error });
+      return;
+    }
+    setCurrentPassword('');
+    setNewPassword('');
+    setConfirmNewPassword('');
+    setSecurityMessage({ type: 'success', text: 'Password updated successfully.' });
+  };
+
+  const handleVerifyNow = () => {
+    resendVerificationCode(user.email);
+    navigate('/account/verify-email');
+  };
+
+  const handleSignOut = () => {
+    logout();
+    navigate('/', { replace: true });
+  };
+
+  return (
+    <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      {/* Unverified Email Notice */}
+      {!user.isEmailVerified && (
+        <div className="mb-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-amber-200 bg-amber-50 p-4 sm:flex-row sm:items-center">
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-600" />
+            <div className="text-xs text-amber-900">
+              <p className="font-bold">Verify your email address ({user.email})</p>
+              <p className="mt-0.5 text-amber-800">
+                Complete email verification to secure password recovery and order alerts.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={handleVerifyNow}
+            className="shrink-0 rounded-xl bg-amber-600 px-4 py-2 text-xs font-bold text-white hover:bg-amber-700"
+          >
+            Verify Email Now
+          </button>
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 gap-7 lg:grid-cols-12">
+        {/* Sidebar */}
+        <aside className="lg:col-span-3">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
+            <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#0B1A33] font-display text-base font-extrabold text-white">
+                {user.fullName
+                  .split(' ')
+                  .map((n) => n[0])
+                  .join('')
+                  .slice(0, 2)
+                  .toUpperCase()}
+              </div>
+              <div className="min-w-0">
+                <p className="truncate font-display text-sm font-bold text-[#0B1A33]">
+                  {user.fullName}
+                </p>
+                <p className="truncate text-xs text-slate-500">{user.email}</p>
+              </div>
+            </div>
+
+            <nav className="mt-4 space-y-1">
+              {NAV_ITEMS.map((item) => {
+                const Icon = item.icon;
+                const target = item.id === 'profile' ? '/account' : `/account/${item.id}`;
+                const isActive = section === item.id;
+                return (
+                  <NavLink
+                    key={item.id}
+                    to={target}
+                    end={item.id === 'profile'}
+                    className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-xs font-semibold transition-colors ${
+                      isActive
+                        ? 'bg-[#0B1A33] text-white'
+                        : 'text-slate-700 hover:bg-slate-50 hover:text-blue-700'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <Icon className="h-4 w-4" />
+                      {item.label}
+                    </span>
+                    {item.id === 'notifications' && unreadCount > 0 && (
+                      <span className="rounded-full bg-blue-600 px-2 py-0.5 text-[10px] font-bold text-white">
+                        {unreadCount}
+                      </span>
+                    )}
+                  </NavLink>
+                );
+              })}
+            </nav>
+
+            <button
+              type="button"
+              onClick={handleSignOut}
+              className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 py-2.5 text-xs font-semibold text-rose-600 transition-colors hover:bg-rose-50"
+            >
+              <LogOut className="h-4 w-4" />
+              Sign Out
+            </button>
+          </div>
+        </aside>
+
+        {/* Active Panel Content */}
+        <section className="lg:col-span-9">
+          {section === 'profile' && (
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                <div>
+                  <h1 className="font-display text-xl font-extrabold text-[#0B1A33]">
+                    Profile Management
+                  </h1>
+                  <p className="mt-0.5 text-xs text-slate-500">
+                    Manage your personal details and default shopping region.
+                  </p>
+                </div>
+                {user.isEmailVerified ? (
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+                    <BadgeCheck className="h-4 w-4" />
+                    Email Verified
+                  </span>
+                ) : (
+                  <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-700">
+                    Email Unverified
+                  </span>
+                )}
+              </div>
+
+              <form onSubmit={handleSaveProfile} className="mt-6 space-y-4 max-w-xl">
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-slate-700">
+                    Full Name
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={fullName}
+                    onChange={(e) => setFullName(e.target.value)}
+                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-slate-700">
+                    Email Address
+                  </label>
+                  <input
+                    type="email"
+                    disabled
+                    value={user.email}
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-500"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-slate-700">
+                      Phone Number
+                    </label>
+                    <input
+                      type="tel"
+                      required
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-slate-700">
+                      Primary Country
+                    </label>
+                    <select
+                      value={country}
+                      onChange={(e) => setCountry(e.target.value)}
+                      className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+                    >
+                      {SUPPORTED_REGIONS.map((item) => (
+                        <option key={item.code} value={item.country}>
+                          {item.flag} {item.country}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 pt-2">
+                  <button
+                    type="submit"
+                    className="rounded-xl bg-[#0B1A33] px-6 py-2.5 text-xs font-bold text-white hover:bg-[#1D4ED8]"
+                  >
+                    Save Changes
+                  </button>
+                  {profileSaved && (
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700">
+                      <Check className="h-4 w-4" /> Saved
+                    </span>
+                  )}
+                </div>
+              </form>
+            </div>
+          )}
+
+          {section === 'addresses' && (
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                <div>
+                  <h1 className="font-display text-xl font-extrabold text-[#0B1A33]">
+                    Delivery Addresses
+                  </h1>
+                  <p className="mt-0.5 text-xs text-slate-500">
+                    Manage Nigerian and international shipping destinations.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowAddressForm((prev) => !prev)}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#1D4ED8] px-4 py-2 text-xs font-bold text-white hover:bg-[#0B1A33]"
+                >
+                  <Plus className="h-4 w-4" />
+                  {showAddressForm ? 'Cancel' : 'Add New Address'}
+                </button>
+              </div>
+
+              {showAddressForm && (
+                <form
+                  onSubmit={handleAddAddress}
+                  className="mt-5 space-y-3 rounded-2xl border border-blue-200 bg-blue-50/40 p-5"
+                >
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <input
+                      type="text"
+                      placeholder="Label (e.g. Home, Office)"
+                      value={addrLabel}
+                      onChange={(e) => setAddrLabel(e.target.value)}
+                      className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs focus:border-blue-600 focus:outline-none"
+                    />
+                    <input
+                      type="text"
+                      required
+                      placeholder="Recipient Full Name"
+                      value={addrRecipient}
+                      onChange={(e) => setAddrRecipient(e.target.value)}
+                      className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs focus:border-blue-600 focus:outline-none"
+                    />
+                    <input
+                      type="tel"
+                      required
+                      placeholder="Phone Number"
+                      value={addrPhone}
+                      onChange={(e) => setAddrPhone(e.target.value)}
+                      className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs focus:border-blue-600 focus:outline-none"
+                    />
+                  </div>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Street Address & Landmark"
+                    value={addrStreet}
+                    onChange={(e) => setAddrStreet(e.target.value)}
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs focus:border-blue-600 focus:outline-none"
+                  />
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    <input
+                      type="text"
+                      required
+                      placeholder="City"
+                      value={addrCity}
+                      onChange={(e) => setAddrCity(e.target.value)}
+                      className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs focus:border-blue-600 focus:outline-none"
+                    />
+                    <input
+                      type="text"
+                      required
+                      placeholder="State / Region"
+                      value={addrState}
+                      onChange={(e) => setAddrState(e.target.value)}
+                      className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs focus:border-blue-600 focus:outline-none"
+                    />
+                    <select
+                      value={addrCountry}
+                      onChange={(e) => setAddrCountry(e.target.value)}
+                      className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs focus:border-blue-600 focus:outline-none"
+                    >
+                      {SUPPORTED_REGIONS.map((r) => (
+                        <option key={r.code} value={r.country}>
+                          {r.country}
+                        </option>
+                      ))}
+                    </select>
+                    <input
+                      type="text"
+                      placeholder="Postal Code"
+                      value={addrPostal}
+                      onChange={(e) => setAddrPostal(e.target.value)}
+                      className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs focus:border-blue-600 focus:outline-none"
+                    />
+                  </div>
+                  <label className="flex items-center gap-2 text-xs text-slate-700">
+                    <input
+                      type="checkbox"
+                      checked={addrDefault}
+                      onChange={(e) => setAddrDefault(e.target.checked)}
+                      className="h-4 w-4 rounded accent-blue-600"
+                    />
+                    Set as default delivery address
+                  </label>
+                  <button
+                    type="submit"
+                    className="rounded-xl bg-[#0B1A33] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#1D4ED8]"
+                  >
+                    Save Delivery Address
+                  </button>
+                </form>
+              )}
+
+              <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+                {user.addresses.length > 0 ? (
+                  user.addresses.map((addr) => {
+                    const addrId = addr._id || addr.id;
+                    return (
+                    <div
+                      key={addrId}
+                      className={`flex flex-col justify-between rounded-2xl border p-4 ${
+                        addr.isDefault ? 'border-blue-300 bg-blue-50/30' : 'border-slate-200'
+                      }`}
+                    >
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-display text-sm font-bold text-[#0B1A33]">
+                            {addr.label}
+                          </span>
+                          {addr.isDefault && (
+                            <span className="rounded-full bg-blue-100 px-2.5 py-0.5 text-[10px] font-bold text-blue-700">
+                              Default
+                            </span>
+                          )}
+                        </div>
+                        <p className="mt-2 text-xs font-semibold text-slate-800">
+                          {addr.recipientName}
+                        </p>
+                        <p className="mt-0.5 text-xs text-slate-600">{addr.street}</p>
+                        <p className="text-xs text-slate-600">
+                          {addr.city}, {addr.state}, {addr.country}{' '}
+                          {addr.postalCode ? `(${addr.postalCode})` : ''}
+                        </p>
+                        <p className="mt-1 text-xs text-slate-500">{addr.phone}</p>
+                      </div>
+
+                      <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
+                        {!addr.isDefault ? (
+                          <button
+                            type="button"
+                            onClick={() => setDefaultAddress(addrId)}
+                            className="font-semibold text-blue-700 hover:underline"
+                          >
+                            Set as default
+                          </button>
+                        ) : (
+                          <span className="text-slate-400">Primary checkout address</span>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => deleteAddress(addrId)}
+                          className="inline-flex items-center gap-1 text-rose-600 hover:underline"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" />
+                          Remove
+                        </button>
+                      </div>
+                    </div>
+                  );})
+                ) : (
+                  <p className="text-sm text-slate-500">No delivery addresses saved yet.</p>
+                )}
+              </div>
+            </div>
+          )}
+
+          {section === 'orders' && (
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+              <h1 className="border-b border-slate-100 pb-4 font-display text-xl font-extrabold text-[#0B1A33]">
+                Order History
+              </h1>
+              <div className="mt-5 space-y-4">
+                {user.orders.length > 0 ? (
+                  user.orders.map((order) => (
+                    <div
+                      key={order.id}
+                      className="rounded-2xl border border-slate-200 p-5 transition-colors hover:border-blue-200"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 text-xs">
+                        <div className="flex flex-wrap items-center gap-3">
+                          <span className="font-mono font-bold text-[#0B1A33]">{order.id}</span>
+                          <span className="text-slate-500">Placed {order.date}</span>
+                          <span className="rounded-md bg-slate-100 px-2 py-0.5 text-slate-600">
+                            {order.paymentMethod}
+                          </span>
+                        </div>
+                        <span
+                          className={`rounded-full px-3 py-1 font-bold ${
+                            order.status === 'Delivered'
+                              ? 'bg-emerald-50 text-emerald-700'
+                              : 'bg-blue-50 text-blue-700'
+                          }`}
+                        >
+                          {order.status}
+                        </span>
+                      </div>
+
+                      <div className="mt-3 space-y-2">
+                        {order.items.map((item) => (
+                          <div
+                            key={item.id}
+                            className="flex items-center justify-between gap-4 text-xs"
+                          >
+                            <div>
+                              <Link
+                                to={`/product/${item.id}`}
+                                className="font-semibold text-slate-900 hover:text-blue-700"
+                              >
+                                {item.name}
+                              </Link>
+                              <p className="text-slate-500">
+                                Seller: {item.seller} • Qty: {item.quantity}
+                              </p>
+                            </div>
+                            <span className="font-semibold text-[#0B1A33]">
+                              {formatPrice(item.priceNGN * item.quantity, region)}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
+                        <span className="font-bold text-[#0B1A33]">
+                          Total: {formatPrice(order.totalNGN, region)}
+                        </span>
+                        <Link
+                          to="/orders/track"
+                          className="font-semibold text-blue-700 hover:underline"
+                        >
+                          Track Shipment &rarr;
+                        </Link>
+                      </div>
+                    </div>
+                  ))
+                ) : (
+                  <div className="py-8 text-center">
+                    <p className="text-sm text-slate-600">You haven&apos;t placed any orders yet.</p>
+                    <Link
+                      to="/categories"
+                      className="mt-3 inline-block rounded-xl bg-[#0B1A33] px-5 …10534 tokens truncated…ddleware/errorMiddleware.js';
+
+const app = express();
+
+// Security headers & CORS
+app.use(helmet());
+app.use(
+  cors({
+    origin: [...new Set([
+      process.env.CLIENT_URL || 'http://localhost:5173',
+      'https://oryvanta.store',
+    ])],
+    credentials: true,
+  })
+);
+app.use(express.json({ limit: '1mb' }));
+app.use('/api', apiLimiter);
+
+// Send visitors who open the API root to the storefront.
+app.get('/', (_req, res) => {
+  res.redirect(302, process.env.CLIENT_URL || 'http://localhost:5173');
+});
+
+// Health check
+app.get('/api/health', (_req, res) => {
+  res.json({
+    status: 'ok',
+    service: 'ORYVANTA Marketplace API',
+    timestamp: new Date().toISOString(),
+  });
+});
+
+// Core API routes
+app.use('/api/auth', authRoutes);
+app.use('/api/marketplace', marketplaceRoutes);
+app.use('/api/products', productRoutes);
+app.use('/api/orders', orderRoutes);
+
+// Error handling
+app.use(notFound);
+app.use(errorHandler);
+
+export default app;
