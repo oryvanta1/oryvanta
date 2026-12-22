@@ -591,46 +591,201 @@ export default function AccountDashboardPage({
                     <p className="text-sm text-slate-600">You haven&apos;t placed any orders yet.</p>
                     <Link
                       to="/categories"
-                      className="mt-3 inline-block rounded-xl bg-[#0B1A33] px-5 …10534 tokens truncated…ddleware/errorMiddleware.js';
+                      className="mt-3 inline-block rounded-xl bg-[#0B1A33] px-5 py-2.5 text-xs font-semibold text-white"
+                    >
+                      Start Shopping
+                    </Link>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
 
-const app = express();
+          {section === 'wishlist' && (
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+              <div className="border-b border-slate-100 pb-4">
+                <h1 className="font-display text-xl font-extrabold text-[#0B1A33]">
+                  Saved Wishlist ({wishlistProducts.length})
+                </h1>
+              </div>
+              {wishlistProducts.length > 0 ? (
+                <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {wishlistProducts.map((product) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      region={region}
+                      isWishlisted
+                      onToggleWishlist={onToggleWishlist}
+                      onAddToCart={onAddToCart}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <p className="mt-6 text-sm text-slate-500">
+                  Your wishlist is empty. Tap the heart icon on any product to save it here.
+                </p>
+              )}
+            </div>
+          )}
 
-// Security headers & CORS
-app.use(helmet());
-app.use(
-  cors({
-    origin: [...new Set([
-      process.env.CLIENT_URL || 'http://localhost:5173',
-      'https://oryvanta.store',
-    ])],
-    credentials: true,
-  })
-);
-app.use(express.json({ limit: '1mb' }));
-app.use('/api', apiLimiter);
+          {section === 'notifications' && (
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                <h1 className="font-display text-xl font-extrabold text-[#0B1A33]">
+                  Notifications
+                </h1>
+                {unreadCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={markAllNotificationsRead}
+                    className="text-xs font-semibold text-blue-700 hover:underline"
+                  >
+                    Mark all as read
+                  </button>
+                )}
+              </div>
+              <div className="mt-5 space-y-3">
+                {user.notifications.map((notif) => (
+                  <div
+                    key={notif.id}
+                    className={`flex items-start justify-between gap-4 rounded-2xl border p-4 ${
+                      notif.read ? 'border-slate-200 bg-white' : 'border-blue-200 bg-blue-50/40'
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center gap-2">
+                        {!notif.read && <span className="h-2 w-2 rounded-full bg-blue-600" />}
+                        <h3 className="text-sm font-bold text-[#0B1A33]">{notif.title}</h3>
+                      </div>
+                      <p className="mt-1 text-xs text-slate-600">{notif.message}</p>
+                      <span className="mt-1.5 block text-[11px] text-slate-400">{notif.time}</span>
+                    </div>
+                    {!notif.read && (
+                      <button
+                        type="button"
+                        onClick={() => markNotificationRead(notif.id)}
+                        className="shrink-0 text-xs font-semibold text-blue-700 hover:underline"
+                      >
+                        Mark read
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
-// Send visitors who open the API root to the storefront.
-app.get('/', (_req, res) => {
-  res.redirect(302, process.env.CLIENT_URL || 'http://localhost:5173');
-});
+          {section === 'security' && (
+            <div className="space-y-6">
+              <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+                <h1 className="border-b border-slate-100 pb-4 font-display text-xl font-extrabold text-[#0B1A33]">
+                  Account Security Settings
+                </h1>
 
-// Health check
-app.get('/api/health', (_req, res) => {
-  res.json({
-    status: 'ok',
-    service: 'ORYVANTA Marketplace API',
-    timestamp: new Date().toISOString(),
-  });
-});
+                <form onSubmit={handlePasswordChange} className="mt-6 max-w-md space-y-4">
+                  <h2 className="text-sm font-bold text-[#0B1A33]">Change Password</h2>
+                  {securityMessage && (
+                    <div
+                      className={`flex items-center gap-2 rounded-xl border px-3.5 py-2.5 text-xs font-medium ${
+                        securityMessage.type === 'success'
+                          ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+                          : 'border-rose-200 bg-rose-50 text-rose-700'
+                      }`}
+                    >
+                      <CheckCircle2 className="h-4 w-4 shrink-0" />
+                      <span>{securityMessage.text}</span>
+                    </div>
+                  )}
+                  <input
+                    type="password"
+                    required
+                    value={currentPassword}
+                    onChange={(e) => setCurrentPassword(e.target.value)}
+                    placeholder="Current password"
+                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+                  />
+                  <input
+                    type="password"
+                    required
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    placeholder="New password (min 8 characters)"
+                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+                  />
+                  <input
+                    type="password"
+                    required
+                    value={confirmNewPassword}
+                    onChange={(e) => setConfirmNewPassword(e.target.value)}
+                    placeholder="Confirm new password"
+                    className="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-600 focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    className="rounded-xl bg-[#0B1A33] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#1D4ED8]"
+                  >
+                    Update Password
+                  </button>
+                </form>
 
-// Core API routes
-app.use('/api/auth', authRoutes);
-app.use('/api/marketplace', marketplaceRoutes);
-app.use('/api/products', productRoutes);
-app.use('/api/orders', orderRoutes);
-
-// Error handling
-app.use(notFound);
-app.use(errorHandler);
-
-export default app;
+                  <div className="mt-8 border-t border-rose-100 pt-6">
+                    <h3 className="font-bold text-rose-700">Delete account</h3>
+                    <p className="mt-1 text-sm text-slate-600">
+                      Permanently remove your login and profile. You can register again with this email immediately.
+                      Order records may be retained.
+                    </p>
+                    {!deleteOpen ? (
+                      <button type="button" onClick={() => setDeleteOpen(true)}
+                        className="mt-4 rounded-xl border border-rose-300 px-4 py-2 text-sm font-bold text-rose-700 hover:bg-rose-50">
+                        Delete my account
+                      </button>
+                    ) : (
+                      <form onSubmit={handleDeleteAccount} className="mt-4 max-w-md space-y-3">
+                        <input type="password" autoComplete="current-password" required value={deletePassword}
+                          onChange={e => setDeletePassword(e.target.value)} placeholder="Confirm your password"
+                          className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                        <input required value={deleteConfirmation} onChange={e => setDeleteConfirmation(e.target.value)}
+                          placeholder="Type DELETE" className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                        {deleteError && <p role="alert" className="text-sm text-rose-700">{deleteError}</p>}
+                        <div className="flex gap-3">
+                          <button disabled={deleting || deleteConfirmation !== 'DELETE'} type="submit"
+                            className="rounded-xl bg-rose-700 px-4 py-2 text-sm font-bold text-white disabled:opacity-50">
+                            {deleting ? 'Deleting…' : 'Confirm deletion'}
+                          </button>
+                          <button type="button" onClick={() => {
+                            setDeleteOpen(false); setDeletePassword(''); setDeleteConfirmation(''); setDeleteError('');
+                          }} className="rounded-xl border border-slate-300 px-4 py-2 text-sm">Cancel</button>
+                        </div>
+                      </form>
+                    )}
+                  </div>
+                <div className="mt-8 flex items-center justify-between gap-4 border-t border-slate-100 pt-6">
+                  <div>
+                    <h3 className="text-sm font-bold text-[#0B1A33]">
+                      Two-Factor Authentication Preference
+                    </h3>
+                    <p className="mt-0.5 text-xs text-slate-500">
+                      Require an extra verification step on unrecognized device logins.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => updateProfile({ twoFactorEnabled: !user.twoFactorEnabled })}
+                    className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors ${
+                      user.twoFactorEnabled
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-slate-200 text-slate-700'
+                    }`}
+                  >
+                    {user.twoFactorEnabled ? 'Enabled' : 'Disabled'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+        </section>
+      </div>
+    </main>
+  );
+}

@@ -22,7 +22,8 @@ export default function VerifyEmailPage() {
 
   const handleResend = async () => {
     if (!targetEmail || cooldown > 0) return;
-    await resendVerificationCode(targetEmail);
+    const result = await resendVerificationCode(targetEmail);
+    if (!result.ok) { setError(result.error); return; }
     setCooldown(30);
     setError('');
   };
@@ -36,8 +37,26 @@ export default function VerifyEmailPage() {
       return;
     }
     setVerified(true);
-    setTimeout(() => navigate('/account', { replace: true }), 1200);
   };
+
+  if (verified) return (
+    <AuthLayout title="Account verified" subtitle="Your ORYVANTA account is ready.">
+      <div className="rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50 to-white p-6 text-center">
+        <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#0B1A33] text-blue-300 shadow-lg">
+          <CheckCircle2 className="h-9 w-9" />
+        </div>
+        <p className="mb-2 text-xs font-bold tracking-[0.2em] text-blue-700">VERIFICATION COMPLETE</p>
+        <h2 className="font-display text-2xl font-extrabold text-[#0B1A33]">Welcome to ORYVANTA</h2>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          Your email address has been verified. Explore products, track orders and manage your account.
+        </p>
+        <button type="button" onClick={() => navigate('/account', { replace: true })}
+          className="mt-5 w-full rounded-xl bg-[#1D4ED8] py-3 text-sm font-bold text-white hover:bg-blue-800">
+          Open my account
+        </button>
+      </div>
+    </AuthLayout>
+  );
 
   return (
     <AuthLayout
@@ -52,23 +71,10 @@ export default function VerifyEmailPage() {
           Check Your Inbox
         </h2>
         <p className="mt-1 text-xs text-slate-600">
-          We sent a 6-digit verification code to{' '}
+          {pendingVerification?.delivery === 'unavailable' ? 'Email delivery is not configured yet. Once configured, request a new code for ' : 'Enter the 6-digit verification code sent to '}
           <span className="font-semibold text-[#0B1A33]">{targetEmail || 'your email'}</span>.
         </p>
       </div>
-
-      {/* Development mode verification code preview */}
-      {pendingVerification?.code && !verified && (
-        <div className="mb-5 rounded-xl border border-blue-200 bg-blue-50/70 p-3.5 text-xs text-slate-700">
-          <span className="font-bold text-[#0B1A33]">Development Preview Code:</span>{' '}
-          <code className="rounded bg-white px-2 py-0.5 font-mono font-bold text-blue-700">
-            {pendingVerification.code}
-          </code>
-          <p className="mt-1 text-[11px] text-slate-500">
-            In production (Phase 6+), this code is emailed securely via transactional SMTP.
-          </p>
-        </div>
-      )}
 
       {verified ? (
         <div className="flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-semibold text-emerald-800">

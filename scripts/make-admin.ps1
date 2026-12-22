@@ -1,1 +1,17 @@
-JEVycm9yQWN0aW9uUHJlZmVyZW5jZSA9ICdTdG9wJwokc2VjdXJlUGFzc3dvcmQgPSBSZWFkLUhvc3QgJ0VudGVyIEF0bGFzIHBhc3N3b3JkIGZvciBvcnl2YW50YV9hcHAnIC1Bc1NlY3VyZVN0cmluZwokYnVmZmVyID0gW1J1bnRpbWUuSW50ZXJvcFNlcnZpY2VzLk1hcnNoYWxdOjpTZWN1cmVTdHJpbmdUb0JTVFIoJHNlY3VyZVBhc3N3b3JkKQokcHJldmlvdXNVcmkgPSAkZW52Ok1PTkdPREJfVVJJCnRyeSB7CiAgICAkcGFzc3dvcmQgPSBbUnVudGltZS5JbnRlcm9wU2VydmljZXMuTWFyc2hhbF06OlB0clRvU3RyaW5nQlNUUigkYnVmZmVyKQogICAgJGVuY29kZWQgPSBbVXJpXTo6RXNjYXBlRGF0YVN0cmluZygkcGFzc3dvcmQpCiAgICAkZW52Ok1PTkdPREJfVVJJID0gJ21vbmdvZGIrc3J2Oi8vb3J5dmFudGFfYXBwOicgKyAkZW5jb2RlZCArICdAY2x1c3RlcjAua3ZjdmNneS5tb25nb2RiLm5ldC9vcnl2YW50YT9yZXRyeVdyaXRlcz10cnVlJnc9bWFqb3JpdHknCiAgICBub2RlICIkUFNTY3JpcHRSb290Ly4uL3NlcnZlci9zcmMvc2NyaXB0cy9wcm9tb3RlQWRtaW4uanMiCiAgICBpZiAoJExBU1RFWElUQ09ERSAtbmUgMCkgeyB0aHJvdyAnQWRtaW5pc3RyYXRvciBzZXR1cCBmYWlsZWQuJyB9Cn0gZmluYWxseSB7CiAgICAkZW52Ok1PTkdPREJfVVJJID0gJHByZXZpb3VzVXJpCiAgICBbUnVudGltZS5JbnRlcm9wU2VydmljZXMuTWFyc2hhbF06Olplcm9GcmVlQlNUUigkYnVmZmVyKQogICAgJHBhc3N3b3JkID0gJG51bGwKICAgICRlbmNvZGVkID0gJG51bGwKICAgICRzZWN1cmVQYXNzd29yZC5EaXNwb3NlKCkKfQo=
+$ErrorActionPreference = 'Stop'
+$securePassword = Read-Host 'Enter Atlas password for oryvanta_app' -AsSecureString
+$buffer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($securePassword)
+$previousUri = $env:MONGODB_URI
+try {
+    $password = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($buffer)
+    $encoded = [Uri]::EscapeDataString($password)
+    $env:MONGODB_URI = 'mongodb+srv://oryvanta_app:' + $encoded + '@cluster0.kvcvcgy.mongodb.net/oryvanta?retryWrites=true&w=majority'
+    node "$PSScriptRoot/../server/src/scripts/promoteAdmin.js"
+    if ($LASTEXITCODE -ne 0) { throw 'Administrator setup failed.' }
+} finally {
+    $env:MONGODB_URI = $previousUri
+    [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($buffer)
+    $password = $null
+    $encoded = $null
+    $securePassword.Dispose()
+}

@@ -49,19 +49,13 @@ export default function ForgotPasswordPage() {
           <div className="flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-xs text-emerald-900">
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
             <div>
-              <p className="font-bold">Password reset token generated!</p>
-              <p className="mt-1">
-                In development mode, use token{' '}
-                <code className="rounded bg-white px-2 py-0.5 font-mono font-bold text-blue-700">
-                  {resetInfo.token}
-                </code>{' '}
-                for <strong>{resetInfo.email}</strong>.
-              </p>
+              <p className="font-bold">Check your email</p>
+              <p className="mt-1">{resetInfo.token ? <>Development token: <code>{resetInfo.token}</code></> : <>If an account exists, a reset token will be sent to {resetInfo.email}.</>}</p>
             </div>
           </div>
 
           <Link
-            to={`/account/reset-password?email=${encodeURIComponent(resetInfo.email)}&token=${encodeURIComponent(resetInfo.token)}`}
+            to={`/account/reset-password?email=${encodeURIComponent(resetInfo.email)}${resetInfo.token ? '&token=' + encodeURIComponent(resetInfo.token) : ''}`}
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] py-3 text-sm font-bold text-white hover:bg-[#0B1A33]"
           >
             Continue to Reset Password

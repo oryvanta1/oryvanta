@@ -26,16 +26,10 @@ export default function LoginPage() {
         setError(result.error);
         return;
       }
-      navigate(from, { replace: true });
+      navigate(result.user?.role === 'seller' ? '/seller/dashboard' : result.user?.role === 'admin' ? '/admin/approvals' : from, { replace: true });
     } finally {
       setSubmitting(false);
     }
-  };
-
-  const handleDemoFill = () => {
-    setEmail('chidi@oryvanta.com');
-    setPassword('Oryvanta123!');
-    setError('');
   };
 
   return (
@@ -56,21 +50,6 @@ export default function LoginPage() {
         <p className="mt-1 text-xs text-slate-500">
           Enter your email and password to access your customer dashboard.
         </p>
-      </div>
-
-      {/* Dev convenience banner for testing */}
-      <div className="mb-5 flex items-center justify-between gap-3 rounded-xl border border-blue-200 bg-blue-50/70 px-3.5 py-2.5 text-xs">
-        <div className="text-slate-700">
-          <span className="font-semibold text-[#0B1A33]">Demo Customer:</span>{' '}
-          <code className="font-mono">chidi@oryvanta.com</code>
-        </div>
-        <button
-          type="button"
-          onClick={handleDemoFill}
-          className="shrink-0 rounded-lg bg-[#1D4ED8] px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-[#0B1A33]"
-        >
-          Fill Demo
-        </button>
       </div>
 
       {error && (

@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AlertCircle, ArrowRight, Eye, EyeOff, Globe, Lock, Mail, Phone, User } from 'lucide-react';
 import AuthLayout from '../../components/auth/AuthLayout';
 import { useAuth } from '../../context/AuthContext';
@@ -17,6 +17,7 @@ function getPasswordStrength(password) {
 export default function RegisterPage() {
   const { registerCustomer } = useAuth();
   const navigate = useNavigate();
+  const { state } = useLocation();
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -83,6 +84,11 @@ export default function RegisterPage() {
         </p>
       }
     >
+      {state?.accountDeleted && (
+        <p role="status" className="mb-4 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">
+          Account deleted. You can register again with the same email.
+        </p>
+      )}
       <div className="mb-5">
         <h2 className="font-display text-2xl font-extrabold text-[#0B1A33]">
           Customer Registration
