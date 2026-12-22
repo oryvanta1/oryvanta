@@ -20,6 +20,11 @@ app.use(
 app.use(express.json({ limit: '1mb' }));
 app.use('/api', apiLimiter);
 
+// Send visitors who open the API root to the storefront.
+app.get('/', (_req, res) => {
+  res.redirect(302, process.env.CLIENT_URL || 'http://localhost:5173');
+});
+
 // Health check
 app.get('/api/health', (_req, res) => {
   res.json({
