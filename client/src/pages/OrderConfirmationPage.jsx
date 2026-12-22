@@ -97,7 +97,7 @@ export default function OrderConfirmationPage({ lastOrder, region }) {
                           {item.quantity}x {item.name}
                         </span>
                         <span className="font-semibold text-[#0B1A33]">
-                          {formatPrice(item.priceNGN * item.quantity, region)}
+                          {formatPrice((item.unitPriceNGN ?? item.priceNGN) * item.quantity, region)}
                         </span>
                       </li>
                     ))}

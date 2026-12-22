@@ -20,7 +20,10 @@ export async function createOrder(req, res, next) {
       guestEmail,
     } = req.body;
 
-    if (!Array.isArray(items) || items.length === 0) {
+    if (paymentMethod !== 'Pay on Delivery' || regionCode !== 'NG') {
+      return res.status(400).json({ message: 'Only Nigerian Pay on Delivery orders are currently available.' });
+    }
+    if (!Array.isArray(items) || items.length === 0 || items.length > 100) {
       return res.status(400).json({ message: 'Cart items cannot be empty.' });
     }
     if (!deliveryAddress?.recipientName || !deliveryAddress?.street || !deliveryAddress?.city) {
@@ -32,7 +35,8 @@ export async function createOrder(req, res, next) {
     let subtotalNGN = 0;
 
     for (const reqItem of items) {
-      const qty = Math.max(1, Number(reqItem.quantity) || 1);
+      const qty = Number(reqItem.quantity);
+      if (!Number.isSafeInteger(qty) || qty < 1 || qty > 100) return res.status(400).json({ message: 'Invalid quantity.' });
       const isObjectId = /^[0-9a-fA-F]{24}$/.test(reqItem.productId);
       const product = await Product.findOne(
         isObjectId ? { _id: reqItem.productId } : { externalId: reqItem.productId }
@@ -130,6 +134,7 @@ export async function createOrder(req, res, next) {
 
     const totalNGN = Math.max(0, subtotalNGN + shippingNGN - discountNGN);
 
+    if (totalNGN > 500000) return res.status(400).json({ message: 'Order exceeds Pay on Delivery limit.' });
     const order = await Order.create({
       orderNumber,
       customer: req.user?._id,
@@ -176,7 +181,7 @@ export async function getMyOrders(req, res, next) {
 
 export async function getOrderByOrderNumber(req, res, next) {
   try {
-    const order = await Order.findOne({ orderNumber: req.params.orderNumber.toUpperCase() });
+    const order = await Order.findOne({ orderNumber: req.params.orderNumber.toUpperCase(), customer: req.user._id });
     if (!order) {
       return res.status(404).json({ message: 'Order not found.' });
     }

@@ -13,6 +13,7 @@ import {
   Truck,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { apiRequest } from '../services/api';
 import { SUPPORTED_REGIONS, formatPrice } from '../utils/currency';
 import { calculateCartTotals } from '../utils/pricing';
 
@@ -23,13 +24,13 @@ export default function CheckoutPage({
   shippingSpeed,
   onOrderComplete,
 }) {
-  const { user, isAuthenticated, addAddress, placeCustomerOrder } = useAuth();
+  const { user, isAuthenticated, addAddress, refreshOrders } = useAuth();
   const navigate = useNavigate();
 
   const savedAddresses = user?.addresses || [];
   const defaultSaved = savedAddresses.find((a) => a.isDefault) || savedAddresses[0] || null;
 
-  const [selectedAddressId, setSelectedAddressId] = useState(defaultSaved?.id || 'new');
+  const [selectedAddressId, setSelectedAddressId] = useState((defaultSaved?._id || defaultSaved?.id) || 'new');
   const [useNewAddress, setUseNewAddress] = useState(!defaultSaved);
 
   const [newAddress, setNewAddress] = useState({
@@ -45,9 +46,10 @@ export default function CheckoutPage({
   const [saveNewToAccount, setSaveNewToAccount] = useState(true);
 
   const [paymentMethod, setPaymentMethod] = useState(
-    region.code === 'NG' ? 'Paystack' : 'Flutterwave'
+    'Pay on Delivery'
   );
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
   const {
     sellerGroups,
@@ -67,14 +69,14 @@ export default function CheckoutPage({
   const paymentOptions = useMemo(() => {
     const options = [
       {
-        id: 'Paystack',
+        disabled: true, id: 'Paystack',
         name: 'Paystack',
         subtitle: 'Nigerian Cards (Verve, Mastercard, Visa), Bank Transfer & USSD',
         badge: 'Recommended in Nigeria',
         icon: CreditCard,
       },
       {
-        id: 'Flutterwave',
+        disabled: true, id: 'Flutterwave',
         name: 'Flutterwave',
         subtitle: `International Cards, Apple Pay & Multi-Currency (${region.currency})`,
         badge: 'International',
@@ -115,84 +117,44 @@ export default function CheckoutPage({
 
   const resolvedAddress = useNewAddress
     ? newAddress
-    : savedAddresses.find((a) => a.id === selectedAddressId) || defaultSaved;
+    : savedAddresses.find((a) => (a._id || a.id) === selectedAddressId) || defaultSaved;
 
-  const handleConfirmOrder = (e) => {
+  const handleConfirmOrder = async (e) => {
     e.preventDefault();
+    if (submitting) return;
     setError('');
-
-    if (
-      !resolvedAddress ||
-      !resolvedAddress.recipientName?.trim() ||
-      !resolvedAddress.phone?.trim() ||
-      !resolvedAddress.street?.trim() ||
-      !resolvedAddress.city?.trim()
-    ) {
-      setError('Please select or complete a valid delivery address.');
+    if (!isAuthenticated) {
+      setError('Please sign in before placing an order.');
       return;
     }
-
-    if (useNewAddress && isAuthenticated && saveNewToAccount) {
-      addAddress({ ...newAddress, isDefault: savedAddresses.length === 0 });
+    if (paymentMethod !== 'Pay on Delivery' || region.code !== 'NG' || totalNGN > 500000) {
+      setError('Online payments are not connected yet. Pay on Delivery is available for eligible Nigerian orders.');
+      return;
     }
-
-    const orderId = `ORY-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
-    const shipments = sellerGroups.map((group, idx) => {
-      const shipFee =
-        shippingBreakdown.find((s) => s.sellerId === group.sellerId)?.feeNGN || 0;
-      return {
-        shipmentId: `${orderId}-S${idx + 1}`,
-        sellerId: group.sellerId,
-        sellerName: group.sellerName,
-        shipsFrom: group.shipsFrom,
-        shippingFeeNGN: shipFee,
-        status: 'Confirmed — Preparing Dispatch',
-        estimatedArrival:
-          shippingSpeed === 'express'
-            ? region.code === 'NG'
-              ? '24–48 hours'
-              : '2–4 business days'
-            : region.code === 'NG'
-              ? '2–3 business days'
-              : '5–8 business days',
-        items: group.items,
-      };
-    });
-
-    const newOrder = {
-      id: orderId,
-      date: new Date().toISOString().slice(0, 10),
-      createdAt: new Date().toISOString(),
-      status: paymentMethod === 'Pay on Delivery' ? 'Confirmed (POD)' : 'Confirmed (Dev Preview)',
-      currency: region.currency,
-      regionCode: region.code,
-      paymentMethod,
-      paymentVerifiedNote:
-        'Development order preview recorded. Live Paystack/Flutterwave backend verification connects in Phase 6 & 10.',
-      deliveryAddress: resolvedAddress,
-      promoCode: appliedPromo?.code || null,
-      subtotalNGN,
-      shippingNGN,
-      discountNGN,
-      totalNGN,
-      sellerCount: sellerGroups.length,
-      shipments,
-      items: cartItems.map((i) => ({
-        id: i.id,
-        name: i.name,
-        quantity: i.quantity,
-        priceNGN: i.priceNGN,
-        seller: i.seller,
-        selectedVariations: i.selectedVariations || {},
-      })),
-    };
-
-    if (isAuthenticated) {
-      placeCustomerOrder(newOrder);
+    if (!resolvedAddress || !['recipientName', 'phone', 'street', 'city', 'state', 'country'].every(k => resolvedAddress[k]?.trim())) {
+      setError('Please complete all required delivery address fields.');
+      return;
     }
-
-    onOrderComplete(newOrder);
-    navigate('/order-confirmation', { state: { order: newOrder }, replace: true });
+    setSubmitting(true);
+    try {
+      const { order } = await apiRequest('/orders', {
+        method: 'POST',
+        body: JSON.stringify({
+          items: cartItems.map(i => ({ productId: i.id, quantity: i.quantity, selectedVariations: i.selectedVariations || {} })),
+          deliveryAddress: resolvedAddress, regionCode: region.code, currency: region.currency,
+          promoCode, shippingSpeed, paymentMethod
+        })
+      });
+      if (useNewAddress && saveNewToAccount) await addAddress({ ...newAddress, isDefault: savedAddresses.length === 0 });
+      refreshOrders().catch(() => {});
+      const confirmed = { ...order, id: order.orderNumber, paymentVerifiedNote: 'Payment is due on delivery.' };
+      onOrderComplete(confirmed);
+      navigate('/order-confirmation', { state: { order: confirmed }, replace: true });
+    } catch (err) {
+      setError(err.message || 'Unable to place order. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -253,12 +215,12 @@ export default function CheckoutPage({
             {!useNewAddress && savedAddresses.length > 0 ? (
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {savedAddresses.map((addr) => {
-                  const selected = selectedAddressId === addr.id;
+                  const selected = selectedAddressId === (addr._id || addr.id);
                   return (
                     <button
-                      key={addr.id}
+                      key={addr._id || addr.id}
                       type="button"
-                      onClick={() => setSelectedAddressId(addr.id)}
+                      onClick={() => setSelectedAddressId(addr._id || addr.id)}
                       className={`rounded-2xl border p-4 text-left transition-all ${
                         selected
                           ? 'border-blue-600 bg-blue-50/40 ring-2 ring-blue-600/15'
@@ -435,7 +397,7 @@ export default function CheckoutPage({
                   <button
                     key={opt.id}
                     type="button"
-                    onClick={() => setPaymentMethod(opt.id)}
+                    disabled={opt.disabled} onClick={() => setPaymentMethod(opt.id)}
                     className={`flex w-full items-start justify-between gap-4 rounded-2xl border p-4 text-left transition-all ${
                       active
                         ? 'border-blue-600 bg-blue-50/50 ring-2 ring-blue-600/15'
@@ -450,7 +412,7 @@ export default function CheckoutPage({
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="text-sm font-bold text-[#0B1A33]">{opt.name}</span>
                           <span className="rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-blue-700">
-                            {opt.badge}
+                            {opt.disabled ? 'Coming soon' : opt.badge}
                           </span>
                         </div>
                         <p className="mt-0.5 text-xs text-slate-600">{opt.subtitle}</p>
@@ -512,7 +474,7 @@ export default function CheckoutPage({
             </div>
 
             <button
-              type="submit"
+              type="submit" disabled={submitting}
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] py-3.5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#0B1A33]"
             >
               Confirm &amp; Place Order
