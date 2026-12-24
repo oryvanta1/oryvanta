@@ -20,12 +20,11 @@ export function AuthProvider({ children }) {
   };
 
   useEffect(() => {
-    if (!getAuthToken()) return;
     apiRequest('/auth/me').then(({ user: account }) => {
       setUser({ ...account, orders: [] });
       refreshOrders().catch(() => {});
     }).catch(err => {
-      if (err.status === 401 || err.status === 403) setAuthToken(null);
+      if ((err.status === 401 || err.status === 403) && getAuthToken()) setAuthToken(null);
     });
   }, []);
 
@@ -41,6 +40,7 @@ export function AuthProvider({ children }) {
   const authenticate = async (path, body) => {
     const result = await request(path, body);
     if (!result.ok) return result;
+    if (result.requiresTwoFactor) return result;
     setAuthToken(result.token);
     setUser({ ...result.user, orders: [] });
     if (result.emailDelivery || result.devVerificationCode) setPendingVerification({ email: body.email, code: result.devVerificationCode, delivery: result.emailDelivery });
@@ -49,8 +49,30 @@ export function AuthProvider({ children }) {
   };
   const registerCustomer = data => authenticate('/auth/register', data);
   const loginCustomer = data => authenticate('/auth/login', data);
+  const socialLogin = async (provider, idToken, nonce) => {
+    const result = await request('/auth/social', { provider, idToken, nonce });
+    if (!result.ok || result.requiresTwoFactor) return result;
+    setAuthToken(result.token);
+    setUser({ ...result.user, orders: [] });
+    refreshOrders().catch(() => {});
+    return result;
+  };
+  const completeTwoFactorLogin = async (challengeToken, code) => {
+    const result = await request('/auth/login/two-factor', { challengeToken, code });
+    if (!result.ok) return result;
+    setAuthToken(result.token);
+    setUser({ ...result.user, orders: [] });
+    refreshOrders().catch(() => {});
+    return result;
+  };
   const registerSeller = data => authenticate('/marketplace/register', data);
-  const logout = () => { setAuthToken(null); setUser(null); setPendingVerification(null); setPendingReset(null); };
+  const logout = () => {
+    apiRequest('/auth/logout', { method: 'POST' }).catch(() => {});
+    setAuthToken(null);
+    setUser(null);
+    setPendingVerification(null);
+    setPendingReset(null);
+  };
   const verifyEmailCode = async (email, code) => {
     const result = await request('/auth/verify-email', { email, code });
     if (result.ok) { setUser(prev => prev ? { ...prev, ...result.user } : prev); setPendingVerification(null); }
@@ -78,6 +100,9 @@ export function AuthProvider({ children }) {
   };
   const updateProfile = data => updateUser('/auth/profile', data, 'PATCH');
   const changePassword = (currentPassword, newPassword) => request('/auth/change-password', { currentPassword, newPassword }, 'PATCH');
+  const beginAuthenticatorSetup = () => request('/auth/authenticator/setup', {});
+  const confirmAuthenticatorSetup = code => updateUser('/auth/authenticator/confirm', { code });
+  const disableAuthenticator = code => updateUser('/auth/authenticator/disable', { code });
   const deleteAccount = async (password, confirmation) => {
     const result = await request('/auth/account', { password, confirmation }, 'DELETE');
     if (result.ok) logout();
@@ -92,9 +117,10 @@ export function AuthProvider({ children }) {
 
   return <AuthContext.Provider value={{
     user, isAuthenticated: Boolean(user), isBackendSession: Boolean(user),
-    pendingVerification, pendingReset, registerCustomer, loginCustomer, registerSeller, logout,
+    pendingVerification, pendingReset, registerCustomer, loginCustomer, socialLogin, completeTwoFactorLogin, registerSeller, logout,
     resendVerificationCode, verifyEmailCode, requestPasswordReset, resetPassword,
-    updateProfile, changePassword, deleteAccount, addAddress, setDefaultAddress, deleteAddress,
+    updateProfile, changePassword, beginAuthenticatorSetup, confirmAuthenticatorSetup, disableAuthenticator,
+    deleteAccount, addAddress, setDefaultAddress, deleteAddress,
     markNotificationRead, markAllNotificationsRead, refreshOrders
   }}>{children}</AuthContext.Provider>;
 }

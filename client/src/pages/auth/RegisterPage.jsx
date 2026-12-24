@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AlertCircle, ArrowRight, Eye, EyeOff, Globe, Lock, Mail, Phone, User } from 'lucide-react';
 import AuthLayout from '../../components/auth/AuthLayout';
+import SocialAuthButtons from '../../components/auth/SocialAuthButtons';
 import { useAuth } from '../../context/AuthContext';
 import { SUPPORTED_REGIONS } from '../../utils/currency';
 
@@ -104,6 +105,8 @@ export default function RegisterPage() {
           <span>{error}</span>
         </div>
       )}
+
+      <SocialAuthButtons mode="signup" />
 
       <form onSubmit={handleSubmit} className="space-y-3.5">
         <div>

@@ -2,10 +2,11 @@ import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AlertCircle, ArrowRight, Eye, EyeOff, Lock, Mail } from 'lucide-react';
 import AuthLayout from '../../components/auth/AuthLayout';
+import SocialAuthButtons from '../../components/auth/SocialAuthButtons';
 import { useAuth } from '../../context/AuthContext';
 
 export default function LoginPage() {
-  const { loginCustomer } = useAuth();
+  const { loginCustomer, completeTwoFactorLogin } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const from = location.state?.from || '/account';
@@ -15,15 +16,25 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [challengeToken, setChallengeToken] = useState(location.state?.challengeToken || '');
+  const [authenticatorCode, setAuthenticatorCode] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
     setSubmitting(true);
     try {
-      const result = await loginCustomer({ email, password });
+      const result = challengeToken
+        ? await completeTwoFactorLogin(challengeToken, authenticatorCode)
+        : await loginCustomer({ email, password });
       if (!result.ok) {
         setError(result.error);
+        return;
+      }
+      if (result.requiresTwoFactor) {
+        setChallengeToken(result.challengeToken);
+        setPassword('');
+        setError('');
         return;
       }
       navigate(result.user?.role === 'seller' ? '/seller/dashboard' : result.user?.role === 'admin' ? '/admin/approvals' : from, { replace: true });
@@ -46,9 +57,9 @@ export default function LoginPage() {
       }
     >
       <div className="mb-6">
-        <h2 className="font-display text-2xl font-extrabold text-[#0B1A33]">Customer Sign In</h2>
+        <h2 className="font-display text-2xl font-extrabold text-[#0B1A33]">{challengeToken ? 'Verify it’s you' : 'Customer Sign In'}</h2>
         <p className="mt-1 text-xs text-slate-500">
-          Enter your email and password to access your customer dashboard.
+          {challengeToken ? 'Enter the 6-digit code from your authenticator app to finish signing in.' : 'Enter your email and password to access your customer dashboard.'}
         </p>
       </div>
 
@@ -59,7 +70,18 @@ export default function LoginPage() {
         </div>
       )}
 
+      {!challengeToken && <SocialAuthButtons mode="signin" onTwoFactorRequired={token => { setChallengeToken(token); setAuthenticatorCode(''); }} />}
+
       <form onSubmit={handleSubmit} className="space-y-4">
+        {challengeToken ? (
+          <div>
+            <label className="mb-1.5 block text-xs font-semibold text-slate-700">Authenticator or recovery code</label>
+            <input type="text" inputMode="text" autoComplete="one-time-code" maxLength={12} required
+              value={authenticatorCode} onChange={event => setAuthenticatorCode(event.target.value.replace(/[^a-f0-9]/gi, '').slice(0, 12).toUpperCase())}
+              placeholder="6-digit code" className="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-center text-lg tracking-[0.2em] focus:border-blue-600 focus:outline-none focus:ring-4 focus:ring-blue-600/10" />
+            <p className="mt-1 text-[11px] text-slate-500">Use the current 6-digit app code or a saved one-time recovery code.</p>
+          </div>
+        ) : <>
         <div>
           <label className="mb-1.5 block text-xs font-semibold text-slate-700">Email Address</label>
           <div className="relative">
@@ -74,7 +96,6 @@ export default function LoginPage() {
             />
           </div>
         </div>
-
         <div>
           <div className="mb-1.5 flex items-center justify-between">
             <label className="text-xs font-semibold text-slate-700">Password</label>
@@ -105,13 +126,14 @@ export default function LoginPage() {
             </button>
           </div>
         </div>
+        </>}
 
         <button
           type="submit"
           disabled={submitting}
           className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0B1A33] py-3 text-sm font-bold text-white shadow-sm transition-colors hover:bg-[#1D4ED8] disabled:opacity-60"
         >
-          <span>{submitting ? 'Signing In...' : 'Sign In'}</span>
+          <span>{submitting ? 'Please wait...' : challengeToken ? 'Verify and Sign In' : 'Sign In'}</span>
           <ArrowRight className="h-4 w-4" />
         </button>
       </form>

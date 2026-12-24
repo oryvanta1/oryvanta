@@ -3,7 +3,7 @@
   "redirects": [
     {
       "source": "/",
-      "destination": "https://oryvanta-web.vercel.app",
+      "destination": "https://oryvanta.store",
       "permanent": false
     }
   ],

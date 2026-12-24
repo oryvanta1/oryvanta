@@ -44,6 +44,9 @@ export default function AccountDashboardPage({
     resendVerificationCode,
     updateProfile,
     changePassword,
+    beginAuthenticatorSetup,
+    confirmAuthenticatorSetup,
+    disableAuthenticator,
     deleteAccount,
     addAddress,
     setDefaultAddress,
@@ -57,6 +60,7 @@ export default function AccountDashboardPage({
   const [phone, setPhone] = useState(user?.phone || '');
   const [country, setCountry] = useState(user?.country || 'Nigeria');
   const [profileSaved, setProfileSaved] = useState(false);
+  const [profileError, setProfileError] = useState('');
 
   // Address form state
   const [showAddressForm, setShowAddressForm] = useState(false);
@@ -75,6 +79,10 @@ export default function AccountDashboardPage({
   const [newPassword, setNewPassword] = useState('');
   const [confirmNewPassword, setConfirmNewPassword] = useState('');
   const [securityMessage, setSecurityMessage] = useState(null);
+  const [authenticatorSetup, setAuthenticatorSetup] = useState(null);
+  const [authenticatorCode, setAuthenticatorCode] = useState('');
+  const [authenticatorBusy, setAuthenticatorBusy] = useState(false);
+  const [recoveryCodes, setRecoveryCodes] = useState([]);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deletePassword, setDeletePassword] = useState('');
   const [deleteConfirmation, setDeleteConfirmation] = useState('');
@@ -97,11 +105,53 @@ export default function AccountDashboardPage({
   const { products: ALL_PRODUCTS } = useCatalog();
   const wishlistProducts = ALL_PRODUCTS.filter((p) => wishlistIds.includes(p.id));
 
-  const handleSaveProfile = (e) => {
+  const handleSaveProfile = async (e) => {
     e.preventDefault();
-    updateProfile({ fullName: fullName.trim(), phone: phone.trim(), country });
+    setProfileError('');
+    const result = await updateProfile({ fullName: fullName.trim(), phone: phone.trim(), country });
+    if (!result.ok) {
+      setProfileError(result.error);
+      return;
+    }
     setProfileSaved(true);
     setTimeout(() => setProfileSaved(false), 2000);
+  };
+
+  const handleBeginAuthenticator = async () => {
+    setAuthenticatorBusy(true);
+    setSecurityMessage(null);
+    const result = await beginAuthenticatorSetup();
+    setAuthenticatorBusy(false);
+    if (!result.ok) setSecurityMessage({ type: 'error', text: result.error });
+    else setAuthenticatorSetup(result);
+  };
+
+  const handleConfirmAuthenticator = async (event) => {
+    event.preventDefault();
+    setAuthenticatorBusy(true);
+    setSecurityMessage(null);
+    const result = await confirmAuthenticatorSetup(authenticatorCode);
+    setAuthenticatorBusy(false);
+    if (!result.ok) setSecurityMessage({ type: 'error', text: result.error });
+    else {
+      setAuthenticatorSetup(null);
+      setAuthenticatorCode('');
+      setRecoveryCodes(result.recoveryCodes || []);
+      setSecurityMessage({ type: 'success', text: 'Authenticator two-factor authentication is enabled.' });
+    }
+  };
+
+  const handleDisableAuthenticator = async (event) => {
+    event.preventDefault();
+    setAuthenticatorBusy(true);
+    setSecurityMessage(null);
+    const result = await disableAuthenticator(authenticatorCode);
+    setAuthenticatorBusy(false);
+    if (!result.ok) setSecurityMessage({ type: 'error', text: result.error });
+    else {
+      setAuthenticatorCode('');
+      setSecurityMessage({ type: 'success', text: 'Authenticator two-factor authentication is disabled.' });
+    }
   };
 
   const handleAddAddress = (e) => {
@@ -338,6 +388,7 @@ export default function AccountDashboardPage({
                     </span>
                   )}
                 </div>
+                {profileError && <p role="alert" className="text-xs font-semibold text-rose-700">{profileError}</p>}
               </form>
             </div>
           )}
@@ -760,26 +811,85 @@ export default function AccountDashboardPage({
                       </form>
                     )}
                   </div>
-                <div className="mt-8 flex items-center justify-between gap-4 border-t border-slate-100 pt-6">
-                  <div>
-                    <h3 className="text-sm font-bold text-[#0B1A33]">
-                      Two-Factor Authentication Preference
-                    </h3>
-                    <p className="mt-0.5 text-xs text-slate-500">
-                      Require an extra verification step on unrecognized device logins.
-                    </p>
+                <div className="mt-8 border-t border-slate-100 pt-6">
+                  <h2 className="text-sm font-bold text-[#0B1A33]">Two-factor authentication</h2>
+                  <p className="mt-1 text-xs leading-5 text-slate-500">Use an authenticator app to require a rotating code whenever your account signs in.</p>
+                  <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <h3 className="text-sm font-bold text-[#0B1A33]">Authenticator app</h3>
+                        <p className="mt-1 text-xs text-slate-600">{user.twoFactorEnabled ? 'Your account asks for an authenticator code at sign-in.' : 'Add an app such as Google Authenticator, Microsoft Authenticator, or 1Password.'}</p>
+                      </div>
+                      <span className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold ${user.twoFactorEnabled ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700'}`}>
+                        {user.twoFactorEnabled ? 'ON' : 'OFF'}
+                      </span>
+                    </div>
+                    {securityMessage && (
+                      <p role="status" className={`mt-3 text-xs font-semibold ${securityMessage.type === 'success' ? 'text-emerald-700' : 'text-rose-700'}`}>{securityMessage.text}</p>
+                    )}
+                    {user.twoFactorEnabled ? (
+                      <form onSubmit={handleDisableAuthenticator} className="mt-4 flex flex-col gap-2 sm:flex-row">
+                        <input type="text" inputMode="text" autoComplete="one-time-code" maxLength={12} required
+                          value={authenticatorCode} onChange={event => setAuthenticatorCode(event.target.value.replace(/[^a-f0-9]/gi, '').slice(0, 12).toUpperCase())}
+                          placeholder="6-digit app or recovery code" aria-label="Authenticator or recovery code"
+                          className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:border-blue-600 focus:outline-none" />
+                        <button type="submit" disabled={authenticatorBusy || ![6, 12].includes(authenticatorCode.length)}
+                          className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-50">
+                          {authenticatorBusy ? 'Working…' : 'Turn off'}
+                        </button>
+                      </form>
+                    ) : authenticatorSetup ? (
+                      <form onSubmit={handleConfirmAuthenticator} className="mt-4 space-y-3">
+                        <ol className="list-decimal space-y-1 pl-5 text-xs leading-5 text-slate-600">
+                          <li>In your authenticator app, add a new account using the setup key below.</li>
+                          <li>Enter the current 6-digit code to confirm setup.</li>
+                        </ol>
+                        <div>
+                          <label className="mb-1 block text-[11px] font-semibold text-slate-700">Setup key</label>
+                          <code className="block break-all rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs tracking-wider text-slate-800">{authenticatorSetup.secret}</code>
+                          <p className="mt-1 text-[10px] text-slate-500">Keep this key private. Anyone with it can generate your sign-in codes.</p>
+                        </div>
+                        <label className="block">
+                          <span className="mb-1 block text-[11px] font-semibold text-slate-700">6-digit code</span>
+                          <input type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required
+                            value={authenticatorCode} onChange={event => setAuthenticatorCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
+                            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm tracking-widest focus:border-blue-600 focus:outline-none" />
+                        </label>
+                        <div className="flex gap-2">
+                          <button type="submit" disabled={authenticatorBusy || authenticatorCode.length !== 6} className="rounded-xl bg-[#0B1A33] px-4 py-2.5 text-xs font-bold text-white hover:bg-blue-700 disabled:opacity-50">{authenticatorBusy ? 'Verifying…' : 'Verify and enable'}</button>
+                          <button type="button" onClick={() => { setAuthenticatorSetup(null); setAuthenticatorCode(''); }} className="rounded-xl border border-slate-300 px-4 py-2.5 text-xs font-semibold text-slate-700">Cancel</button>
+                        </div>
+                      </form>
+                    ) : (
+                      <button type="button" onClick={handleBeginAuthenticator} disabled={authenticatorBusy}
+                        className="mt-4 rounded-xl bg-[#0B1A33] px-4 py-2.5 text-xs font-bold text-white hover:bg-blue-700 disabled:opacity-50">
+                        {authenticatorBusy ? 'Preparing setup…' : 'Set up authenticator'}
+                      </button>
+                    )}
+                    {recoveryCodes.length > 0 && (
+                      <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4">
+                        <h4 className="text-xs font-bold text-amber-950">Save your one-time recovery codes</h4>
+                        <p className="mt-1 text-[11px] leading-5 text-amber-900">Each code works once if you lose access to your authenticator. They are shown only now. Store them somewhere private.</p>
+                        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                          {recoveryCodes.map(code => <code key={code} className="rounded-lg border border-amber-200 bg-white px-2 py-1.5 text-center text-xs font-semibold tracking-wide text-slate-800">{code}</code>)}
+                        </div>
+                        <button type="button" onClick={() => navigator.clipboard?.writeText(recoveryCodes.join('\n'))}
+                          className="mt-3 rounded-lg border border-amber-300 bg-white px-3 py-2 text-[11px] font-bold text-amber-950 hover:bg-amber-100">Copy recovery codes</button>
+                      </div>
+                    )}
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => updateProfile({ twoFactorEnabled: !user.twoFactorEnabled })}
-                    className={`rounded-full px-4 py-1.5 text-xs font-bold transition-colors ${
-                      user.twoFactorEnabled
-                        ? 'bg-emerald-600 text-white'
-                        : 'bg-slate-200 text-slate-700'
-                    }`}
-                  >
-                    {user.twoFactorEnabled ? 'Enabled' : 'Disabled'}
-                  </button>
+                  <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                    <div className="rounded-2xl border border-slate-200 p-4">
+                      <h3 className="text-xs font-bold text-[#0B1A33]">Passkeys</h3>
+                      <p className="mt-1 text-xs leading-5 text-slate-500">Passkey sign-in is not available yet. Password sign-in and authenticator verification are active.</p>
+                      <span className="mt-3 inline-flex rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-semibold text-slate-500">Coming soon</span>
+                    </div>
+                    <div className="rounded-2xl border border-slate-200 p-4">
+                      <h3 className="text-xs font-bold text-[#0B1A33]">Sign-in alerts</h3>
+                      <p className="mt-1 text-xs leading-5 text-slate-500">ORYVANTA sends an email alert after suspicious password attempts and successful sign-ins.</p>
+                      <span className="mt-3 inline-flex rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-semibold text-blue-700">Email alerts</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

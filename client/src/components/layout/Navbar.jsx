@@ -43,6 +43,7 @@ export default function Navbar({
   const [searchFocused, setSearchFocused] = useState(false);
   const [regionMenuOpen, setRegionMenuOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+  const [accountManagementOpen, setAccountManagementOpen] = useState(false);
   const [megaMenuOpen, setMegaMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
@@ -362,12 +363,22 @@ export default function Navbar({
                         <p className="truncate text-[11px] text-slate-500">{user.email}</p>
                       </div>
                       <div className="mt-1 space-y-0.5 text-xs">
+                        <button
+                          type="button"
+                          aria-expanded={accountManagementOpen}
+                          onClick={() => setAccountManagementOpen((open) => !open)}
+                          className="flex w-full items-center justify-between rounded-xl px-3 py-2 font-bold text-[#0B1A33] hover:bg-slate-50"
+                        >
+                          <span className="flex items-center gap-2.5"><User className="h-3.5 w-3.5" /> Account Management</span>
+                          <ChevronDown className={`h-3.5 w-3.5 transition-transform ${accountManagementOpen ? 'rotate-180' : ''}`} />
+                        </button>
+                        {accountManagementOpen && <div className="ml-3 border-l border-slate-200 pl-2">
                         <Link
                           to="/account"
                           onClick={() => setAccountMenuOpen(false)}
                           className="flex items-center gap-2.5 rounded-xl px-3 py-2 font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700"
                         >
-                          <User className="h-3.5 w-3.5" /> Profile
+                          <User className="h-3.5 w-3.5" /> Profile Settings
                         </Link>
                         <Link
                           to="/account/orders"
@@ -390,13 +401,11 @@ export default function Navbar({
                         >
                           <Bell className="h-3.5 w-3.5" /> Notifications
                         </Link>
-                        <Link
-                          to="/account/security"
-                          onClick={() => setAccountMenuOpen(false)}
-                          className="flex items-center gap-2.5 rounded-xl px-3 py-2 font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700"
-                        >
+                        <Link to="/account/security" onClick={() => setAccountMenuOpen(false)}
+                          className="flex items-center gap-2.5 rounded-xl px-3 py-2 font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">
                           <Shield className="h-3.5 w-3.5" /> Security Settings
                         </Link>
+                        </div>}
                       </div>
                       <div className="mt-1 border-t border-slate-100 pt-1">
                         <button
